@@ -129,6 +129,20 @@
   .mitem .circ { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: #fdf3d3; display: flex; align-items: center; justify-content: center; font-size: 25px; color: #c79a1b; }
   .mitem .t { font-size: 11.5px; color: #37474f; font-weight: 600; margin-top: 4px; line-height: 1.25; }
   .mitem .badge { top: 0; right: calc(50% - 30px); }
+  /* promotion page */
+  .ptitle { background: #29a7e1; color: #fff; padding: 12px; font-size: 19px; font-weight: 800; text-align: center; position: sticky; top: 53px; z-index: 40; }
+  .ptitle .back { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+  .fchips { display: flex; gap: 7px; padding: 10px; overflow-x: auto; scrollbar-width: none; background: #fff; }
+  .fchips::-webkit-scrollbar { display: none; }
+  .fchip { flex: none; border: 1.5px solid #b0bec5; background: #fff; border-radius: 16px; padding: 5px 13px; font-weight: 700; color: #455a6b; cursor: pointer; font-size: 13px; }
+  .fchip.on { background: #29a7e1; color: #fff; border-color: #29a7e1; }
+  .pcard { border: 3px solid #d9a92c; border-radius: 12px; background: linear-gradient(120deg,#a8d8ff,#eaf6ff 55%,#bfe3ff); padding: 14px 13px; margin: 10px; position: relative; overflow: hidden; box-shadow: 0 2px 8px rgba(20,60,110,.18); cursor: pointer; min-height: 104px; }
+  .pcard .ttl { font-size: 20px; font-weight: 900; color: #0d47a1; text-shadow: 0 1px 0 #fff; line-height: 1.2; }
+  .pcard .sub { font-size: 15px; font-weight: 700; color: #37474f; margin-top: 3px; }
+  .pcard .prow { display: table; background: linear-gradient(180deg,#4db2ff,#1565d8); color: #fff; border-radius: 16px; padding: 4px 14px; font-weight: 700; font-size: 14px; margin-top: 6px; border: 1.5px solid #bfe0ff; }
+  .pcard .prow b { color: #ffe14d; font-size: 16px; }
+  .pcard .art { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 52px; }
+  .pcard .body { max-width: 74%; }
   #loader { position: fixed; inset: 0; background: rgba(255,255,255,.82); display: none; align-items: center; justify-content: center; z-index: 200; flex-direction: column; gap: 10px; color: #1565d8; font-weight: 700; }
   .spin { width: 38px; height: 38px; border: 4px solid #cfe4f5; border-top-color: #29a7e1; border-radius: 50%; animation: sp 0.7s linear infinite; }
   @keyframes sp { to { transform: rotate(360deg); } }
@@ -310,6 +324,55 @@
 
 <div id="loader"><div class="spin"></div>লোড হচ্ছে…</div>
 
+<!-- PROMO -->
+<div id="page-promo" class="hidden">
+  <div class="ptitle"><button class="back" onclick="showTab('home')">‹</button>প্রমোশন</div>
+  <div class="fchips">
+    <button class="fchip on" data-f="all" onclick="setFilter('all')">সব</button>
+    <button class="fchip" data-f="app" onclick="setFilter('app')">অ্যাপ ডাউনলোডে 999 পান</button>
+    <button class="fchip" data-f="invite" onclick="setFilter('invite')">জোট সহযোগিতা</button>
+    <button class="fchip" data-f="dep" onclick="setFilter('dep')">প্রথম জমা বোনাস</button>
+    <button class="fchip" data-f="vip" onclick="setFilter('vip')">VIP</button>
+  </div>
+  <div id="promoList">
+    <div class="pcard" data-cat="vip" onclick="claimVip()">
+      <div class="body">
+        <div class="ttl">ভিআইপি সদস্য পদ সুবিধা</div>
+        <div class="prow">প্রচারের বোনাস: <b>20,00,000</b></div>
+        <div class="prow">সাপ্তাহিক বেতন: <b>4,00,000</b></div>
+        <div class="prow">মাসিক বেতন: <b>20,00,000</b></div>
+      </div>
+      <div class="art">👑</div>
+    </div>
+    <div class="pcard" data-cat="invite" onclick="doInvite()">
+      <div class="body">
+        <div class="ttl">৩টি সুবিধা পেতে বন্ধুদের আমন্ত্রণ জানান</div>
+        <div class="prow"><b>৳300</b> প্রতিটি আমন্ত্রণে উপার্জন</div>
+        <div class="prow"><b>0.5%</b> প্রতিটি জমার মাধ্যমে উপার্জন</div>
+        <div class="prow"><b>1%</b> প্রতিটি বাজিতে উপার্জন</div>
+      </div>
+      <div class="art">🤝</div>
+    </div>
+    <div class="pcard" data-cat="dep" onclick="claimFirstDep()">
+      <div class="body">
+        <div class="ttl">প্রথম জমা বোনাস</div>
+        <div class="prow">সর্বোচ্চ <b>49%</b> পর্যন্ত</div>
+        <div class="sub">একটি অনন্য সুযোগ — এখনই নিন!</div>
+      </div>
+      <div class="art">🐺💰</div>
+    </div>
+    <div class="pcard" data-cat="app" onclick="claimBonus(999)">
+      <div class="body">
+        <div class="ttl">অ্যাপটি ডাউনলোড করুন</div>
+        <div class="sub">সর্বোচ্চ জিতুন</div>
+        <div class="prow">বোনাস: <b>999</b></div>
+      </div>
+      <div class="art">🧞‍♂️🎰</div>
+    </div>
+  </div>
+  <footer>FABET is a fun game with virtual money only. No real money, no prizes. 18+</footer>
+</div>
+
 <!-- BET SLIP -->
 <div id="slip">
   <div class="row" id="slipItems"></div>
@@ -325,7 +388,7 @@
 <div class="bnav">
   <button id="bn-home" class="on" onclick="showTab('home')"><span class="i">🏠</span><span class="t">হোম</span></button>
   <button id="bn-invite" onclick="doInvite()"><span class="i">🤝</span><span class="t">আমন্ত্রণ</span></button>
-  <button id="bn-promo" onclick="openRewards()"><span class="i">🎁</span><span class="dot"></span><span class="t">প্রমোশন</span></button>
+  <button id="bn-promo" onclick="showTab('promo')"><span class="i">🎁</span><span class="dot"></span><span class="t">প্রমোশন</span></button>
   <button id="bn-service" onclick="doService()"><span class="i">🎧</span><span class="t">সেবা</span></button>
   <button id="bn-member" onclick="showTab('member')"><span class="i">👤</span><span class="t">সদস্য</span><span class="badge">13</span></button>
 </div>
@@ -435,6 +498,26 @@ function showHelp() {
   modal('❓ সাহায্য কেন্দ্র', '<div style="text-align:left;font-size:13px">✈️ <b>Crash:</b> multiplier বাড়ার আগেই Cash Out করুন।<br>🎡 <b>Roulette:</b> Red/Black/Green/Number-এ বেট করুন।<br>🎰 <b>Slots:</b> 3টা মিললে বড় জিত।<br>⚽ <b>Sports:</b> odds বেছে slip থেকে বেট দিন, match live হবে।<br>💰 <b>Balance শেষ?</b> ডিপোজিট/Refill চাপলেই ৳100,000 ফ্রি!</div>');
 }
 
+/* ============ PROMOTIONS ============ */
+function setFilter(f) {
+  document.querySelectorAll('.fchip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
+  document.querySelectorAll('#promoList .pcard').forEach(card => card.style.display = (f === 'all' || card.dataset.cat === f) ? 'block' : 'none');
+}
+function claimVip() {
+  const last = parseInt(localStorage.getItem('fabet_vip') || '0');
+  if (Date.now() - last < 3600000) { modal('👑 VIP সুবিধা', 'সাপ্তাহিক বেতন ইতিমধ্যে নেওয়া হয়েছে।<br>আগামী সপ্তাহে আবার পাবেন!'); return; }
+  localStorage.setItem('fabet_vip', Date.now());
+  balance += 40000; save(); showBal(); logTxn('dep', 'VIP সাপ্তাহিক বেতন', 40000);
+  modal('👑 VIP সাপ্তাহিক বেতন!', '<b>৳40,000</b> আপনার balance-এ যোগ হয়েছে।<br>VIP1 সুবিধা উপভোগ করুন!');
+}
+function claimFirstDep() {
+  const last = parseInt(localStorage.getItem('fabet_firstdep') || '0');
+  if (Date.now() - last < 3600000) { modal('🎁 প্রথম জমা বোনাস', 'বোনাসটি ইতিমধ্যে নেওয়া হয়েছে। পরে আবার চেষ্টা করুন!'); return; }
+  localStorage.setItem('fabet_firstdep', Date.now());
+  balance += 4900; save(); showBal(); logTxn('dep', 'প্রথম জমা বোনাস 49%', 4900);
+  modal('🎉 প্রথম জমা বোনাস!', '<b>৳4,900</b> বোনাস আপনার balance-এ যোগ হয়েছে!');
+}
+
 /* ============ GAME GRID ============ */
 const TILES = [
   { g: 'crash',    cat: 'live', tag: 'FABET', art: '✈️', grad: 'linear-gradient(135deg,#1a1a2e,#e8322a)', nm: 'এভিয়েটর' },
@@ -459,26 +542,24 @@ let curCat = 'hot';
 function setCat(c) { curCat = c; document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.cat === c)); renderGrid(c); }
 
 /* ============ TABS ============ */
-function showTab(name) {
-  if (name === 'member') {
-    const ld = document.getElementById('loader');
-    ld.style.display = 'flex';
-    setTimeout(() => {
-      ld.style.display = 'none';
-      ['home','sports','casino','member'].forEach(p => document.getElementById('page-' + p).classList.toggle('hidden', p !== name));
-      document.getElementById('bn-home').classList.toggle('on', false);
-      document.getElementById('bn-member').classList.toggle('on', true);
-      document.getElementById('slip').style.display = 'none';
-      renderMember();
-      window.scrollTo(0, 0);
-    }, 650);
-    return;
-  }
-  ['home','sports','casino','member'].forEach(p => document.getElementById('page-' + p).classList.toggle('hidden', p !== name));
+const PAGES = ['home','sports','casino','member','promo'];
+function applyTab(name) {
+  PAGES.forEach(p => document.getElementById('page-' + p).classList.toggle('hidden', p !== name));
   document.getElementById('bn-home').classList.toggle('on', name === 'home');
   document.getElementById('bn-member').classList.toggle('on', name === 'member');
+  document.getElementById('bn-promo').classList.toggle('on', name === 'promo');
   document.getElementById('slip').style.display = (slip.length && (name === 'home' || name === 'sports')) ? 'block' : 'none';
+  if (name === 'member') renderMember();
   window.scrollTo(0, 0);
+}
+function showTab(name) {
+  if (name === 'member' || name === 'promo') {
+    const ld = document.getElementById('loader');
+    ld.style.display = 'flex';
+    setTimeout(() => { ld.style.display = 'none'; applyTab(name); }, 650);
+    return;
+  }
+  applyTab(name);
 }
 function openGame(g) {
   if (g === 'sports') { showTab('sports'); return; }
