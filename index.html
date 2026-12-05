@@ -233,6 +233,95 @@
   input[type=range] { width: 100%; accent-color: #29a7e1; }
   .sec60 { width: 60px; height: 60px; border-radius: 50%; background: #fdf3d3; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; }
   #logoutScreen { position: fixed; inset: 0; background: #fff; z-index: 500; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; text-align: center; padding: 20px; }
+  /* ===== NEW GAMES (Aviator / Ace / Cluster / Bounty) ===== */
+  .ggrid { display: grid; gap: 4px; margin: 8px auto; }
+  .gcell { display: flex; align-items: center; justify-content: center; border-radius: 7px; font-weight: 800; transition: transform .18s, opacity .18s; user-select: none; }
+  .gcell.win { box-shadow: 0 0 0 3px #ffd94d, 0 0 14px #ffd94d; transform: scale(1.07); z-index: 2; }
+  .gcell.pop { opacity: 0; transform: scale(.3); }
+  /* Aviator */
+  .avpanel { background: #14161c; color: #e8eaf0; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+  .avpanel h3 { color: #ff3355; margin: 0 0 8px; }
+  .avHist { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; min-height: 24px; }
+  .avPill { font-size: 11.5px; font-weight: 800; border-radius: 11px; padding: 2.5px 9px; color: #fff; background: #2b6cb0; }
+  .avPill.mid { background: #7b2d8b; } .avPill.hi { background: #d6336c; }
+  .avStage { position: relative; background: radial-gradient(ellipse at 30% 80%, #232733, #0b0d12); border-radius: 10px; height: 218px; overflow: hidden; }
+  #avCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #avPlane { position: absolute; font-size: 30px; transform: translate(-30%, 40%) rotate(-8deg); transition: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+  #avMult { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 900; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.6); pointer-events: none; }
+  #avMult.crashed { color: #ff3355; }
+  .avPanels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .avBet { background: #1e212b; border: 1px solid #333947; border-radius: 10px; padding: 9px; }
+  .avBet .amtrow { display: flex; gap: 5px; align-items: center; }
+  .avBet input[type=number] { background: #12141a; border: 1px solid #3a4152; color: #fff; border-radius: 7px; padding: 7px; font-size: 14px; width: 74px; }
+  .avBet .btn { width: 100%; margin-top: 7px; padding: 11px 4px; font-size: 15px; }
+  .avBet .btn.cash { background: #f08c00; color: #fff; }
+  .avBet .btn.wait { background: #3a4152; }
+  .avAuto { display: flex; align-items: center; gap: 5px; margin-top: 7px; font-size: 12px; color: #aeb6c6; flex-wrap: wrap; }
+  .avAuto input[type=number] { width: 58px; padding: 4px 6px; font-size: 12.5px; }
+  .avFake { margin-top: 10px; background: #191c24; border-radius: 9px; padding: 8px 10px; font-size: 12.5px; }
+  .avFake .fr { display: flex; justify-content: space-between; padding: 2.5px 0; border-bottom: 1px solid #262b38; color: #c6ccd9; }
+  .avFake .fr:last-child { border-bottom: none; }
+  .avFake .fr .cw { color: #37d67a; font-weight: 700; }
+  /* Super Ace */
+  .acepanel { background: linear-gradient(160deg,#0b5d2e,#083d1e); color: #eafff2; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(6,60,30,.4); }
+  .acepanel h3 { color: #ffd94d; margin: 0 0 4px; }
+  .acedx { background: linear-gradient(160deg,#7a0d16,#4d060c); color: #fff4e0; }
+  .acedx h3 { color: #ffd94d; }
+  .acecell { background: #fdfdf8; color: #1c2733; height: 52px; font-size: 19px; flex-direction: column; line-height: 1.02; border-radius: 7px; }
+  .acecell small { font-size: 14px; }
+  .acecell.red { color: #d32f2f; }
+  .acecell.gold { background: linear-gradient(160deg,#ffe066,#f5b301); color: #5c4300; }
+  .acecell.wild { background: linear-gradient(160deg,#7e57c2,#311b92); color: #fff; }
+  .trail { display: flex; gap: 5px; justify-content: center; margin: 7px 0; flex-wrap: wrap; }
+  .trail span { background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.35); color: #fff; border-radius: 13px; padding: 2.5px 11px; font-weight: 800; font-size: 13px; }
+  .trail span.on { background: #f5b301; border-color: #ffd94d; color: #3a2a00; box-shadow: 0 0 10px #f5b301; }
+  .paymini { width: 100%; font-size: 12px; border-collapse: collapse; opacity: .92; }
+  .paymini td { padding: 1.5px 4px; }
+  /* Cluster (Teddy / Elements) */
+  .tedpanel { background: linear-gradient(160deg,#ffe3ef,#fff5f9); color: #6d214f; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(180,80,130,.25); }
+  .tedpanel h3 { color: #d6336c; margin: 0 0 4px; }
+  .tedcell { background: #fff; height: 47px; font-size: 25px; border-radius: 10px; box-shadow: inset 0 -3px 0 rgba(214,51,108,.14); }
+  .elepanel { background: linear-gradient(160deg,#1b1040,#31135e); color: #e9e4ff; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(30,10,80,.5); }
+  .elepanel h3 { color: #8be9fd; margin: 0 0 4px; }
+  .elecell { background: rgba(255,255,255,.1); height: 47px; font-size: 25px; border-radius: 10px; border: 1px solid rgba(139,233,253,.25); }
+  .bombTag { display: inline-block; background: linear-gradient(160deg,#ff5f6d,#c21807); color: #fff; font-weight: 900; border-radius: 12px; padding: 2px 12px; font-size: 14px; box-shadow: 0 0 10px rgba(255,60,60,.55); }
+  /* Wild Bounty */
+  .boupanel { background: linear-gradient(160deg,#5d3a17,#3a2208); color: #ffedc9; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(60,35,0,.5); }
+  .boupanel h3 { color: #ffcf5c; margin: 0 0 4px; }
+  .boucell { background: linear-gradient(180deg,#fdf6e0,#f3dfae); color: #263238; height: 50px; font-size: 23px; border-radius: 7px; }
+  .boucell.frame { box-shadow: 0 0 0 3px #ffd700, 0 0 14px #ffd700; background: linear-gradient(180deg,#fff3c4,#ffd94d); }
+  .fsTag { display: inline-block; background: #b8860b; color: #fff; font-weight: 800; border-radius: 11px; padding: 2px 11px; font-size: 12.5px; }
+  /* Aviator addendum: auto rounds, panel tabs, lists */
+  .avTopRow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .avOnline { font-size: 12px; color: #9fe870; background: #1e212b; border: 1px solid #333947; padding: 3px 9px; border-radius: 11px; font-weight: 700; }
+  .avSetBtn { background: #1e212b; border: 1px solid #333947; color: #e8eaf0; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 13px; font-weight: 700; }
+  #avWait { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 11px; background: rgba(8,9,13,.5); z-index: 3; }
+  .avWaitTxt { color: #fff; font-weight: 800; font-size: 17px; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  .avWaitWrap { width: 62%; height: 8px; background: #2a2f3d; border-radius: 5px; overflow: hidden; }
+  #avWaitBar { height: 100%; width: 100%; background: linear-gradient(90deg,#ff3355,#f5b301); border-radius: 5px; }
+  .avPTabs { display: flex; background: #12141a; border-radius: 8px; padding: 3px; margin-bottom: 8px; }
+  .avPTabs button { flex: 1; background: none; border: none; color: #8f97a8; font-weight: 800; padding: 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .avPTabs button.on { background: #2c3242; color: #fff; }
+  .avAmtRow { display: flex; gap: 5px; align-items: stretch; }
+  .avStep { background: #2c3242; color: #fff; border: 1px solid #3a4152; border-radius: 7px; width: 38px; font-size: 18px; font-weight: 900; cursor: pointer; }
+  .avAmtRow input[type=number] { flex: 1; text-align: center; width: auto; }
+  .avChips { display: flex; gap: 5px; margin-top: 6px; }
+  .avChips button { flex: 1; background: #262b38; color: #ffd94d; border: 1px solid #3a4152; border-radius: 13px; padding: 4px 2px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .avBigBtn { width: 100%; margin-top: 8px; padding: 12px 4px; font-size: 15.5px; border-radius: 9px; }
+  .avBigBtn.cashred { background: #e03131; color: #fff; }
+  .avBigBtn.waitst { background: #3a4152; color: #dfe5ee; }
+  .avAutoRow { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: 12px; color: #aeb6c6; }
+  .avAutoRow input[type=number], .avAutoRow select { background: #12141a; border: 1px solid #3a4152; color: #fff; border-radius: 6px; padding: 5px 7px; font-size: 12.5px; width: 98px; }
+  .avLists { margin-top: 10px; background: #191c24; border-radius: 9px; padding: 8px 10px; }
+  .avLTabs { display: flex; gap: 5px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+  .avLTabs button { background: #262b38; border: none; color: #aeb6c6; font-weight: 800; font-size: 12.5px; padding: 5px 12px; border-radius: 13px; cursor: pointer; }
+  .avLTabs button.on { background: #ff3355; color: #fff; }
+  .avTotal { margin-left: auto; font-size: 12.5px; color: #ffd94d; font-weight: 800; }
+  .avLists .fr { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; border-bottom: 1px solid #262b38; color: #c6ccd9; font-size: 12.5px; }
+  .avLists .fr:last-child { border-bottom: none; }
+  .avLists .fr .cw { color: #37d67a; font-weight: 700; }
+  .avLists .fr .ls { color: #ff6b81; font-weight: 700; }
+  .avLists .fr.own { background: rgba(245,179,1,.1); border-radius: 5px; padding-left: 5px; padding-right: 5px; }
 </style>
 </head>
 <body>
@@ -448,6 +537,168 @@
       <button class="btn gold" id="lotBtn" onclick="playLottery()">🎟️ Draw করুন</button>
       <div class="msg" id="lotMsg"></div>
     </div>
+  </div>
+
+  <div class="avpanel hidden" id="game-aviator">
+    <div class="avTopRow">
+      <h3 style="margin:0">✈️ Aviator <span style="font-size:11px;background:#ff3355;color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle">SPRIBE</span></h3>
+      <span class="avOnline">👥 <span id="avOnline">1,732</span> online</span>
+      <span style="margin-left:auto;display:flex;gap:6px">
+        <button class="avSetBtn" id="avSoundBtn" onclick="avSoundTgl()">🔊</button>
+        <button class="avSetBtn" onclick="avRules()">❓ Rules</button>
+      </span>
+    </div>
+    <div class="avHist" id="avHist"></div>
+    <div class="avStage">
+      <canvas id="avCanvas" width="640" height="436"></canvas>
+      <div id="avMult"></div>
+      <div id="avPlane" style="left:8px;bottom:10px">✈️</div>
+      <div id="avWait">
+        <div class="avWaitTxt">⏳ Waiting for next round</div>
+        <div class="avWaitWrap"><div id="avWaitBar"></div></div>
+      </div>
+    </div>
+    <div class="avPanels">
+      <div class="avBet" id="avP0">
+        <div class="avPTabs">
+          <button class="on" id="avPtBet0" onclick="avPTab(0,'bet')">Bet</button>
+          <button id="avPtAuto0" onclick="avPTab(0,'auto')">Auto</button>
+        </div>
+        <div id="avTabBet0">
+          <div class="avAmtRow">
+            <button class="avStep" onclick="avStep(0,-1)">−</button>
+            <input type="number" id="avAmt0" value="500" min="10" oninput="avBtns()">
+            <button class="avStep" onclick="avStep(0,1)">+</button>
+          </div>
+          <div class="avChips">
+            <button onclick="setAmt('avAmt0',100);avBtns()">100</button>
+            <button onclick="setAmt('avAmt0',200);avBtns()">200</button>
+            <button onclick="setAmt('avAmt0',500);avBtns()">500</button>
+            <button onclick="setAmt('avAmt0',10000);avBtns()">10,000</button>
+          </div>
+          <button class="btn avBigBtn" id="avBtn0" onclick="avPanelBtn(0)">Bet 500 BDT</button>
+        </div>
+        <div id="avTabAuto0" class="hidden">
+          <label class="avAuto"><input type="checkbox" id="avABOn0" onchange="avABTgl(0)"> <b>Auto Bet</b></label>
+          <div class="avAutoRow"><span>Bet amount (BDT)</span><input type="number" id="avABAmt0" value="500" min="10"></div>
+          <div class="avAutoRow"><span>Number of rounds</span><select id="avABRounds0"><option value="-1">∞</option><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></div>
+          <div class="avAutoRow"><span>Stop if balance decreases by</span><input type="number" id="avABDec0" placeholder="0 = off" min="0"></div>
+          <div class="avAutoRow"><span>Stop if balance increases by</span><input type="number" id="avABInc0" placeholder="0 = off" min="0"></div>
+          <div class="avAutoRow"><span>Stop if single win exceeds</span><input type="number" id="avABWin0" placeholder="0 = off" min="0"></div>
+          <label class="avAuto"><input type="checkbox" id="avACOn0"> <b>Auto Cash Out</b> <input type="number" id="avACAt0" value="2.00" step="0.1" min="1.01"> x</label>
+        </div>
+        <div class="msg" id="avMsg0" style="font-size:12.5px;min-height:17px"></div>
+      </div>
+      <div class="avBet" id="avP1">
+        <div class="avPTabs">
+          <button class="on" id="avPtBet1" onclick="avPTab(1,'bet')">Bet</button>
+          <button id="avPtAuto1" onclick="avPTab(1,'auto')">Auto</button>
+        </div>
+        <div id="avTabBet1">
+          <div class="avAmtRow">
+            <button class="avStep" onclick="avStep(1,-1)">−</button>
+            <input type="number" id="avAmt1" value="500" min="10" oninput="avBtns()">
+            <button class="avStep" onclick="avStep(1,1)">+</button>
+          </div>
+          <div class="avChips">
+            <button onclick="setAmt('avAmt1',100);avBtns()">100</button>
+            <button onclick="setAmt('avAmt1',200);avBtns()">200</button>
+            <button onclick="setAmt('avAmt1',500);avBtns()">500</button>
+            <button onclick="setAmt('avAmt1',10000);avBtns()">10,000</button>
+          </div>
+          <button class="btn avBigBtn" id="avBtn1" onclick="avPanelBtn(1)">Bet 500 BDT</button>
+        </div>
+        <div id="avTabAuto1" class="hidden">
+          <label class="avAuto"><input type="checkbox" id="avABOn1" onchange="avABTgl(1)"> <b>Auto Bet</b></label>
+          <div class="avAutoRow"><span>Bet amount (BDT)</span><input type="number" id="avABAmt1" value="500" min="10"></div>
+          <div class="avAutoRow"><span>Number of rounds</span><select id="avABRounds1"><option value="-1">∞</option><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></div>
+          <div class="avAutoRow"><span>Stop if balance decreases by</span><input type="number" id="avABDec1" placeholder="0 = off" min="0"></div>
+          <div class="avAutoRow"><span>Stop if balance increases by</span><input type="number" id="avABInc1" placeholder="0 = off" min="0"></div>
+          <div class="avAutoRow"><span>Stop if single win exceeds</span><input type="number" id="avABWin1" placeholder="0 = off" min="0"></div>
+          <label class="avAuto"><input type="checkbox" id="avACOn1"> <b>Auto Cash Out</b> <input type="number" id="avACAt1" value="2.00" step="0.1" min="1.01"> x</label>
+        </div>
+        <div class="msg" id="avMsg1" style="font-size:12.5px;min-height:17px"></div>
+      </div>
+    </div>
+    <div class="avLists">
+      <div class="avLTabs">
+        <button class="on" id="avLtAll" onclick="avListTab('all')">All Bets</button>
+        <button id="avLtPrev" onclick="avListTab('prev')">Previous</button>
+        <button id="avLtTop" onclick="avListTab('top')">Top</button>
+        <span class="avTotal" id="avTotalWin">Total win: ৳0</span>
+      </div>
+      <div id="avAllList"></div>
+      <div id="avPrevList" class="hidden"></div>
+      <div id="avTopList" class="hidden"></div>
+    </div>
+  </div>
+
+  <div class="acepanel hidden" id="game-superace">
+    <h3>♠️ Super Ace <span style="font-size:11px;background:#f5b301;color:#111;border-radius:8px;padding:2px 8px;vertical-align:middle">JILI</span></h3>
+    <div style="font-size:12.5px;opacity:.9">কার্ড মিলিয়ে জিতুন — cascade-এ multiplier বাড়ে! Golden card জিতলে Wild হয়ে যায়।</div>
+    <div class="trail" id="superaceTrail"></div>
+    <div class="ggrid" id="superaceGrid" style="grid-template-columns:repeat(5,1fr)"></div>
+    <div style="text-align:center">
+      <div class="chips" style="justify-content:center"><button onclick="setAmt('superaceAmt',100)">100</button><button onclick="setAmt('superaceAmt',500)">500</button><button onclick="setAmt('superaceAmt',1000)">1,000</button><button onclick="setAmt('superaceAmt',5000)">5,000</button></div>
+      <input type="number" class="amtin" id="superaceAmt" value="500" min="10">
+      <button class="btn gold" id="superaceBtn" onclick="aceSpin('superace')">SPIN</button>
+      <div class="msg" id="superaceMsg"></div>
+    </div>
+    <table class="paymini"><tr><td>যেকোনো কার্ড</td><td>3টি = x0.3</td><td>4টি = x0.8</td><td>5টি = x2</td><td>6+ = x5</td></tr></table>
+  </div>
+
+  <div class="acepanel acedx hidden" id="game-superacedx">
+    <h3>🃏 Super Ace Deluxe <span style="font-size:11px;background:#ffd94d;color:#7a0d16;border-radius:8px;padding:2px 8px;vertical-align:middle">DELUXE</span></h3>
+    <div style="font-size:12.5px;opacity:.92">Deluxe সংস্করণ — Joker wild + multiplier trail x10 পর্যন্ত!</div>
+    <div class="trail" id="superacedxTrail"></div>
+    <div class="ggrid" id="superacedxGrid" style="grid-template-columns:repeat(5,1fr)"></div>
+    <div style="text-align:center">
+      <div class="chips" style="justify-content:center"><button onclick="setAmt('superacedxAmt',100)">100</button><button onclick="setAmt('superacedxAmt',500)">500</button><button onclick="setAmt('superacedxAmt',1000)">1,000</button><button onclick="setAmt('superacedxAmt',5000)">5,000</button></div>
+      <input type="number" class="amtin" id="superacedxAmt" value="500" min="10">
+      <button class="btn gold" id="superacedxBtn" onclick="aceSpin('superacedx')">SPIN</button>
+      <div class="msg" id="superacedxMsg"></div>
+    </div>
+    <table class="paymini"><tr><td>যেকোনো কার্ড</td><td>3টি = x0.3</td><td>4টি = x0.8</td><td>5টি = x2</td><td>6+ = x5</td></tr></table>
+  </div>
+
+  <div class="tedpanel hidden" id="game-teddy">
+    <h3>🧸 Sugar Teddy x1000 <span style="font-size:11px;background:#ff8fab;color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle">BNG</span></h3>
+    <div style="font-size:12.5px">একই candy 8+ এলেই জিত! Tumble আর multiplier bomb — সর্বোচ্চ <b>x1000</b>!</div>
+    <div class="ggrid" id="teddyGrid" style="grid-template-columns:repeat(6,1fr)"></div>
+    <div style="text-align:center">
+      <div class="chips" style="justify-content:center"><button onclick="setAmt('teddyAmt',100)">100</button><button onclick="setAmt('teddyAmt',500)">500</button><button onclick="setAmt('teddyAmt',1000)">1,000</button><button onclick="setAmt('teddyAmt',5000)">5,000</button></div>
+      <input type="number" class="amtin" id="teddyAmt" value="500" min="10">
+      <button class="btn gold" id="teddyBtn" onclick="clusterSpin('teddy')">SPIN</button>
+      <div class="msg" id="teddyMsg"></div>
+    </div>
+    <table class="paymini" style="color:#6d214f"><tr><td>🧸</td><td>8–9: x1.5</td><td>10–11: x4</td><td>12+: x12</td><td>🍭🍬</td><td>x0.8 / x2 / x6</td><td>🍩🍓🍋</td><td>x0.4 / x1 / x3</td></tr></table>
+  </div>
+
+  <div class="elepanel hidden" id="game-elements">
+    <h3>🦸 Super Elements <span style="font-size:11px;background:#7e57c2;color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle">FC</span></h3>
+    <div style="font-size:12.5px;opacity:.92">Element hero-দের cluster জিত! Hero Power যেকোনো symbol বদলে দিতে পারে — orb সর্বোচ্চ <b>x50</b>।</div>
+    <div class="ggrid" id="elementsGrid" style="grid-template-columns:repeat(6,1fr)"></div>
+    <div style="text-align:center">
+      <div class="chips" style="justify-content:center"><button onclick="setAmt('elementsAmt',100)">100</button><button onclick="setAmt('elementsAmt',500)">500</button><button onclick="setAmt('elementsAmt',1000)">1,000</button><button onclick="setAmt('elementsAmt',5000)">5,000</button></div>
+      <input type="number" class="amtin" id="elementsAmt" value="500" min="10">
+      <button class="btn gold" id="elementsBtn" onclick="clusterSpin('elements')">SPIN</button>
+      <div class="msg" id="elementsMsg"></div>
+    </div>
+    <table class="paymini"><tr><td>🦸</td><td>8–9: x1.5</td><td>10–11: x4</td><td>12+: x12</td><td>🔥💧</td><td>x0.8 / x2 / x6</td><td>⚡🌪️🪨</td><td>x0.4 / x1 / x3</td></tr></table>
+  </div>
+
+  <div class="boupanel hidden" id="game-bounty">
+    <h3>🤠 Wild Bounty Showdown <span style="font-size:11px;background:#b8860b;color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle">PG</span></h3>
+    <div style="font-size:12.5px;opacity:.92">বাম থেকে ডানে মিললেই জিত (Ways)। ⭐ 3+ scatter = <b>8 Free Spins</b> + golden frame wild!</div>
+    <div id="bouFsBar" style="min-height:24px;margin-top:4px"></div>
+    <div class="ggrid" id="bountyGrid" style="grid-template-columns:repeat(5,1fr)"></div>
+    <div style="text-align:center">
+      <div class="chips" style="justify-content:center"><button onclick="setAmt('bountyAmt',100)">100</button><button onclick="setAmt('bountyAmt',500)">500</button><button onclick="setAmt('bountyAmt',1000)">1,000</button><button onclick="setAmt('bountyAmt',5000)">5,000</button></div>
+      <input type="number" class="amtin" id="bountyAmt" value="500" min="10">
+      <button class="btn gold" id="bountyBtn" onclick="bountySpin()">SPIN</button>
+      <div class="msg" id="bountyMsg"></div>
+    </div>
+    <table class="paymini"><tr><td>🤠</td><td>3: x2.5</td><td>4: x6</td><td>5: x15</td><td>🔫💰</td><td>x1 / x2.5 / x6</td><td>⭐🐴🌵</td><td>x0.6 / x1.5 / x4</td><td>A K Q J</td><td>x0.3 / x0.8 / x2</td></tr></table>
   </div>
 </div>
 
@@ -676,9 +927,12 @@ function renderWinners() {
 
 /* ============ GAME GRID ============ */
 const TILES = [
-  { g: 'crash',    cat: 'hot live', tag: 'SPRIBE', art: '✈️', grad: 'linear-gradient(135deg,#1a1a2e,#e8322a)', nm: 'এভিয়েটর' },
-  { g: 'slots',    cat: 'hot slot', tag: 'JILI',   art: '👑', grad: 'linear-gradient(135deg,#0d7a3f,#7ed321)', nm: 'সুপার এইস' },
-  { g: 'slots',    cat: 'hot slot', tag: 'BNG',    art: '🧸', grad: 'linear-gradient(135deg,#29a7e1,#7ed6ff)', nm: 'সুগার টেডি x1000' },
+  { g: 'aviator',    cat: 'hot live', tag: 'SPRIBE', art: '✈️', grad: 'linear-gradient(135deg,#14161c,#e8322a)', nm: 'এভিয়েটর' },
+  { g: 'superace',   cat: 'hot slot', tag: 'JL',   art: '♠️', grad: 'linear-gradient(135deg,#0d7a3f,#7ed321)', nm: 'সুপার এইস' },
+  { g: 'teddy',      cat: 'hot slot', tag: 'BNG',  art: '🧸', grad: 'linear-gradient(135deg,#ff8fab,#ffd6e7)', nm: 'সুগার টেডি x1000' },
+  { g: 'bounty',     cat: 'hot slot', tag: 'PG',   art: '🤠', grad: 'linear-gradient(135deg,#8a5a19,#e0a83c)', nm: 'ওয়াইল্ড বাউন্টি' },
+  { g: 'superacedx', cat: 'hot slot', tag: 'JL',   art: '🃏', grad: 'linear-gradient(135deg,#8f0f1a,#f5b301)', nm: 'সুপার এইস ডিলাক্স' },
+  { g: 'elements',   cat: 'hot slot', tag: 'FC',   art: '🦸', grad: 'linear-gradient(135deg,#31135e,#29a7e1)', nm: 'সুপার এলিমেন্টস' },
   { g: 'slots',    cat: 'slot',     tag: 'PG',     art: '🐯', grad: 'linear-gradient(135deg,#e65100,#ffb300)', nm: 'ফরচুন টাইগার' },
   { g: 'slots',    cat: 'slot',     tag: 'PG',     art: '🐲', grad: 'linear-gradient(135deg,#00695c,#4db6ac)', nm: 'ফরচুন ড্রাগন' },
   { g: 'slots',    cat: 'hot slot', tag: 'JILI',   art: '💰', grad: 'linear-gradient(135deg,#4a148c,#ce93d8)', nm: 'মানি কামিং' },
@@ -739,7 +993,7 @@ function openGame(g) {
   if (g === 'sports') { showTab('sports'); return; }
   if (g === 'fish') { modal('🎣 ফিশিং', 'এই গেমটি <b>শীঘ্রই আসছে</b>!<br>ততক্ষণে অন্য গেমগুলো খেলুন।'); return; }
   showTab('casino');
-  ['crash','roulette','slots','dice','hilo','lottery'].forEach(x => document.getElementById('game-' + x).classList.toggle('hidden', x !== g));
+  ['crash','roulette','slots','dice','hilo','lottery','aviator','superace','superacedx','teddy','elements','bounty'].forEach(x => document.getElementById('game-' + x).classList.toggle('hidden', x !== g));
   document.getElementById('slip').style.display = 'none';
   setTimeout(() => document.getElementById('game-' + g).scrollIntoView({ behavior: 'smooth' }), 50);
 }
@@ -1562,6 +1816,501 @@ function maybeVipPopup() {
   }, 900);
 }
 
+/* ============ HELPERS (new games) ============ */
+function gid(id) { return document.getElementById(id); }
+
+/* ============ AVIATOR ============ */
+const AVNAMES = ['Rahim***', 'Karim***', 'Sumon***', 'Arif***', 'Tanvir***', 'Hasan***', 'Rubel***', 'Sakib***', 'Naim***', 'Imran***', 'Fahim***', 'Rakib***', 'Jony***', 'Milon***'];
+const AV_STEPS = [10, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
+function avNewPanel() { return { inR: false, amt: 0, cashed: false, queued: false, win: 0, tab: 'bet', ab: { on: false, left: -1, startBal: 0, placed: false } }; }
+const av = { state: 'wait', waitStart: 0, overAt: 0, mult: 1, crashAt: 2, t0: 0, pts: [], hist: [], fakes: [], userHist: [], top: [], online: 1732, sound: true, lastAll: 0, panels: [avNewPanel(), avNewPanel()] };
+function avInit() {
+  avTopGen(); avFakeGen(); avDraw();
+  avStartWait();
+  setInterval(avLoop, 50);
+  setInterval(() => { av.online = Math.max(1480, Math.min(2190, av.online + Math.floor(Math.random() * 41) - 19)); const e = gid('avOnline'); if (e) e.textContent = fmt(av.online); }, 2000);
+}
+function avLoop() {
+  if (av.state === 'wait') {
+    const left = 5 - (Date.now() - av.waitStart) / 1000;
+    const bar = gid('avWaitBar'); if (bar) bar.style.width = Math.max(0, left / 5 * 100) + '%';
+    if (left <= 0) avTakeoff();
+  } else if (av.state === 'fly') avTick();
+  else if (av.state === 'over' && Date.now() - av.overAt > 1800) avStartWait();
+}
+function avStartWait() {
+  av.state = 'wait'; av.waitStart = Date.now(); av.mult = 1; av.pts = [];
+  av.panels.forEach(p => { p.cashed = false; p.win = 0; p.ab.placed = false; if (p.queued) { p.queued = false; p.inR = true; } else p.inR = false; });
+  avFakeGen();
+  const w = gid('avWait'); if (w) w.style.display = 'flex';
+  const plane = gid('avPlane'); plane.style.transition = 'none'; plane.style.left = '8px'; plane.style.bottom = '10px'; plane.style.opacity = '1';
+  const mEl = gid('avMult'); mEl.classList.remove('crashed'); mEl.textContent = '';
+  avDraw();
+  avAutoBets();
+  avBtns(); avRenderAll();
+}
+function avRenderHist() { gid('avHist').innerHTML = av.hist.slice(0, 14).map(m => '<span class="avPill' + (m >= 10 ? ' hi' : m >= 2 ? ' mid' : '') + '">' + m.toFixed(2) + 'x</span>').join(''); }
+function avTopGen() {
+  av.top = [];
+  for (let i = 0; i < 10; i++) {
+    const bet = [200, 500, 1000, 2000, 5000, 10000, 20000][Math.floor(Math.random() * 7)];
+    const m = Math.round((5 + Math.random() * 420) * 100) / 100;
+    av.top.push({ n: AVNAMES[Math.floor(Math.random() * AVNAMES.length)], bet: bet, m: m, win: Math.round(bet * m) });
+  }
+  av.top.sort((a, b) => b.win - a.win);
+}
+function avFakeGen() {
+  av.fakes = [];
+  const n = 7 + Math.floor(Math.random() * 6);
+  for (let i = 0; i < n; i++) av.fakes.push({ n: AVNAMES[Math.floor(Math.random() * AVNAMES.length)], amt: [100, 200, 300, 500, 1000, 2000, 5000][Math.floor(Math.random() * 7)], out: 0, at: 0 });
+}
+function avRenderAll() {
+  const own = av.panels.map((p, i) => {
+    if (!p.inR && !p.queued) return '';
+    const right = p.cashed ? '<span class="cw">@' + (p.atM || 0).toFixed(2) + 'x → ৳' + fmt(p.win) + '</span>'
+      : p.queued ? '<span style="color:#ffd94d">next round</span>'
+      : av.state === 'fly' ? '<span>live ' + av.mult.toFixed(2) + 'x</span>' : '<span>—</span>';
+    return '<div class="fr own"><span>🧑 You (Panel ' + (i + 1) + ')</span><span>৳' + fmt(p.amt) + '</span>' + right + '</div>';
+  }).join('');
+  gid('avAllList').innerHTML = own + av.fakes.map(f => '<div class="fr"><span>' + f.n + '</span><span>৳' + fmt(f.amt) + '</span>' + (f.out ? '<span class="cw">@' + f.at.toFixed(2) + 'x → ৳' + fmt(f.out) + '</span>' : '<span style="color:#59637a">—</span>') + '</div>').join('');
+  gid('avPrevList').innerHTML = av.userHist.length ? av.userHist.map(h => '<div class="fr"><span>' + (h.res === 'win' ? '✅' : '💥') + ' ' + h.at.toFixed(2) + 'x</span><span>৳' + fmt(h.amt) + '</span>' + (h.res === 'win' ? '<span class="cw">+৳' + fmt(h.win) + '</span>' : '<span class="ls">−৳' + fmt(h.amt) + '</span>') + '</div>').join('') : '<div class="fr"><span style="color:#59637a">এখনো কোনো রাউন্ড খেলেননি</span></div>';
+  gid('avTopList').innerHTML = av.top.map(t => '<div class="fr"><span>🏆 ' + t.n + '</span><span>' + t.m.toFixed(2) + 'x • ৳' + fmt(t.bet) + '</span><span class="cw">৳' + fmt(t.win) + '</span></div>').join('');
+  const tw = av.userHist.reduce((a, h) => a + (h.res === 'win' ? h.win : 0), 0);
+  gid('avTotalWin').textContent = 'Total win: ৳' + fmt(tw);
+}
+function avListTab(t) {
+  ['all', 'prev', 'top'].forEach(x => {
+    gid('av' + (x === 'all' ? 'All' : x === 'prev' ? 'Prev' : 'Top') + 'List').classList.toggle('hidden', x !== t);
+    gid('avLt' + (x === 'all' ? 'All' : x === 'prev' ? 'Prev' : 'Top')).classList.toggle('on', x === t);
+  });
+  if (t === 'prev' || t === 'all') avRenderAll();
+}
+function avPTab(i, tab) {
+  av.panels[i].tab = tab;
+  gid('avTabBet' + i).classList.toggle('hidden', tab !== 'bet');
+  gid('avTabAuto' + i).classList.toggle('hidden', tab !== 'auto');
+  gid('avPtBet' + i).classList.toggle('on', tab === 'bet');
+  gid('avPtAuto' + i).classList.toggle('on', tab === 'auto');
+}
+function avStep(i, dir) {
+  const inp = gid('avAmt' + i);
+  let v = parseFloat(inp.value) || 500;
+  let idx = 0, best = 1e18;
+  AV_STEPS.forEach((s, k) => { if (Math.abs(s - v) < best) { best = Math.abs(s - v); idx = k; } });
+  idx = Math.max(0, Math.min(AV_STEPS.length - 1, idx + dir));
+  inp.value = AV_STEPS[idx];
+  avBtns();
+}
+function avBtns() {
+  av.panels.forEach((p, i) => {
+    const b = gid('avBtn' + i); if (!b) return;
+    const inpAmt = parseFloat(gid('avAmt' + i).value) || 0;
+    if (p.cashed) { b.textContent = '✓ Cashed ৳' + fmt(p.win); b.className = 'btn avBigBtn waitst'; b.disabled = true; }
+    else if (p.inR && av.state === 'fly') { b.textContent = '💸 Cash Out ৳' + fmt(p.amt * av.mult); b.className = 'btn avBigBtn cashred'; b.disabled = false; }
+    else if (p.inR && av.state === 'wait') { b.textContent = '✕ Cancel'; b.className = 'btn avBigBtn waitst'; b.disabled = false; }
+    else if (p.queued) { b.textContent = '⏳ Next Round — ✕ Cancel'; b.className = 'btn avBigBtn waitst'; b.disabled = false; }
+    else if (av.state === 'over') { b.textContent = 'Wait…'; b.className = 'btn avBigBtn waitst'; b.disabled = true; }
+    else if (av.state === 'fly') { b.textContent = 'Bet ' + fmt(inpAmt) + ' BDT (Next)'; b.className = 'btn avBigBtn'; b.disabled = false; }
+    else { b.textContent = 'Bet ' + fmt(inpAmt) + ' BDT'; b.className = 'btn avBigBtn'; b.disabled = false; }
+  });
+}
+function avDraw() {
+  const cv = gid('avCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 54) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  if (av.pts.length > 1) {
+    ctx.beginPath();
+    av.pts.forEach((p, i) => { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+    ctx.strokeStyle = '#ff3355'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.lineTo(av.pts[av.pts.length - 1][0], H); ctx.lineTo(av.pts[0][0], H); ctx.closePath();
+    ctx.fillStyle = 'rgba(255,51,85,.13)'; ctx.fill();
+  }
+}
+function avPoint(t, mult) {
+  const W = 640, H = 436;
+  const px = Math.min(W - 56, 14 + t * 30);
+  const frac = Math.min(1, Math.log(Math.max(mult, 1)) / Math.log(60));
+  const py = H - 18 - frac * (H - 60);
+  return [px, py];
+}
+function avPanelBtn(i) {
+  const p = av.panels[i], msg = gid('avMsg' + i);
+  if (av.state === 'fly' && p.inR && !p.cashed) { avCash(i); return; }
+  if (p.inR && av.state === 'wait') {
+    balance += p.amt; save(); showBal();
+    if (p.ab.placed) avStopAuto(i, '');
+    p.inR = false; p.amt = 0; p.ab.placed = false;
+    msg.textContent = 'Bet cancelled — refund হয়ে গেছে';
+    avBtns(); avRenderAll(); return;
+  }
+  if (p.queued) {
+    balance += p.amt; save(); showBal();
+    p.queued = false; p.amt = 0;
+    msg.textContent = 'Next round-এর bet cancelled — refund হয়ে গেছে';
+    avBtns(); avRenderAll(); return;
+  }
+  if (p.inR || p.cashed || av.state === 'over') return;
+  const amt = takeStake(gid('avAmt' + i).value, msg);
+  if (amt === null) return;
+  p.amt = amt;
+  if (av.state === 'fly') { p.queued = true; msg.innerHTML = '<span style="color:#ffd94d">পরের রাউন্ডের জন্য bet বসানো হয়েছে ✓</span>'; }
+  else { p.inR = true; msg.textContent = ''; }
+  avBtns(); avRenderAll();
+}
+function avTakeoff() {
+  av.state = 'fly'; av.t0 = Date.now(); av.mult = 1; av.pts = [];
+  av.crashAt = Math.max(1, Math.min(100, 0.97 / (1 - Math.random())));
+  const w = gid('avWait'); if (w) w.style.display = 'none';
+  const plane = gid('avPlane'); plane.style.transition = 'none'; plane.style.opacity = '1';
+  gid('avMult').classList.remove('crashed');
+  avBtns(); avRenderAll();
+}
+function avTick() {
+  const t = (Date.now() - av.t0) / 1000;
+  av.mult = Math.exp(0.115 * t);
+  av.panels.forEach((p, i) => {
+    if (p.inR && !p.cashed && gid('avACOn' + i).checked) {
+      const at = parseFloat(gid('avACAt' + i).value) || 0;
+      if (at >= 1.01 && av.mult >= at) avCash(i);
+    }
+  });
+  if (av.mult >= av.crashAt) { avCrash(); return; }
+  const pt = avPoint(t, av.mult); av.pts.push(pt);
+  avDraw();
+  const plane = gid('avPlane');
+  plane.style.left = (pt[0] / 640 * 100) + '%';
+  plane.style.bottom = ((436 - pt[1]) / 436 * 100) + '%';
+  gid('avMult').textContent = av.mult.toFixed(2) + 'x';
+  let changed = false;
+  av.fakes.forEach(f => { if (!f.out && av.mult > 1.3 && Math.random() < 0.03) { f.out = Math.round(f.amt * av.mult); f.at = av.mult; changed = true; } });
+  if (changed || Date.now() - av.lastAll > 450) { av.lastAll = Date.now(); avRenderAll(); }
+  avBtns();
+}
+function avCash(i) {
+  const p = av.panels[i];
+  if (!p.inR || p.cashed || av.state !== 'fly') return;
+  p.cashed = true; p.atM = av.mult; p.win = Math.round(p.amt * av.mult);
+  balance += p.win; save(); showBal();
+  av.userHist.unshift({ res: 'win', at: av.mult, amt: p.amt, win: p.win });
+  addBet('Aviator', 'লাইভ ক্যাসিনো', 'Panel ' + (i + 1) + ' cash out @ ' + av.mult.toFixed(2) + 'x', p.amt, p.win, 'Won');
+  let note = '';
+  const sw = parseFloat(gid('avABWin' + i).value) || 0;
+  if (p.ab.on && sw > 0 && p.win >= sw) { avStopAuto(i, ''); note = '<br>🤖 Auto Bet বন্ধ — single win ৳' + fmt(p.win) + ' সীমা ছাড়িয়েছে'; }
+  gid('avMsg' + i).innerHTML = '<span class="won">🎉 Cashed out @ ' + av.mult.toFixed(2) + 'x — ৳' + fmt(p.win) + '!</span>' + note;
+  avBtns(); avRenderAll();
+}
+function avCrash() {
+  av.state = 'over'; av.overAt = Date.now();
+  av.mult = av.crashAt;
+  const mEl = gid('avMult');
+  mEl.textContent = 'FLEW AWAY! ' + av.crashAt.toFixed(2) + 'x';
+  mEl.classList.add('crashed');
+  const plane = gid('avPlane');
+  plane.style.transition = 'all .8s ease-in'; plane.style.left = '108%'; plane.style.bottom = '88%'; plane.style.opacity = '0';
+  av.panels.forEach((p, i) => {
+    if (p.inR && !p.cashed) {
+      gid('avMsg' + i).innerHTML = '<span class="lost">💥 Flew away @ ' + av.crashAt.toFixed(2) + 'x — হারলেন ৳' + fmt(p.amt) + '</span>';
+      av.userHist.unshift({ res: 'lose', at: av.crashAt, amt: p.amt, win: 0 });
+      addBet('Aviator', 'লাইভ ক্যাসিনো', 'Panel ' + (i + 1) + ' flew away @ ' + av.crashAt.toFixed(2) + 'x', p.amt, 0, 'Lost');
+    }
+  });
+  av.hist.unshift(av.crashAt); avRenderHist();
+  avBtns(); avRenderAll();
+}
+/* ---- Auto Bet / Auto Cash Out ---- */
+function avStopAuto(i, why) {
+  const p = av.panels[i];
+  p.ab.on = false;
+  const cb = gid('avABOn' + i); if (cb) cb.checked = false;
+  if (why) gid('avMsg' + i).innerHTML = '<span style="color:#ffd94d">🤖 Auto Bet বন্ধ — ' + why + '</span>';
+}
+function avABTgl(i) {
+  const p = av.panels[i];
+  p.ab.on = gid('avABOn' + i).checked;
+  if (p.ab.on) {
+    p.ab.startBal = balance;
+    p.ab.left = parseInt(gid('avABRounds' + i).value);
+    gid('avMsg' + i).textContent = '🤖 Auto Bet চালু — প্রতি রাউন্ডে নিজে নিজে bet বসবে';
+    if (av.state === 'wait' && !p.inR && !p.queued) { avAutoBets(); avBtns(); avRenderAll(); }
+  } else gid('avMsg' + i).textContent = '🤖 Auto Bet বন্ধ';
+}
+function avAutoBets() {
+  av.panels.forEach((p, i) => {
+    if (!p.ab.on || p.inR || p.queued) return;
+    if (p.ab.left === 0) { avStopAuto(i, 'rounds শেষ'); return; }
+    const dec = parseFloat(gid('avABDec' + i).value) || 0;
+    if (dec > 0 && p.ab.startBal - balance >= dec) { avStopAuto(i, 'balance ৳' + fmt(dec) + ' কমে গেছে'); return; }
+    const inc = parseFloat(gid('avABInc' + i).value) || 0;
+    if (inc > 0 && balance - p.ab.startBal >= inc) { avStopAuto(i, 'balance ৳' + fmt(inc) + ' বেড়ে গেছে'); return; }
+    const amt = parseFloat(gid('avABAmt' + i).value) || 0;
+    if (amt < 10) { avStopAuto(i, 'bet amount কমপক্ষে ৳10 হতে হবে'); return; }
+    if (amt > balance) { avStopAuto(i, 'balance শেষ'); return; }
+    balance -= amt; save(); showBal();
+    p.inR = true; p.amt = amt; p.ab.placed = true;
+    if (p.ab.left > 0) p.ab.left--;
+    gid('avMsg' + i).textContent = '🤖 Auto Bet বসানো হয়েছে: ৳' + fmt(amt) + (p.ab.left >= 0 ? ' (বাকি ' + p.ab.left + ' রাউন্ড)' : '');
+  });
+}
+function avSoundTgl() { av.sound = !av.sound; gid('avSoundBtn').textContent = av.sound ? '🔊' : '🔇'; }
+function avRules() {
+  modal('✈️ Aviator — কীভাবে খেলবেন', '<div style="text-align:left;font-size:13.5px;line-height:1.55">✈️ প্রতিটা রাউন্ডে একটি বিমান ওড়ে আর multiplier <b>1.00x</b> থেকে বাড়তে থাকে।<br>💰 বিমান উড়ে যাওয়ার <b>আগে</b> Cash Out করলেই জিত — পayout = bet × সেই মুহূর্তের multiplier।<br>💥 বিমান উড়ে গেলে (Flew Away) সেই রাউন্ডের bet হেরে যায়।<br>🎛️ দুটি panel-এ আলাদা আলাদা bet করা যায়।<br>🤖 <b>Auto tab</b>-এ Auto Bet (রাউন্ড সংখ্যা ও stop শর্তসহ) আর Auto Cash Out সেট করা যায় — প্রতি রাউন্ডে নিজে নিজে চলবে।<br>⏳ রাউন্ডের মাঝে ~5 সেকেন্ড অপেক্ষা — এই সময়ে পরের রাউন্ডের bet বসান।</div>');
+}
+
+/* ============ SUPER ACE ENGINE (Ace + Deluxe) ============ */
+const ACE_CFG = {
+  superace: { name: 'Super Ace', cat: 'স্লট', ranks: ['A', 'K', 'Q', 'J', '10'], trail: [1, 2, 3, 5], goldP: 0.09, jokerP: 0 },
+  superacedx: { name: 'Super Ace Deluxe', cat: 'স্লট', ranks: ['A', 'K', 'Q', 'J', '10'], trail: [1, 2, 3, 5, 10], goldP: 0.09, jokerP: 0.035 }
+};
+const ACE_PAY = { 3: 0.3, 4: 0.8, 5: 2, 6: 5 };
+let aceBusy = { superace: false, superacedx: false };
+let aceGrids = { superace: [], superacedx: [] };
+function aceCell(cfg) {
+  if (Math.random() < cfg.jokerP) return { rank: '🃏', wild: true, gold: false };
+  const rank = cfg.ranks[Math.floor(Math.random() * cfg.ranks.length)];
+  const suit = ['♠', '♥', '♦', '♣'][Math.floor(Math.random() * 4)];
+  return { rank: rank, suit: suit, wild: false, gold: Math.random() < cfg.goldP };
+}
+function aceFill(key) { const cfg = ACE_CFG[key]; aceGrids[key] = Array.from({ length: 20 }, () => aceCell(cfg)); }
+function aceRender(key, winSet) {
+  gid(key + 'Grid').innerHTML = aceGrids[key].map((c, i) => {
+    const w = winSet && winSet.has(i) ? ' win' : '';
+    if (c.wild) return '<div class="gcell acecell wild' + w + '">🃏<small>WILD</small></div>';
+    const red = (c.suit === '♥' || c.suit === '♦') ? ' red' : '';
+    return '<div class="gcell acecell' + (c.gold ? ' gold' : '') + red + w + '">' + c.rank + '<small>' + c.suit + '</small></div>';
+  }).join('');
+}
+function aceTrail(key, step) {
+  const cfg = ACE_CFG[key];
+  gid(key + 'Trail').innerHTML = cfg.trail.map((t, i) => '<span class="' + (i === Math.min(step, cfg.trail.length - 1) ? 'on' : '') + '">x' + t + '</span>').join('') + '<span style="background:none;border:none;opacity:.85">← cascade multiplier</span>';
+}
+function aceInit(key) { aceFill(key); aceRender(key); aceTrail(key, 0); }
+function aceEval(key) {
+  const g = aceGrids[key], counts = {}, cellsOf = {}, wildIdx = [];
+  g.forEach((c, i) => { if (c.wild) wildIdx.push(i); else { counts[c.rank] = (counts[c.rank] || 0) + 1; (cellsOf[c.rank] = cellsOf[c.rank] || []).push(i); } });
+  let base = 0; const winSet = new Set();
+  Object.keys(counts).forEach(rk => {
+    const total = counts[rk] + wildIdx.length;
+    if (total >= 3) { base += ACE_PAY[Math.min(total, 6)]; cellsOf[rk].forEach(i => winSet.add(i)); if (counts[rk] < 3) wildIdx.forEach(i => winSet.add(i)); }
+  });
+  return { base: base, winSet: winSet };
+}
+function aceSpin(key) {
+  if (aceBusy[key]) return;
+  const cfg = ACE_CFG[key], msg = gid(key + 'Msg');
+  const amt = takeStake(gid(key + 'Amt').value, msg);
+  if (amt === null) return;
+  aceBusy[key] = true; gid(key + 'Btn').disabled = true;
+  msg.textContent = 'Spinning…';
+  aceTrail(key, 0);
+  const iv = setInterval(() => { aceFill(key); aceRender(key); }, 80);
+  setTimeout(() => {
+    clearInterval(iv);
+    let step = 0, totalBase = 0;
+    const stepFn = () => {
+      const r = aceEval(key);
+      if (r.base <= 0 || r.winSet.size === 0) { aceFinish(key, amt, totalBase, step); return; }
+      const mult = cfg.trail[Math.min(step, cfg.trail.length - 1)];
+      totalBase += r.base * mult;
+      aceTrail(key, step);
+      aceRender(key, r.winSet);
+      msg.innerHTML = '💥 Cascade x' + mult + ' — জমা হচ্ছে: ৳' + fmt(amt * totalBase);
+      setTimeout(() => {
+        const g = aceGrids[key];
+        r.winSet.forEach(i => { if (g[i].gold && !g[i].wild) g[i] = { rank: '🃏', wild: true, gold: false }; });
+        for (let col = 0; col < 5; col++) {
+          const keep = [];
+          for (let row = 3; row >= 0; row--) { const i = row * 5 + col; if (!r.winSet.has(i) || g[i].wild) keep.push(g[i]); }
+          while (keep.length < 4) keep.push(aceCell(cfg));
+          for (let row = 3, k = 0; row >= 0; row--, k++) g[row * 5 + col] = keep[k];
+        }
+        aceRender(key);
+        step++;
+        setTimeout(stepFn, 220);
+      }, 560);
+    };
+    stepFn();
+  }, 650);
+}
+function aceFinish(key, amt, totalBase, steps) {
+  const cfg = ACE_CFG[key], msg = gid(key + 'Msg');
+  const win = Math.round(amt * totalBase);
+  aceBusy[key] = false; gid(key + 'Btn').disabled = false;
+  if (win > 0) { balance += win; save(); showBal(); msg.innerHTML = '<span class="won">🎉 মোট জিত ৳' + fmt(win) + '! (' + steps + 'টি cascade)</span>'; addBet(cfg.name, cfg.cat, steps + ' cascade win', amt, win, 'Won'); }
+  else { msg.innerHTML = '<span class="lost">কোনো মিল নেই — হারলেন ৳' + fmt(amt) + '</span>'; addBet(cfg.name, cfg.cat, 'No match', amt, 0, 'Lost'); }
+}
+
+/* ============ CLUSTER ENGINE (Sugar Teddy + Super Elements) ============ */
+const CLU_CFG = {
+  teddy: { name: 'Sugar Teddy', cat: 'স্লট', syms: ['🧸', '🍭', '🍬', '🍩', '🍓', '🍋'], p8: [1.5, 0.8, 0.8, 0.4, 0.4, 0.4], p10: [4, 2, 2, 1, 1, 1], p12: [12, 6, 6, 3, 3, 3], bombP: 0.38, hero: false, cellCls: 'tedcell', bombMax: 1000 },
+  elements: { name: 'Super Elements', cat: 'স্লট', syms: ['🦸', '🔥', '💧', '⚡', '🌪️', '🪨'], p8: [1.5, 0.8, 0.8, 0.4, 0.4, 0.4], p10: [4, 2, 2, 1, 1, 1], p12: [12, 6, 6, 3, 3, 3], bombP: 0.38, hero: true, cellCls: 'elecell', bombMax: 50 }
+};
+let cluBusy = { teddy: false, elements: false };
+let cluGrids = { teddy: [], elements: [] };
+function cluRand(key) { const s = CLU_CFG[key].syms; return s[Math.floor(Math.random() * s.length)]; }
+function cluFill(key) { cluGrids[key] = Array.from({ length: 30 }, () => cluRand(key)); }
+function cluRender(key, winSet) {
+  const cfg = CLU_CFG[key];
+  gid(key + 'Grid').innerHTML = cluGrids[key].map((s, i) => '<div class="gcell ' + cfg.cellCls + (winSet && winSet.has(i) ? ' win' : '') + '">' + s + '</div>').join('');
+}
+function clusterInit(key) { cluFill(key); cluRender(key); }
+function cluEval(key) {
+  const cfg = CLU_CFG[key], g = cluGrids[key], counts = {};
+  g.forEach(s => counts[s] = (counts[s] || 0) + 1);
+  let base = 0; const winSet = new Set();
+  cfg.syms.forEach((s, si) => {
+    const n = counts[s] || 0;
+    const p = n >= 12 ? cfg.p12[si] : n >= 10 ? cfg.p10[si] : n >= 8 ? cfg.p8[si] : 0;
+    if (p > 0) { base += p; g.forEach((c, i) => { if (c === s) winSet.add(i); }); }
+  });
+  return { base: base, winSet: winSet, counts: counts };
+}
+function cluBomb(cfg) {
+  const r = Math.random();
+  if (r < 0.5) return 2; if (r < 0.7) return 3; if (r < 0.84) return 5; if (r < 0.93) return 10;
+  if (r < 0.98) return 25; if (r < 0.995 || cfg.bombMax <= 50) return cfg.bombMax === 50 ? 50 : 100;
+  return cfg.bombMax;
+}
+function clusterSpin(key) {
+  if (cluBusy[key]) return;
+  const cfg = CLU_CFG[key], msg = gid(key + 'Msg');
+  const amt = takeStake(gid(key + 'Amt').value, msg);
+  if (amt === null) return;
+  cluBusy[key] = true; gid(key + 'Btn').disabled = true;
+  msg.textContent = 'Spinning…';
+  const iv = setInterval(() => { cluFill(key); cluRender(key); }, 80);
+  setTimeout(() => {
+    clearInterval(iv);
+    let totalBase = 0, tumbles = 0;
+    const stepFn = () => {
+      let r = cluEval(key);
+      if ((r.base <= 0 || r.winSet.size === 0) && cfg.hero && tumbles > 0 && Math.random() < 0.35) {
+        const present = cfg.syms.filter(s => (r.counts[s] || 0) >= 2);
+        if (present.length >= 2) {
+          const target = present.reduce((a, b) => (r.counts[a] >= r.counts[b] ? a : b));
+          const others = present.filter(s => s !== target);
+          const src = others[Math.floor(Math.random() * others.length)];
+          cluGrids[key] = cluGrids[key].map(c => c === src ? target : c);
+          cluRender(key);
+          msg.innerHTML = '🦸 <b>Hero Power!</b> ' + src + ' → সব ' + target + ' হয়ে গেল!';
+          setTimeout(stepFn, 650);
+          return;
+        }
+      }
+      if (r.base <= 0 || r.winSet.size === 0) { clusterFinish(key, amt, totalBase, tumbles); return; }
+      totalBase += r.base; tumbles++;
+      cluRender(key, r.winSet);
+      msg.innerHTML = '💥 Tumble ' + tumbles + ' — জমা হচ্ছে: ৳' + fmt(amt * totalBase);
+      setTimeout(() => {
+        const g = cluGrids[key];
+        for (let col = 0; col < 6; col++) {
+          const keep = [];
+          for (let row = 4; row >= 0; row--) { const i = row * 6 + col; if (!r.winSet.has(i)) keep.push(g[i]); }
+          while (keep.length < 5) keep.push(cluRand(key));
+          for (let row = 4, k = 0; row >= 0; row--, k++) g[row * 6 + col] = keep[k];
+        }
+        cluRender(key);
+        setTimeout(stepFn, 220);
+      }, 560);
+    };
+    stepFn();
+  }, 650);
+}
+function clusterFinish(key, amt, totalBase, tumbles) {
+  const cfg = CLU_CFG[key], msg = gid(key + 'Msg');
+  cluBusy[key] = false; gid(key + 'Btn').disabled = false;
+  let win = Math.round(amt * totalBase), bomb = 0;
+  if (win > 0 && Math.random() < cfg.bombP) { bomb = cluBomb(cfg); win = win * bomb; }
+  if (win > 0) {
+    balance += win; save(); showBal();
+    msg.innerHTML = '<span class="won">🎉 মোট জিত ৳' + fmt(win) + '!</span>' + (bomb ? ' <span class="bombTag">💣 BOMB x' + bomb + '</span>' : '') + ' <span style="font-size:12.5px">(' + tumbles + ' tumble)</span>';
+    addBet(cfg.name, cfg.cat, tumbles + ' tumble' + (bomb ? ', bomb x' + bomb : ''), amt, win, 'Won');
+  } else {
+    msg.innerHTML = '<span class="lost">কোনো cluster মেলেনি — হারলেন ৳' + fmt(amt) + '</span>';
+    addBet(cfg.name, cfg.cat, 'No cluster', amt, 0, 'Lost');
+  }
+}
+
+/* ============ WILD BOUNTY SHOWDOWN ============ */
+const BOU_SYMS = ['🤠', '🔫', '⭐', '🐴', '💰', '🌵', 'A', 'K', 'Q', 'J'];
+const BOU_PAY = { '🤠': [2.5, 6, 15], '🔫': [1, 2.5, 6], '💰': [1, 2.5, 6], '⭐': [0.6, 1.5, 4], '🐴': [0.6, 1.5, 4], '🌵': [0.6, 1.5, 4], 'A': [0.3, 0.8, 2], 'K': [0.3, 0.8, 2], 'Q': [0.3, 0.8, 2], 'J': [0.3, 0.8, 2] };
+let bouGrid = [], bouBusy = false, bouFs = 0, bouFsWin = 0, bouFsAmt = 0, bouFrame = -1;
+function bouRand() { return BOU_SYMS[Math.floor(Math.random() * BOU_SYMS.length)]; }
+function bouFill() { bouGrid = Array.from({ length: 20 }, bouRand); if (bouFs > 0 && bouFrame >= 0) bouGrid[bouFrame] = '🃏'; }
+function bouRender(winCells) {
+  gid('bountyGrid').innerHTML = bouGrid.map((s, i) => '<div class="gcell boucell' + (i === bouFrame && bouFs >= 0 && bouFrame >= 0 ? ' frame' : '') + (winCells && winCells.has(i) ? ' win' : '') + '">' + s + '</div>').join('');
+  gid('bouFsBar').innerHTML = bouFs > 0 ? '<span class="fsTag">⭐ FREE SPINS বাকি: ' + bouFs + ' • জমা জিত: ৳' + fmt(bouFsWin) + '</span>' : (bouFrame >= 0 && bouFs === 0 ? '' : '');
+}
+function bountyInit() { bouFill(); bouRender(); }
+function bouEval() {
+  let coins = 0; const winCells = new Set();
+  BOU_SYMS.forEach(s => {
+    let ways = 1, run = 0;
+    for (let reel = 0; reel < 5; reel++) {
+      let cnt = 0; const cells = [];
+      for (let row = 0; row < 4; row++) { const i = row * 5 + reel; if (bouGrid[i] === s || bouGrid[i] === '🃏') { cnt++; cells.push(i); } }
+      if (cnt === 0) break;
+      run++; ways *= cnt;
+      if (run >= 3) cells.forEach(i => winCells.add(i));
+    }
+    if (run >= 3) coins += BOU_PAY[s][run - 3] * ways;
+  });
+  return { coins: coins, winCells: winCells };
+}
+function bountySpin() {
+  if (bouBusy) return;
+  const msg = gid('bountyMsg');
+  const isFs = bouFs > 0;
+  let amt;
+  if (isFs) { amt = bouFsAmt; bouFs--; }
+  else {
+    amt = takeStake(gid('bountyAmt').value, msg);
+    if (amt === null) return;
+    bouFsAmt = amt;
+  }
+  bouBusy = true; gid('bountyBtn').disabled = true;
+  msg.textContent = isFs ? '⭐ Free Spin চলছে…' : 'Spinning…';
+  const iv = setInterval(() => { bouFill(); bouRender(); }, 80);
+  setTimeout(() => {
+    clearInterval(iv);
+    bouFill(); bouRender();
+    const r = bouEval();
+    const win = Math.round(r.coins * (amt / 20));
+    bouRender(r.winCells);
+    const scatters = bouGrid.filter(c => c === '⭐').length;
+    if (isFs) {
+      bouFsWin += win;
+      if (bouFs > 0) {
+        msg.innerHTML = '⭐ Free Spin জিত: ৳' + fmt(win) + ' — আরও ' + bouFs + 'টি বাকি…';
+        bouRender(r.winCells);
+        setTimeout(() => { bouBusy = false; bountySpin(); }, 1000);
+      } else {
+        bouBusy = false; gid('bountyBtn').disabled = false;
+        const total = bouFsWin; bouFsWin = 0; bouFrame = -1;
+        if (total > 0) { balance += total; save(); showBal(); msg.innerHTML = '<span class="won">🎉 Free Spins শেষ — মোট জিত ৳' + fmt(total) + '!</span>'; addBet('Wild Bounty', 'স্লট', 'Free Spins x8 total', amt, total, 'Won'); }
+        else { msg.innerHTML = '<span class="lost">Free Spins-এ কোনো জিত হয়নি</span>'; addBet('Wild Bounty', 'স্লট', 'Free Spins x8 total', amt, 0, 'Lost'); }
+        bouFill(); bouRender();
+      }
+      return;
+    }
+    if (win > 0) { balance += win; save(); showBal(); }
+    if (scatters >= 3) {
+      bouFs = 8; bouFsWin = 0; bouFrame = Math.floor(Math.random() * 20);
+      msg.innerHTML = '<span class="won">🎉 ⭐ ' + scatters + 'টি Scatter — 8 FREE SPINS!</span>' + (win > 0 ? ' Base জিত ৳' + fmt(win) : '') + '<br>Golden frame cell এখন থেকে Wild!';
+      addBet('Wild Bounty', 'স্লট', 'Base spin + ' + scatters + ' scatter → Free Spins', amt, win, win > 0 ? 'Won' : 'Lost');
+      bouBusy = false;
+      bouRender(r.winCells);
+      setTimeout(() => bountySpin(), 1200);
+    } else {
+      bouBusy = false; gid('bountyBtn').disabled = false;
+      if (win > 0) { msg.innerHTML = '<span class="won">🎉 জিতলেন ৳' + fmt(win) + '!</span>'; addBet('Wild Bounty', 'স্লট', 'Ways win', amt, win, 'Won'); }
+      else { msg.innerHTML = '<span class="lost">কোনো way মেলেনি — হারলেন ৳' + fmt(amt) + '</span>'; addBet('Wild Bounty', 'স্লট', 'No ways', amt, 0, 'Lost'); }
+    }
+  }, 620);
+}
+
 /* ============ INIT ============ */
 document.getElementById('slipStake').addEventListener('input', updSlipWin);
 document.getElementById('slideDots').innerHTML = [0,1,2,3].map(i => '<span class="' + (i === 0 ? 'on' : '') + '"></span>').join('');
@@ -1569,6 +2318,7 @@ window.addEventListener('scroll', () => { document.getElementById('topBtn').styl
 setInterval(rotateSlides, 4000);
 setInterval(tickJackpot, 1200);
 showBal(); renderGrid('hot'); renderWinners(); renderMatches(); renderBets(); renderLotNums(); renderPromoList('all');
+avInit(); aceInit('superace'); aceInit('superacedx'); clusterInit('teddy'); clusterInit('elements'); bountyInit();
 maybeVipPopup();
 </script>
 </body>
