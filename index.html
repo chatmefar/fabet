@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>FABET — Sports & Casino</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #0b1e33; color: #e8f1fa; }
+  header { background: linear-gradient(90deg,#061627,#0d2c4d); padding: 10px 14px; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 50; border-bottom: 2px solid #f5b301; }
+  .logo { font-size: 24px; font-weight: 900; letter-spacing: 1px; color: #fff; }
+  .logo span { color: #f5b301; }
+  .bal { margin-left: auto; background: #123c66; border: 1px solid #2a5d8f; border-radius: 8px; padding: 5px 10px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .refill { background: #f5b301; color: #111; border: none; border-radius: 8px; padding: 7px 12px; font-weight: 800; cursor: pointer; font-size: 14px; }
+  nav { display: flex; background: #0d2c4d; position: sticky; top: 53px; z-index: 49; }
+  nav button { flex: 1; background: none; border: none; color: #bcd4ec; padding: 11px 4px; font-size: 14px; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; }
+  nav button.on { color: #fff; border-bottom-color: #f5b301; background: #123c66; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 12px; }
+  .hero { background: linear-gradient(120deg,#b8860b,#f5b301 55%,#ffd94d); color: #201600; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+  .hero h1 { margin: 0 0 4px; font-size: 22px; }
+  .hero p { margin: 0; font-weight: 600; font-size: 14px; }
+  h3.sec { margin: 16px 0 8px; font-size: 16px; color: #ffd94d; }
+  .match { background: #10293f; border: 1px solid #1d4568; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .match .league { font-size: 11px; color: #8fb4d8; text-transform: uppercase; letter-spacing: .5px; }
+  .match .teams { font-weight: 700; font-size: 15px; margin: 3px 0; }
+  .match .score { color: #ffd94d; font-weight: 800; }
+  .match .live { color: #ff5252; font-weight: 800; font-size: 12px; }
+  .odds { display: flex; gap: 6px; margin-top: 6px; }
+  .odds button { flex: 1; background: #173f63; border: 1px solid #2a5d8f; color: #fff; border-radius: 7px; padding: 8px 2px; cursor: pointer; font-size: 13px; }
+  .odds button b { color: #ffd94d; font-size: 14px; }
+  .odds button.sel { background: #f5b301; color: #111; }
+  .odds button.sel b { color: #111; }
+  .odds button:disabled { opacity: .45; cursor: default; }
+  .games { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .game { background: #10293f; border: 1px solid #1d4568; border-radius: 12px; padding: 16px 6px; text-align: center; cursor: pointer; }
+  .game .ic { font-size: 36px; }
+  .game .nm { font-weight: 700; margin-top: 6px; font-size: 14px; }
+  .panel { background: #10293f; border: 1px solid #1d4568; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .panel h3 { margin: 0 0 10px; color: #ffd94d; font-size: 16px; }
+  input[type=number], input[type=text] { background: #0b1e33; border: 1px solid #2a5d8f; color: #fff; border-radius: 7px; padding: 9px; font-size: 15px; width: 110px; }
+  .btn { background: #1db954; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .btn:disabled { background: #3a5a78; cursor: default; }
+  .btn.gold { background: #f5b301; color: #111; }
+  .btn.red { background: #d32f2f; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .chips button { background: #173f63; border: 1px solid #2a5d8f; color: #ffd94d; border-radius: 20px; padding: 5px 12px; font-weight: 700; cursor: pointer; }
+  /* slip */
+  #slip { position: fixed; left: 0; right: 0; bottom: 0; background: #0d2c4d; border-top: 2px solid #f5b301; padding: 10px 14px; z-index: 60; display: none; }
+  #slip .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #slip .item { background: #173f63; border-radius: 6px; padding: 3px 8px; font-size: 12px; }
+  #slip .item b { color: #ffd94d; }
+  /* crash */
+  #crashBox { background: #061627; border-radius: 10px; height: 170px; position: relative; overflow: hidden; }
+  #crashMult { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900; color: #1db954; }
+  #crashPlane { position: absolute; font-size: 30px; transition: all .1s linear; }
+  /* roulette */
+  #wheel { width: 190px; height: 190px; border-radius: 50%; margin: 6px auto; border: 6px solid #f5b301; position: relative; transition: transform 4s cubic-bezier(.12,.8,.16,1); }
+  #wheelNum { text-align: center; font-size: 20px; font-weight: 900; min-height: 26px; }
+  .rbtns { display: flex; gap: 6px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+  .rbtns button { border: none; border-radius: 7px; padding: 9px 14px; font-weight: 800; color: #fff; cursor: pointer; }
+  /* slots */
+  .reels { display: flex; gap: 8px; justify-content: center; margin: 10px 0; }
+  .reel { width: 74px; height: 84px; background: #061627; border: 2px solid #2a5d8f; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 44px; }
+  table.pay { width: 100%; font-size: 13px; color: #bcd4ec; border-collapse: collapse; }
+  table.pay td { padding: 2px 4px; }
+  .betrow { background: #10293f; border: 1px solid #1d4568; border-radius: 9px; padding: 9px 11px; margin-bottom: 8px; font-size: 13px; }
+  .won { color: #1db954; font-weight: 800; } .lost { color: #ff5252; font-weight: 800; } .run { color: #ffd94d; font-weight: 800; }
+  .msg { min-height: 22px; font-weight: 700; margin-top: 8px; }
+  footer { text-align: center; color: #5f7f9f; font-size: 11px; padding: 18px 10px 90px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">FA<span>BET</span></div>
+  <div class="bal">💰 ৳<span id="balAmt">0</span></div>
+  <button class="refill" onclick="refill()">+ Refill</button>
+</header>
+<nav>
+  <button id="tab-home" class="on" onclick="showTab('home')">🏠 Home</button>
+  <button id="tab-sports" onclick="showTab('sports')">⚽ Sports</button>
+  <button id="tab-casino" onclick="showTab('casino')">🎰 Casino</button>
+  <button id="tab-bets" onclick="showTab('bets')">📜 My Bets</button>
+</nav>
+
+<div class="wrap">
+  <!-- HOME -->
+  <div id="page-home">
+    <div class="hero">
+      <h1>Welcome to FABET 🎉</h1>
+      <p>Unlimited fun balance — bet, win and enjoy. Refill anytime, free!</p>
+    </div>
+    <h3 class="sec">🎰 Casino Games</h3>
+    <div class="games">
+      <div class="game" onclick="openGame('crash')"><div class="ic">🚀</div><div class="nm">Crash</div></div>
+      <div class="game" onclick="openGame('roulette')"><div class="ic">🎡</div><div class="nm">Roulette</div></div>
+      <div class="game" onclick="openGame('slots')"><div class="ic">🎰</div><div class="nm">Slots</div></div>
+    </div>
+    <h3 class="sec">⚽ Featured Matches</h3>
+    <div id="homeMatches"></div>
+  </div>
+
+  <!-- SPORTS -->
+  <div id="page-sports" class="hidden">
+    <h3 class="sec">⚽ Football</h3>
+    <div id="footballList"></div>
+    <h3 class="sec">🏏 Cricket (T10)</h3>
+    <div id="cricketList"></div>
+  </div>
+
+  <!-- CASINO -->
+  <div id="page-casino" class="hidden">
+    <div class="panel" id="game-crash">
+      <h3>🚀 Crash</h3>
+      <div id="crashBox"><div id="crashMult">1.00x</div><div id="crashPlane" style="left:6px;bottom:6px">🚀</div></div>
+      <div class="chips"><button onclick="setAmt('crashAmt',100)">100</button><button onclick="setAmt('crashAmt',500)">500</button><button onclick="setAmt('crashAmt',1000)">1,000</button><button onclick="setAmt('crashAmt',5000)">5,000</button></div>
+      <input type="number" id="crashAmt" value="500" min="10">
+      <button class="btn" id="crashBtn" onclick="crashStart()">Place Bet</button>
+      <button class="btn gold hidden" id="cashBtn" onclick="crashCash()">💸 Cash Out</button>
+      <div class="msg" id="crashMsg"></div>
+    </div>
+
+    <div class="panel hidden" id="game-roulette">
+      <h3>🎡 Roulette</h3>
+      <div id="wheel"></div>
+      <div id="wheelNum">Place your bet</div>
+      <div class="chips"><button onclick="setAmt('roulAmt',100)">100</button><button onclick="setAmt('roulAmt',500)">500</button><button onclick="setAmt('roulAmt',1000)">1,000</button><button onclick="setAmt('roulAmt',5000)">5,000</button></div>
+      <div style="text-align:center"><input type="number" id="roulAmt" value="500" min="10">
+      <input type="number" id="roulNum" placeholder="Number 0-36" min="0" max="36" style="width:130px"></div>
+      <div class="rbtns">
+        <button style="background:#d32f2f" onclick="spin('red')">Red x2</button>
+        <button style="background:#222" onclick="spin('black')">Black x2</button>
+        <button style="background:#1db954" onclick="spin('green')">Green 0 x14</button>
+        <button style="background:#173f63" onclick="spin('num')">Number x36</button>
+      </div>
+      <div class="msg" id="roulMsg" style="text-align:center"></div>
+    </div>
+
+    <div class="panel hidden" id="game-slots">
+      <h3>🎰 Lucky Slots</h3>
+      <div class="reels"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">🍋</div><div class="reel" id="r3">🔔</div></div>
+      <div style="text-align:center">
+        <div class="chips" style="justify-content:center"><button onclick="setAmt('slotAmt',100)">100</button><button onclick="setAmt('slotAmt',500)">500</button><button onclick="setAmt('slotAmt',1000)">1,000</button><button onclick="setAmt('slotAmt',5000)">5,000</button></div>
+        <input type="number" id="slotAmt" value="500" min="10">
+        <button class="btn gold" id="slotBtn" onclick="spinSlots()">SPIN</button>
+        <div class="msg" id="slotMsg"></div>
+      </div>
+      <table class="pay">
+        <tr><td>💎💎💎</td><td>x50</td><td>7️⃣7️⃣7️⃣</td><td>x25</td></tr>
+        <tr><td>⭐⭐⭐</td><td>x15</td><td>🔔🔔🔔</td><td>x10</td></tr>
+        <tr><td>🍋🍋🍋</td><td>x6</td><td>🍒🍒🍒</td><td>x4</td></tr>
+        <tr><td>Any two same</td><td>x1.5</td><td></td><td></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- MY BETS -->
+  <div id="page-bets" class="hidden">
+    <h3 class="sec">📜 My Bets</h3>
+    <div id="betHistory"></div>
+  </div>
+</div>
+
+<!-- BET SLIP -->
+<div id="slip">
+  <div class="row" id="slipItems"></div>
+  <div class="row" style="margin-top:7px">
+    <span>Stake ৳</span><input type="number" id="slipStake" value="500" min="10" style="width:90px">
+    <span>Win: <b style="color:#ffd94d" id="slipWin">৳0</b></span>
+    <button class="btn" onclick="placeSlip()">Place Bet</button>
+    <button class="btn red" onclick="clearSlip()">✕</button>
+  </div>
+</div>
+
+<footer>FABET is a fun game with virtual money only. No real money, no prizes. 18+</footer>
+
+<script>
+/* ============ STATE ============ */
+let balance = parseFloat(localStorage.getItem('fabet_balance'));
+if (isNaN(balance)) balance = 100000;
+let bets = JSON.parse(localStorage.getItem('fabet_bets') || '[]');
+let slip = [];
+function save() { localStorage.setItem('fabet_balance', balance); localStorage.setItem('fabet_bets', JSON.stringify(bets.slice(0,100))); }
+function fmt(n) { return Math.round(n).toLocaleString('en-IN'); }
+function showBal() { document.getElementById('balAmt').textContent = fmt(balance); }
+function refill() { balance += 100000; save(); showBal(); flash('✅ ৳100,000 fun money added!'); }
+function flash(t) { const m = document.getElementById('crashMsg'); if (m && !document.getElementById('page-casino').classList.contains('hidden')) m.textContent = t; }
+function setAmt(id, v) { document.getElementById(id).value = v; }
+function addBet(game, detail, stake, ret, status) { bets.unshift({ t: Date.now(), game, detail, stake, ret, status }); save(); renderBets(); }
+function takeStake(amt, errEl) {
+  amt = parseFloat(amt);
+  if (isNaN(amt) || amt < 10) { errEl.textContent = '⚠️ Minimum bet ৳10'; return null; }
+  if (amt > balance) { errEl.textContent = '⚠️ Not enough balance — tap + Refill!'; return null; }
+  balance -= amt; save(); showBal(); return amt;
+}
+
+/* ============ TABS ============ */
+function showTab(name) {
+  ['home','sports','casino','bets'].forEach(p => {
+    document.getElementById('page-' + p).classList.toggle('hidden', p !== name);
+    document.getElementById('tab-' + p).classList.toggle('on', p === name);
+  });
+  window.scrollTo(0, 0);
+}
+function openGame(g) {
+  showTab('casino');
+  ['crash','roulette','slots'].forEach(x => document.getElementById('game-' + x).classList.toggle('hidden', x !== g));
+  document.getElementById('game-' + g).scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ============ SPORTS ============ */
+const F_TEAMS = [['Bangladesh','India'],['Real Madrid','Barcelona'],['Man City','Liverpool'],['Brazil','Argentina'],['PSG','Bayern Munich'],['Arsenal','Chelsea'],['Pakistan','Sri Lanka'],['Inter','AC Milan']];
+const C_TEAMS = [['Bangladesh','India'],['Pakistan','Australia'],['Chennai','Mumbai'],['Dhaka','Khulna'],['England','New Zealand'],['Kolkata','Bangalore']];
+let mid = 0;
+function mkOdds() { const h = (1.5 + Math.random() * 2).toFixed(2), d = (2.6 + Math.random() * 1.2).toFixed(2), a = (1.8 + Math.random() * 2.6).toFixed(2); return [parseFloat(h), parseFloat(d), parseFloat(a)]; }
+function mkMatch(kind, t) {
+  const o = mkOdds();
+  return { id: ++mid, kind, league: kind === 'f' ? '⚽ Football • Friendly' : '🏏 Cricket • T10 League', a: t[0], b: t[1], odds: kind === 'f' ? o : [o[0], o[2]], state: 'up', scoreA: 0, scoreB: 0, min: 0, timer: null };
+}
+let matches = [];
+F_TEAMS.slice(0, 5).forEach(t => matches.push(mkMatch('f', t)));
+C_TEAMS.slice(0, 4).forEach(t => matches.push(mkMatch('c', t)));
+
+function matchHTML(m) {
+  const picks = m.kind === 'f' ? [['1', m.odds[0]], ['X', m.odds[1]], ['2', m.odds[2]]] : [['1', m.odds[0]], ['2', m.odds[1]]];
+  const inSlip = p => slip.some(s => s.mid === m.id && s.pick === p) ? 'sel' : '';
+  const status = m.state === 'up' ? '🕒 Upcoming' : m.state === 'live' ? '<span class="live">● LIVE ' + (m.kind === 'f' ? m.min + "'" : 'Over ' + m.min) + '</span>' : '✅ Finished';
+  const score = m.state === 'up' ? 'vs' : '<span class="score">' + m.scoreA + ' - ' + m.scoreB + '</span>';
+  return '<div class="match"><div class="league">' + m.league + ' &nbsp; ' + status + '</div>' +
+    '<div class="teams">' + m.a + ' &nbsp;' + score + '&nbsp; ' + m.b + '</div>' +
+    '<div class="odds">' + picks.map(p => '<button class="' + inSlip(p[0]) + '" ' + (m.state !== 'up' ? 'disabled' : '') + ' onclick="toggleSlip(' + m.id + ',\'' + p[0] + '\',' + p[1] + ')">' + p[0] + ' <b>' + p[1].toFixed(2) + '</b></button>').join('') + '</div></div>';
+}
+function renderMatches() {
+  document.getElementById('footballList').innerHTML = matches.filter(m => m.kind === 'f').map(matchHTML).join('');
+  document.getElementById('cricketList').innerHTML = matches.filter(m => m.kind === 'c').map(matchHTML).join('');
+  document.getElementById('homeMatches').innerHTML = matches.slice(0, 3).map(matchHTML).join('');
+}
+function toggleSlip(id, pick, odd) {
+  const i = slip.findIndex(s => s.mid === id);
+  if (i >= 0 && slip[i].pick === pick) slip.splice(i, 1);
+  else { if (i >= 0) slip.splice(i, 1); const m = matches.find(x => x.id === id); slip.push({ mid: id, pick, odd, label: m.a + ' vs ' + m.b }); }
+  renderMatches(); renderSlip();
+}
+function slipOdds() { return slip.reduce((a, s) => a * s.odd, 1); }
+function renderSlip() {
+  const el = document.getElementById('slip');
+  el.style.display = slip.length ? 'block' : 'none';
+  document.getElementById('slipItems').innerHTML = slip.map(s => '<span class="item">' + s.label + ' → <b>' + s.pick + ' @' + s.odd.toFixed(2) + '</b></span>').join('');
+  updSlipWin();
+}
+function updSlipWin() { const st = parseFloat(document.getElementById('slipStake').value) || 0; document.getElementById('slipWin').textContent = '৳' + fmt(st * slipOdds()); }
+document.getElementById('slipStake').addEventListener('input', updSlipWin);
+function clearSlip() { slip = []; renderMatches(); renderSlip(); }
+function placeSlip() {
+  const stake = parseFloat(document.getElementById('slipStake').value);
+  if (isNaN(stake) || stake < 10) { alert('Minimum stake ৳10'); return; }
+  if (stake > balance) { alert('Not enough balance — tap + Refill!'); return; }
+  balance -= stake;
+  const mySlip = slip.slice(); slip = [];
+  const bet = { t: Date.now(), game: 'Sports', detail: mySlip.map(s => s.label + ' → ' + s.pick + ' @' + s.odd.toFixed(2)).join(' | '), stake, ret: 0, status: 'Running', mids: mySlip.map(s => s.mid), totalOdds: mySlip.reduce((a, s) => a * s.odd, 1), picks: mySlip.map(s => ({ mid: s.mid, pick: s.pick })) };
+  bets.unshift(bet); save(); showBal(); renderSlip(); renderBets();
+  mySlip.forEach(s => startMatch(matches.find(m => m.id === s.mid)));
+  showTab('sports');
+}
+function startMatch(m) {
+  if (!m || m.state !== 'up') return;
+  m.state = 'live'; m.min = 0; m.scoreA = 0; m.scoreB = 0;
+  const maxMin = m.kind === 'f' ? 90 : 10;
+  m.timer = setInterval(() => {
+    m.min += m.kind === 'f' ? 5 : 1;
+    if (m.kind === 'f') { const r = Math.random(); if (r < 0.055) m.scoreA++; else if (r < 0.105) m.scoreB++; }
+    else { m.scoreA += Math.floor(Math.random() * 13) + 2; m.scoreB += Math.floor(Math.random() * 13) + 2; if (Math.random() < 0.12) m.scoreA += 6; if (Math.random() < 0.12) m.scoreB += 6; }
+    if (m.min >= maxMin) { clearInterval(m.timer); m.state = 'fin'; if (m.kind === 'c' && m.scoreA === m.scoreB) m.scoreB++; settleMatch(m); setTimeout(() => replaceMatch(m), 4000); }
+    renderMatches();
+  }, 350);
+}
+function replaceMatch(m) {
+  const pool = m.kind === 'f' ? F_TEAMS : C_TEAMS;
+  const nm = mkMatch(m.kind, pool[Math.floor(Math.random() * pool.length)]);
+  matches[matches.indexOf(m)] = nm; renderMatches();
+}
+function settleMatch(m) {
+  bets.forEach(b => {
+    if (b.status !== 'Running' || !b.mids.includes(m.id)) return;
+    if (!b.mids.every(id => { const mm = matches.find(x => x.id === id); return !mm || mm.state === 'fin'; })) return;
+    let win = true;
+    b.picks.forEach(p => { const mm = matches.find(x => x.id === p.mid); if (!mm) return; const res = mm.scoreA > mm.scoreB ? '1' : mm.scoreA < mm.scoreB ? '2' : 'X'; if (res !== p.pick) win = false; });
+    if (win) { b.ret = Math.round(b.stake * b.totalOdds); balance += b.ret; b.status = 'Won'; } else b.status = 'Lost';
+  });
+  save(); showBal(); renderBets();
+}
+
+/* ============ CRASH ============ */
+let crash = null;
+function crashStart() {
+  const msg = document.getElementById('crashMsg');
+  const amt = takeStake(document.getElementById('crashAmt').value, msg);
+  if (amt === null) return;
+  msg.textContent = '';
+  const crashAt = Math.max(1, Math.min(50, 0.97 / (1 - Math.random())));
+  crash = { amt, mult: 1, crashAt, t0: Date.now() };
+  document.getElementById('crashBtn').disabled = true;
+  document.getElementById('cashBtn').classList.remove('hidden');
+  const multEl = document.getElementById('crashMult'), plane = document.getElementById('crashPlane');
+  multEl.style.color = '#1db954';
+  crash.iv = setInterval(() => {
+    const el = (Date.now() - crash.t0) / 1000;
+    crash.mult = Math.pow(1.09, el * 2.2);
+    if (crash.mult >= crash.crashAt) {
+      clearInterval(crash.iv);
+      multEl.textContent = crash.crashAt.toFixed(2) + 'x 💥';
+      multEl.style.color = '#ff5252';
+      msg.innerHTML = '<span class="lost">Crashed at ' + crash.crashAt.toFixed(2) + 'x — you lost ৳' + fmt(crash.amt) + '</span>';
+      addBet('Crash', 'Bet @ crash ' + crash.crashAt.toFixed(2) + 'x', crash.amt, 0, 'Lost');
+      crash = null;
+      document.getElementById('crashBtn').disabled = false;
+      document.getElementById('cashBtn').classList.add('hidden');
+      return;
+    }
+    multEl.textContent = crash.mult.toFixed(2) + 'x';
+    plane.style.left = Math.min(88, 4 + el * 9) + '%';
+    plane.style.bottom = Math.min(78, 4 + el * 8) + '%';
+    document.getElementById('cashBtn').textContent = '💸 Cash Out ৳' + fmt(crash.amt * crash.mult);
+  }, 100);
+}
+function crashCash() {
+  if (!crash) return;
+  clearInterval(crash.iv);
+  const win = Math.round(crash.amt * crash.mult);
+  balance += win; save(); showBal();
+  document.getElementById('crashMsg').innerHTML = '<span class="won">🎉 Cashed out at ' + crash.mult.toFixed(2) + 'x — won ৳' + fmt(win) + '!</span>';
+  document.getElementById('crashMult').textContent = crash.mult.toFixed(2) + 'x ✅';
+  addBet('Crash', 'Cashed out @ ' + crash.mult.toFixed(2) + 'x', crash.amt, win, 'Won');
+  crash = null;
+  document.getElementById('crashBtn').disabled = false;
+  document.getElementById('cashBtn').classList.add('hidden');
+}
+
+/* ============ ROULETTE ============ */
+const REDS = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+(function buildWheel() {
+  const cols = []; for (let i = 0; i < 37; i++) { const n = i; cols.push((n === 0 ? '#1db954' : REDS.includes(n) ? '#d32f2f' : '#222') + ' ' + (i * (360/37)) + 'deg ' + ((i+1) * (360/37)) + 'deg'); }
+  document.getElementById('wheel').style.background = 'conic-gradient(' + cols.join(',') + ')';
+})();
+let wheelDeg = 0, spinning = false;
+function spin(kind) {
+  if (spinning) return;
+  const msg = document.getElementById('roulMsg');
+  let numPick = null;
+  if (kind === 'num') { numPick = parseInt(document.getElementById('roulNum').value); if (isNaN(numPick) || numPick < 0 || numPick > 36) { msg.textContent = '⚠️ Enter a number 0-36 first'; return; } }
+  const amt = takeStake(document.getElementById('roulAmt').value, msg);
+  if (amt === null) return;
+  spinning = true; msg.textContent = 'Spinning…';
+  const result = Math.floor(Math.random() * 37);
+  wheelDeg += 360 * 6 + (360 - result * (360/37)) - (wheelDeg % 360);
+  const w = document.getElementById('wheel');
+  w.style.transform = 'rotate(' + wheelDeg + 'deg)';
+  setTimeout(() => {
+    spinning = false;
+    const color = result === 0 ? 'green' : REDS.includes(result) ? 'red' : 'black';
+    document.getElementById('wheelNum').innerHTML = '🎯 <span style="color:' + (color === 'green' ? '#1db954' : color === 'red' ? '#ff5252' : '#fff') + '">' + result + ' ' + color.toUpperCase() + '</span>';
+    let mult = 0, label = '';
+    if (kind === 'red') { mult = color === 'red' ? 2 : 0; label = 'Red'; }
+    if (kind === 'black') { mult = color === 'black' ? 2 : 0; label = 'Black'; }
+    if (kind === 'green') { mult = result === 0 ? 14 : 0; label = 'Green 0'; }
+    if (kind === 'num') { mult = result === numPick ? 36 : 0; label = 'Number ' + numPick; }
+    if (mult > 0) { const win = amt * mult; balance += win; save(); showBal(); msg.innerHTML = '<span class="won">🎉 You won ৳' + fmt(win) + '!</span>'; addBet('Roulette', label + ' → ' + result, amt, win, 'Won'); }
+    else { msg.innerHTML = '<span class="lost">Lost ৳' + fmt(amt) + ' — try again!</span>'; addBet('Roulette', label + ' → ' + result, amt, 0, 'Lost'); }
+  }, 4200);
+}
+
+/* ============ SLOTS ============ */
+const SYMS = ['🍒','🍋','🔔','⭐','7️⃣','💎'];
+const PAY3 = { '💎': 50, '7️⃣': 25, '⭐': 15, '🔔': 10, '🍋': 6, '🍒': 4 };
+let slotSpinning = false;
+function spinSlots() {
+  if (slotSpinning) return;
+  const msg = document.getElementById('slotMsg');
+  const amt = takeStake(document.getElementById('slotAmt').value, msg);
+  if (amt === null) return;
+  slotSpinning = true;
+  document.getElementById('slotBtn').disabled = true;
+  msg.textContent = 'Spinning…';
+  const reels = ['r1','r2','r3'].map(id => document.getElementById(id));
+  const iv = setInterval(() => reels.forEach(r => r.textContent = SYMS[Math.floor(Math.random() * SYMS.length)]), 80);
+  const final = [0,1,2].map(() => SYMS[Math.floor(Math.random() * SYMS.length)]);
+  setTimeout(() => { reels[0].textContent = final[0]; }, 700);
+  setTimeout(() => { reels[1].textContent = final[1]; }, 1200);
+  setTimeout(() => {
+    clearInterval(iv); reels[2].textContent = final[2]; slotSpinning = false;
+    document.getElementById('slotBtn').disabled = false;
+    let mult = 0;
+    if (final[0] === final[1] && final[1] === final[2]) mult = PAY3[final[0]];
+    else if (final[0] === final[1] || final[1] === final[2] || final[0] === final[2]) mult = 1.5;
+    const line = final.join(' ');
+    if (mult > 0) { const win = Math.round(amt * mult); balance += win; save(); showBal(); msg.innerHTML = '<span class="won">🎉 ' + line + ' — won ৳' + fmt(win) + ' (x' + mult + ')!</span>'; addBet('Slots', line, amt, win, 'Won'); }
+    else { msg.innerHTML = '<span class="lost">' + line + ' — lost ৳' + fmt(amt) + '</span>'; addBet('Slots', line, amt, 0, 'Lost'); }
+  }, 1700);
+}
+
+/* ============ HISTORY ============ */
+function renderBets() {
+  const el = document.getElementById('betHistory');
+  if (!bets.length) { el.innerHTML = '<p style="color:#8fb4d8">No bets yet. Place your first bet!</p>'; return; }
+  el.innerHTML = bets.map(b => '<div class="betrow"><b>' + b.game + '</b> — ' + b.detail + '<br>Stake ৳' + fmt(b.stake) +
+    (b.status === 'Won' ? ' → <span class="won">Won ৳' + fmt(b.ret) + '</span>' : b.status === 'Lost' ? ' → <span class="lost">Lost</span>' : ' → <span class="run">Running…</span>') +
+    '<br><span style="color:#5f7f9f">' + new Date(b.t).toLocaleString() + '</span></div>').join('');
+}
+
+showBal(); renderMatches(); renderBets();
+</script>
+</body>
+</html>
