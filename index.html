@@ -7,53 +7,86 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #e9f2fa; color: #17324f; padding-bottom: 64px; }
+  button { font-family: inherit; }
   /* top bar */
   header { background: #fff; padding: 8px 12px; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 5px rgba(20,60,110,.15); }
-  .burger { font-size: 22px; color: #7d93ad; cursor: pointer; }
+  .burger { font-size: 22px; color: #7d93ad; cursor: pointer; background: none; border: none; padding: 2px; }
   .logo { font-size: 27px; font-weight: 900; font-style: italic; letter-spacing: .5px; }
   .logo .a { color: #1565d8; } .logo .b { color: #e8322a; }
   .topright { margin-left: auto; display: flex; align-items: center; gap: 9px; }
   .balpill { background: #eef6fd; border: 1px solid #cfe4f5; color: #1565d8; border-radius: 16px; padding: 4px 11px; font-weight: 800; font-size: 14px; }
   .icobtn { position: relative; font-size: 20px; cursor: pointer; background: none; border: none; padding: 2px; }
   .badge { position: absolute; top: -5px; right: -7px; background: #e8322a; color: #fff; font-size: 10px; font-weight: 800; border-radius: 9px; padding: 1px 5px; }
-  /* banner */
-  .banner { margin: 10px 10px 0; border-radius: 12px; padding: 16px; background: linear-gradient(115deg,#8ecdf5 0%,#cfeaff 45%,#ffe9a8 100%); position: relative; overflow: hidden; box-shadow: 0 2px 8px rgba(20,60,110,.18); }
-  .banner .big { font-size: 21px; font-weight: 900; color: #0d47a1; text-shadow: 0 1px 0 #fff; }
-  .banner .mid { font-size: 15px; font-weight: 700; color: #37474f; margin: 2px 0 8px; }
-  .banner .bonus { display: inline-block; background: linear-gradient(180deg,#4db2ff,#1565d8); color: #fff; font-weight: 900; font-size: 17px; border-radius: 20px; padding: 7px 18px; border: 2px solid #bfe0ff; cursor: pointer; }
-  .banner .bonus b { color: #ffe14d; font-size: 20px; }
-  .banner .art { position: absolute; right: 8px; top: 6px; font-size: 54px; opacity: .95; }
+  /* side menu */
+  #sideMenu { position: fixed; inset: 0; z-index: 150; display: none; }
+  #sideMenu .scrim { position: absolute; inset: 0; background: rgba(10,30,55,.5); }
+  #sideMenu .drawer { position: absolute; left: 0; top: 0; bottom: 0; width: 272px; background: #fff; overflow-y: auto; box-shadow: 2px 0 14px rgba(0,0,0,.25); animation: slidein .22s ease; }
+  @keyframes slidein { from { transform: translateX(-100%);} to { transform: none; } }
+  .smProfile { background: linear-gradient(135deg,#dbe9f7,#f4f9fd); padding: 16px 14px 12px; }
+  .smProfile .row1 { display: flex; align-items: center; gap: 10px; }
+  .smItem { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; background: none; border: none; border-bottom: 1px solid #eef3f8; font-size: 14.5px; font-weight: 600; color: #37474f; cursor: pointer; text-align: left; position: relative; }
+  .smItem .i { font-size: 19px; width: 24px; text-align: center; }
+  .smItem .badge { position: static; margin-left: auto; }
+  /* banner carousel */
+  .carousel { margin: 10px 10px 0; border-radius: 12px; overflow: hidden; position: relative; box-shadow: 0 2px 8px rgba(20,60,110,.18); }
+  .slides { display: flex; transition: transform .5s ease; }
+  .slide { flex: 0 0 100%; padding: 16px; min-height: 104px; position: relative; cursor: pointer; }
+  .slide .big { font-size: 21px; font-weight: 900; color: #0d47a1; text-shadow: 0 1px 0 #fff; }
+  .slide .mid { font-size: 14px; font-weight: 700; color: #37474f; margin: 2px 0 8px; }
+  .slide .bonus { display: inline-block; background: linear-gradient(180deg,#4db2ff,#1565d8); color: #fff; font-weight: 900; font-size: 16px; border-radius: 20px; padding: 6px 16px; border: 2px solid #bfe0ff; }
+  .slide .bonus b { color: #ffe14d; font-size: 19px; }
+  .slide .art { position: absolute; right: 10px; top: 8px; font-size: 50px; }
+  .dots { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; }
+  .dots span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.6); margin: 0 2px; }
+  .dots span.on { background: #1565d8; }
   /* marquee */
   .marq { display: flex; align-items: center; background: #fff; margin: 10px 10px 0; border-radius: 8px; padding: 6px 8px; box-shadow: 0 1px 4px rgba(20,60,110,.12); overflow: hidden; }
   .marq .sp { font-size: 16px; margin-right: 6px; }
   .marq .track { flex: 1; overflow: hidden; white-space: nowrap; }
-  .marq .track span { display: inline-block; padding-left: 100%; animation: marq 16s linear infinite; font-size: 13px; color: #455a6b; font-weight: 600; }
+  .marq .track span { display: inline-block; padding-left: 100%; animation: marq 18s linear infinite; font-size: 13px; color: #455a6b; font-weight: 600; }
   @keyframes marq { to { transform: translateX(-100%); } }
   .appbtn { background: #29a7e1; color: #fff; border: none; border-radius: 6px; font-weight: 800; padding: 6px 12px; cursor: pointer; }
   /* user row */
   .userrow { display: flex; align-items: center; background: #fff; margin: 10px 10px 0; border-radius: 10px; padding: 9px 12px; box-shadow: 0 1px 4px rgba(20,60,110,.12); gap: 6px; }
-  .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#4db2ff,#1565d8); display: flex; align-items: center; justify-content: center; font-size: 21px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#4db2ff,#1565d8); display: flex; align-items: center; justify-content: center; font-size: 21px; flex: none; }
   .uinfo { font-size: 12px; color: #78909c; line-height: 1.25; margin-right: 2px; }
   .uinfo b { color: #1565d8; font-size: 14px; }
   .uacts { margin-left: auto; display: flex; gap: 4px; }
-  .uact { text-align: center; cursor: pointer; background: none; border: none; padding: 2px 5px; }
+  .uact { text-align: center; cursor: pointer; background: none; border: none; padding: 2px 5px; position: relative; }
   .uact .i { font-size: 21px; }
   .uact .t { font-size: 11px; color: #455a6b; font-weight: 600; }
+  .uact .badge { top: -2px; right: 0; }
   /* category bar */
   .cats { display: flex; background: #7d93ad; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
   .cats::-webkit-scrollbar { display: none; }
-  .cat { flex: 1 0 auto; min-width: 68px; text-align: center; padding: 8px 4px 6px; color: #eaf3fb; cursor: pointer; border: none; background: none; }
+  .cat { flex: 1 0 auto; min-width: 64px; text-align: center; padding: 8px 4px 6px; color: #eaf3fb; cursor: pointer; border: none; background: none; }
   .cat .i { font-size: 22px; display: block; }
   .cat .t { font-size: 12px; font-weight: 700; }
   .cat.on { background: #29a7e1; color: #fff; }
+  /* jackpot + winners */
+  .jackpot { margin: 10px 10px 0; background: linear-gradient(120deg,#3b2f63,#6a1b9a); border-radius: 12px; padding: 12px 14px; color: #fff; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(20,60,110,.25); }
+  .jackpot .lbl { font-size: 12px; font-weight: 700; color: #ffe14d; letter-spacing: 1px; }
+  .jackpot .amt { font-size: 24px; font-weight: 900; color: #ffe14d; font-variant-numeric: tabular-nums; }
+  .winners { margin: 10px 10px 0; background: #fff; border-radius: 10px; padding: 8px 12px; box-shadow: 0 1px 4px rgba(20,60,110,.12); height: 96px; overflow: hidden; position: relative; }
+  .winners h4 { margin: 0 0 4px; font-size: 13px; color: #1565d8; }
+  .winTrack { animation: winscroll 22s linear infinite; }
+  @keyframes winscroll { to { transform: translateY(-50%); } }
+  .winrow { font-size: 12.5px; color: #455a6b; padding: 2.5px 0; }
+  .winrow b { color: #1db954; }
   /* game grid */
   .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; padding: 10px; }
   .tile { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(20,60,110,.15); cursor: pointer; }
-  .tile .art { height: 96px; display: flex; align-items: center; justify-content: center; font-size: 47px; position: relative; }
+  .tile .art { height: 92px; display: flex; align-items: center; justify-content: center; font-size: 44px; position: relative; }
   .tile .tag { position: absolute; top: 0; left: 0; background: rgba(21,101,216,.92); color: #fff; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 0 0 8px 0; letter-spacing: .4px; }
   .tile .fav { position: absolute; top: 3px; right: 6px; font-size: 15px; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.4); background: none; border: none; cursor: pointer; padding: 0; }
   .tile .fav.on { color: #ff4081; }
-  .tile .nm { background: #29a7e1; color: #fff; text-align: center; font-weight: 700; font-size: 12.5px; padding: 6px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .nm { background: #29a7e1; color: #fff; text-align: center; font-weight: 700; font-size: 12px; padding: 6px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .appsec { margin: 4px 10px 0; background: linear-gradient(120deg,#1565d8,#29a7e1); border-radius: 12px; padding: 16px; color: #fff; text-align: center; }
+  .appsec .btn { margin-top: 8px; }
+  /* floating */
+  #envBtn { position: fixed; right: 10px; top: 46%; z-index: 80; font-size: 34px; background: none; border: none; cursor: pointer; filter: drop-shadow(0 3px 5px rgba(0,0,0,.3)); animation: bob 2.2s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-7px);} }
+  #topBtn { position: fixed; right: 14px; bottom: 128px; z-index: 80; width: 38px; height: 38px; border-radius: 50%; background: #29a7e1; color: #fff; border: none; font-size: 17px; cursor: pointer; display: none; box-shadow: 0 2px 7px rgba(0,0,0,.3); }
   /* pages */
   .wrap { max-width: 860px; margin: 0 auto; padding: 12px 10px; }
   h3.sec { margin: 14px 0 8px; font-size: 16px; color: #1565d8; }
@@ -70,12 +103,16 @@
   .odds button:disabled { opacity: .45; cursor: default; }
   .panel { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 5px rgba(20,60,110,.13); }
   .panel h3 { margin: 0 0 10px; color: #1565d8; font-size: 16px; }
-  input[type=number], input[type=text] { background: #f2f8fd; border: 1px solid #bcd9f2; color: #17324f; border-radius: 7px; padding: 9px; font-size: 15px; width: 110px; }
+  input[type=number], input[type=text], input[type=password], input[type=date], select, textarea { background: #f2f8fd; border: 1px solid #bcd9f2; color: #17324f; border-radius: 7px; padding: 9px; font-size: 15px; }
+  input[type=number].amtin { width: 110px; }
+  textarea { width: 100%; resize: vertical; }
   .btn { background: #1db954; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 800; font-size: 15px; cursor: pointer; }
   .btn:disabled { background: #9db8cc; cursor: default; }
   .btn.gold { background: #f5b301; color: #111; }
   .btn.red { background: #d32f2f; }
   .btn.blue { background: #29a7e1; }
+  .btn.grey { background: #90a4ae; }
+  .btn.block { display: block; width: 100%; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
   .chips button { background: #e3f0fa; border: 1px solid #bcd9f2; color: #1565d8; border-radius: 20px; padding: 5px 12px; font-weight: 700; cursor: pointer; }
   #slip { position: fixed; left: 0; right: 0; bottom: 58px; background: #fff; border-top: 2px solid #f5b301; padding: 10px 14px; z-index: 60; display: none; box-shadow: 0 -2px 8px rgba(20,60,110,.2); }
@@ -105,11 +142,12 @@
   .bnav button.on { background: #29a7e1; color: #fff; }
   .dot { position: absolute; top: 5px; right: calc(50% - 17px); width: 9px; height: 9px; background: #e8322a; border-radius: 50%; }
   /* modal */
-  #modal { position: fixed; inset: 0; background: rgba(10,30,55,.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
-  #modalBox { background: #fff; border-radius: 14px; padding: 20px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+  #modal { position: fixed; inset: 0; background: rgba(10,30,55,.55); display: none; align-items: center; justify-content: center; z-index: 300; padding: 18px; }
+  #modalBox { background: #fff; border-radius: 14px; padding: 20px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.3); max-height: 86vh; overflow-y: auto; }
   #modalBox h3 { margin: 0 0 8px; color: #1565d8; }
   #modalBox p { color: #455a6b; font-size: 14px; margin: 0 0 14px; }
-  .hidden { display: none; }
+  .hidden { display: none !important; }
+  footer { text-align: center; color: #8aa5bd; font-size: 11px; padding: 14px 10px 6px; }
   /* member page */
   .profcard { background: linear-gradient(135deg,#dbe9f7,#f4f9fd 60%,#e3eef9); border-radius: 0 0 18px 18px; padding: 18px 16px 16px; position: relative; overflow: hidden; box-shadow: 0 2px 10px rgba(20,60,110,.15); }
   .profcard::before { content: ''; position: absolute; top: 0; left: 0; border-style: solid; border-width: 26px 26px 0 0; border-color: #455a6b transparent transparent transparent; }
@@ -126,61 +164,165 @@
   .seclabel { display: inline-block; background: #cfd8dc; color: #37474f; font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 3px 12px; margin: 16px 10px 4px; }
   .mgrid { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px 2px; padding: 8px 6px; background: #fff; }
   .mitem { text-align: center; cursor: pointer; background: none; border: none; padding: 4px 1px; position: relative; }
-  .mitem .circ { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: #fdf3d3; display: flex; align-items: center; justify-content: center; font-size: 25px; color: #c79a1b; }
+  .mitem .circ { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: #fdf3d3; display: flex; align-items: center; justify-content: center; font-size: 25px; }
   .mitem .t { font-size: 11.5px; color: #37474f; font-weight: 600; margin-top: 4px; line-height: 1.25; }
   .mitem .badge { top: 0; right: calc(50% - 30px); }
-  /* promotion page */
+  #loader { position: fixed; inset: 0; background: rgba(255,255,255,.85); display: none; align-items: center; justify-content: center; z-index: 400; flex-direction: column; gap: 10px; color: #1565d8; font-weight: 700; }
+  .spin { width: 38px; height: 38px; border: 4px solid #cfe4f5; border-top-color: #29a7e1; border-radius: 50%; animation: sp 0.7s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  /* promotion */
   .ptitle { background: #29a7e1; color: #fff; padding: 12px; font-size: 19px; font-weight: 800; text-align: center; position: sticky; top: 53px; z-index: 40; }
-  .ptitle .back { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+  .ptitle .back { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
   .fchips { display: flex; gap: 7px; padding: 10px; overflow-x: auto; scrollbar-width: none; background: #fff; }
   .fchips::-webkit-scrollbar { display: none; }
   .fchip { flex: none; border: 1.5px solid #b0bec5; background: #fff; border-radius: 16px; padding: 5px 13px; font-weight: 700; color: #455a6b; cursor: pointer; font-size: 13px; }
   .fchip.on { background: #29a7e1; color: #fff; border-color: #29a7e1; }
-  .pcard { border: 3px solid #d9a92c; border-radius: 12px; background: linear-gradient(120deg,#a8d8ff,#eaf6ff 55%,#bfe3ff); padding: 14px 13px; margin: 10px; position: relative; overflow: hidden; box-shadow: 0 2px 8px rgba(20,60,110,.18); cursor: pointer; min-height: 104px; }
-  .pcard .ttl { font-size: 20px; font-weight: 900; color: #0d47a1; text-shadow: 0 1px 0 #fff; line-height: 1.2; }
-  .pcard .sub { font-size: 15px; font-weight: 700; color: #37474f; margin-top: 3px; }
-  .pcard .prow { display: table; background: linear-gradient(180deg,#4db2ff,#1565d8); color: #fff; border-radius: 16px; padding: 4px 14px; font-weight: 700; font-size: 14px; margin-top: 6px; border: 1.5px solid #bfe0ff; }
-  .pcard .prow b { color: #ffe14d; font-size: 16px; }
-  .pcard .art { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 52px; }
-  .pcard .body { max-width: 74%; }
-  #loader { position: fixed; inset: 0; background: rgba(255,255,255,.82); display: none; align-items: center; justify-content: center; z-index: 200; flex-direction: column; gap: 10px; color: #1565d8; font-weight: 700; }
-  .spin { width: 38px; height: 38px; border: 4px solid #cfe4f5; border-top-color: #29a7e1; border-radius: 50%; animation: sp 0.7s linear infinite; }
-  @keyframes sp { to { transform: rotate(360deg); } }
-  footer { text-align: center; color: #8aa5bd; font-size: 11px; padding: 14px 10px 6px; }
+  .pcard { border: 3px solid #d9a92c; border-radius: 12px; background: linear-gradient(120deg,#a8d8ff,#eaf6ff 55%,#bfe3ff); padding: 14px 13px; margin: 10px; position: relative; overflow: hidden; box-shadow: 0 2px 8px rgba(20,60,110,.18); cursor: pointer; min-height: 100px; }
+  .pcard .ttl { font-size: 19px; font-weight: 900; color: #0d47a1; text-shadow: 0 1px 0 #fff; line-height: 1.2; }
+  .pcard .sub { font-size: 14px; font-weight: 700; color: #37474f; margin-top: 3px; }
+  .pcard .prow { display: table; background: linear-gradient(180deg,#4db2ff,#1565d8); color: #fff; border-radius: 16px; padding: 4px 14px; font-weight: 700; font-size: 13.5px; margin-top: 6px; border: 1.5px solid #bfe0ff; }
+  .pcard .prow b { color: #ffe14d; font-size: 15px; }
+  .pcard .art { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 48px; }
+  .pcard .body { max-width: 76%; }
+  /* subpage overlay */
+  #subpage { position: fixed; inset: 0; background: #e9f2fa; z-index: 120; display: none; overflow-y: auto; padding-bottom: 20px; }
+  #subpage .ptitle { top: 0; }
+  #subBody { max-width: 860px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; padding: 14px; margin: 10px; box-shadow: 0 1px 5px rgba(20,60,110,.13); }
+  .card h3 { margin: 0 0 10px; color: #1565d8; font-size: 16px; }
+  .tabrow { display: flex; gap: 6px; padding: 10px 10px 0; overflow-x: auto; scrollbar-width: none; }
+  .tabrow::-webkit-scrollbar { display: none; }
+  .tabrow button { flex: none; border: 1.5px solid #b0bec5; background: #fff; border-radius: 16px; padding: 5px 13px; font-weight: 700; color: #455a6b; cursor: pointer; font-size: 13px; }
+  .tabrow button.on { background: #29a7e1; color: #fff; border-color: #29a7e1; }
+  .empty { text-align: center; color: #90a4ae; padding: 34px 10px; font-size: 14px; }
+  .empty .ic { font-size: 44px; display: block; margin-bottom: 8px; opacity: .6; }
+  table.dt { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.dt th { background: #e3f0fa; color: #1565d8; padding: 7px 6px; text-align: left; }
+  table.dt td { padding: 7px 6px; border-bottom: 1px solid #eef3f8; color: #37474f; }
+  .frow { display: flex; align-items: center; gap: 10px; padding: 11px 2px; border-bottom: 1px solid #eef3f8; font-size: 14px; }
+  .frow:last-child { border-bottom: none; }
+  .frow .lab { color: #78909c; width: 118px; flex: none; font-size: 13px; }
+  .frow input, .frow select { flex: 1; min-width: 0; }
+  .progbar { background: #e3eef7; border-radius: 8px; height: 12px; overflow: hidden; }
+  .progbar div { background: linear-gradient(90deg,#29a7e1,#1565d8); height: 100%; border-radius: 8px; }
+  .note { background: #fff8e1; border: 1px solid #ffe082; border-radius: 9px; padding: 10px 12px; font-size: 13px; color: #6d4c00; margin: 10px; }
+  .modechip { flex: none; border: 1.5px solid #bcd9f2; background: #fff; border-radius: 9px; padding: 8px 12px; font-weight: 700; color: #37474f; cursor: pointer; font-size: 13px; }
+  .modechip.on { background: #29a7e1; color: #fff; border-color: #29a7e1; }
+  .amtgrid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin: 10px 0; }
+  .amtgrid button { background: #e3f0fa; border: 1.5px solid #bcd9f2; border-radius: 9px; padding: 10px 2px; font-weight: 800; color: #1565d8; cursor: pointer; }
+  .amtgrid button.on { background: #f5b301; border-color: #f5b301; color: #111; }
+  .walletcard { background: linear-gradient(120deg,#37474f,#546e7a); color: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+  .walletcard .wn { font-weight: 900; font-size: 17px; }
+  .deftag { background: #f5b301; color: #111; font-size: 10px; font-weight: 800; border-radius: 8px; padding: 2px 8px; }
+  .mailrow { display: flex; gap: 10px; padding: 11px 4px; border-bottom: 1px solid #eef3f8; cursor: pointer; align-items: flex-start; }
+  .mailrow .mi { font-size: 22px; }
+  .mailrow .mt { font-weight: 700; font-size: 14px; color: #263238; }
+  .mailrow .md { font-size: 11.5px; color: #90a4ae; }
+  .chatbox { padding: 12px 10px; }
+  .chatmsg { max-width: 82%; padding: 9px 12px; border-radius: 13px; margin-bottom: 9px; font-size: 14px; line-height: 1.45; }
+  .chatmsg.agent { background: #fff; border-bottom-left-radius: 3px; box-shadow: 0 1px 4px rgba(20,60,110,.12); }
+  .chatmsg.me { background: #29a7e1; color: #fff; margin-left: auto; border-bottom-right-radius: 3px; }
+  .chatinput { position: sticky; bottom: 0; background: #fff; padding: 9px 10px; display: flex; gap: 8px; box-shadow: 0 -1px 6px rgba(20,60,110,.15); }
+  .chatinput input { flex: 1; }
+  .ring { width: 110px; height: 110px; margin: 4px auto; }
+  .vipslide { min-width: 74%; background: linear-gradient(135deg,#37474f,#263238); color: #ffd54f; border-radius: 14px; padding: 16px; margin-right: 10px; }
+  .vipslide .lv { font-size: 24px; font-weight: 900; }
+  .viprow { display: flex; overflow-x: auto; padding: 12px 10px; scrollbar-width: none; }
+  .viprow::-webkit-scrollbar { display: none; }
+  .qrbox { width: 130px; height: 130px; margin: 8px auto; background: repeating-conic-gradient(#263238 0% 25%, #fff 0% 50%) 0 0/22px 22px; border: 6px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.25); border-radius: 6px; }
+  input[type=range] { width: 100%; accent-color: #29a7e1; }
+  .sec60 { width: 60px; height: 60px; border-radius: 50%; background: #fdf3d3; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; }
+  #logoutScreen { position: fixed; inset: 0; background: #fff; z-index: 500; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; text-align: center; padding: 20px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="burger">☰</div>
+  <button class="burger" onclick="openSide()">☰</button>
   <div class="logo"><span class="a">FA</span><span class="b">BET</span></div>
   <div class="topright">
     <div class="balpill">৳ <span id="balAmt">0</span></div>
     <button class="icobtn" onclick="refill()" title="Refill">🔄</button>
-    <button class="icobtn" onclick="openRewards()">✉️<span class="badge">9</span></button>
+    <button class="icobtn" onclick="openSub('mail','মেইল')">✉️<span class="badge">9</span></button>
   </div>
 </header>
 
+<!-- SIDE MENU -->
+<div id="sideMenu">
+  <div class="scrim" onclick="closeSide()"></div>
+  <div class="drawer">
+    <div class="smProfile">
+      <div class="row1">
+        <div class="avatar" style="width:52px;height:52px;font-size:27px">🧑</div>
+        <div>
+          <span class="vipbadge">⭐ VIP1</span>
+          <div class="uname" style="font-size:17px">djfaruk8</div>
+          <div style="font-weight:800;color:#1565d8">৳ <span class="balSync">0</span></div>
+        </div>
+      </div>
+      <div class="pillrow">
+        <button class="pillbtn" onclick="closeSide();openDeposit()">জমা দিন</button>
+        <button class="pillbtn" onclick="closeSide();openWithdraw()">উত্তোলন</button>
+      </div>
+    </div>
+    <button class="smItem" onclick="closeSide();showTab('home')"><span class="i">🏠</span>হোম</button>
+    <button class="smItem" onclick="closeSide();showTab('invite')"><span class="i">🤝</span>বন্ধুকে আমন্ত্রণ করুন</button>
+    <button class="smItem" onclick="closeSide();openSub('mail','মেইল')"><span class="i">✉️</span>মেসেজ<span class="badge">9</span></button>
+    <button class="smItem" onclick="closeSide();openSub('appdl','অ্যাপ ডাউনলোড')"><span class="i">📱</span>অ্যাপ ডাউনলোড</button>
+    <button class="smItem" onclick="closeSide();openSub('rewards','আমার পুরস্কার')"><span class="i">🏆</span>পুরস্কার</button>
+    <button class="smItem" onclick="closeSide();openSub('rebate','রিবেট')"><span class="i">🪙</span>রিবেট</button>
+    <button class="smItem" onclick="closeSide();openSub('vip','VIP')"><span class="i">👑</span>ভিআইপি</button>
+    <button class="smItem" onclick="closeSide();openSub('service','কাস্টমার সার্ভিস')"><span class="i">🎧</span>সেবা</button>
+    <button class="smItem" onclick="closeSide();showTab('promo')"><span class="i">🎁</span>প্রমোশন</button>
+    <button class="smItem" onclick="closeSide();openSub('about','আমাদের সম্পর্কে')"><span class="i">ℹ️</span>আমাদের সম্পর্কে</button>
+    <button class="smItem" onclick="closeSide();doLogout()"><span class="i">🚪</span>লগ আউট</button>
+    <button class="smItem" onclick="modal('🌐 ভাষা','বর্তমান ভাষা: <b>বাংলা</b><br>শীঘ্রই আরও ভাষা আসছে।')"><span class="i">🌐</span>বাংলা <span style="margin-left:auto;color:#90a4ae">▾</span></button>
+  </div>
+</div>
+
 <!-- HOME -->
 <div id="page-home">
-  <div class="banner">
-    <div class="art">🧞‍♂️💰</div>
-    <div class="big">অ্যাপটি ডাউনলোড করুন</div>
-    <div class="mid">সর্বোচ্চ জিতুন — প্রতিদিন ফ্রি বোনাস!</div>
-    <button class="bonus" onclick="claimBonus(999)">বোনাস: <b>999</b> — এখনই নিন</button>
+  <div class="carousel">
+    <div class="slides" id="slides">
+      <div class="slide" style="background:linear-gradient(115deg,#8ecdf5,#cfeaff 45%,#ffe9a8)" onclick="claimBonus(999)">
+        <div class="art">🧞‍♂️💰</div>
+        <div class="big">অ্যাপটি ডাউনলোড করুন</div>
+        <div class="mid">সর্বোচ্চ জিতুন — প্রতিদিন ফ্রি বোনাস!</div>
+        <span class="bonus">বোনাস: <b>999</b> — এখনই নিন</span>
+      </div>
+      <div class="slide" style="background:linear-gradient(115deg,#ffd54f,#fff3e0 55%,#a8d8ff)" onclick="openPromoDetail('firstdep')">
+        <div class="art">🐺💰</div>
+        <div class="big">প্রথম জমা বোনাস</div>
+        <div class="mid">সর্বোচ্চ 49% পর্যন্ত — একটি অনন্য সুযোগ</div>
+        <span class="bonus">সর্বোচ্চ <b>49%</b></span>
+      </div>
+      <div class="slide" style="background:linear-gradient(115deg,#b39ddb,#e1bee7 50%,#ffe9a8)" onclick="openSub('vip','VIP')">
+        <div class="art">👑💎</div>
+        <div class="big">VIP সদস্য পদ সুবিধা</div>
+        <div class="mid">সাপ্তাহিক ও মাসিক বেতন — শুধু সদস্যদের জন্য</div>
+        <span class="bonus">বেতন <b>৳40,000</b></span>
+      </div>
+      <div class="slide" style="background:linear-gradient(115deg,#81d4fa,#e1f5fe 50%,#c8e6c9)" onclick="showTab('invite')">
+        <div class="art">🤝🎁</div>
+        <div class="big">বন্ধুদের আমন্ত্রণ জানান</div>
+        <div class="mid">প্রতিটি আমন্ত্রণে উপার্জন করুন</div>
+        <span class="bonus">প্রতি বন্ধু <b>৳300</b></span>
+      </div>
+    </div>
+    <div class="dots" id="slideDots"></div>
   </div>
   <div class="marq">
     <span class="sp">🔊</span>
-    <div class="track"><span>🎉 FABET-এ স্বাগতম! কার্নিভাল 990 কোটি টাকার পুরস্কার 💸🎁 &nbsp;•&nbsp; Unlimited fun money — খেলুন, জিতুন, মজা করুন! 🚀</span></div>
-    <button class="appbtn" onclick="showTab('casino')">APP ⬇</button>
+    <div class="track"><span>🎉 FABET-এ স্বাগতম! কার্নিভাল 990 কোটি টাকার পুরস্কার 💸🎁 &nbsp;•&nbsp; Unlimited fun money — খেলুন, জিতুন, মজা করুন! 🚀 &nbsp;•&nbsp; প্রতিদিন লগইন বোনাস আর সোনার ডিমের সুযোগ!</span></div>
+    <button class="appbtn" onclick="openSub('appdl','অ্যাপ ডাউনলোড')">APP ⬇</button>
   </div>
   <div class="userrow">
     <div class="avatar">🧑</div>
     <div class="uinfo">স্বাগতম<br><b>djfaruk8</b></div>
     <div class="uacts">
-      <button class="uact" onclick="doDeposit()"><div class="i">💼</div><div class="t">ডিপোজিট</div></button>
-      <button class="uact" onclick="doWithdraw()"><div class="i">💸</div><div class="t">উত্তোলন</div></button>
-      <button class="uact" onclick="openRewards()"><div class="i">🏆</div><div class="t">পুরস্কার</div></button>
-      <button class="uact" onclick="doRebate()"><div class="i">🪙</div><div class="t">রিবেট</div></button>
+      <button class="uact" onclick="openDeposit()"><div class="i">💼</div><div class="t">ডিপোজিট</div></button>
+      <button class="uact" onclick="openWithdraw()"><div class="i">💸</div><div class="t">উত্তোলন</div></button>
+      <button class="uact" onclick="openSub('rewards','আমার পুরস্কার')"><div class="i">🏆</div><div class="t">পুরস্কার</div><span class="badge">3</span></button>
+      <button class="uact" onclick="openSub('rebate','রিবেট')"><div class="i">🪙</div><div class="t">রিবেট</div></button>
     </div>
   </div>
   <div class="cats" id="cats">
@@ -189,10 +331,29 @@
     <button class="cat" data-cat="live" onclick="setCat('live')"><span class="i">🎥</span><span class="t">লাইভ</span></button>
     <button class="cat" data-cat="poker" onclick="setCat('poker')"><span class="i">🃏</span><span class="t">পোকার</span></button>
     <button class="cat" data-cat="sports" onclick="showTab('sports')"><span class="i">🏏</span><span class="t">স্পোর্টস</span></button>
+    <button class="cat" data-cat="fishing" onclick="setCat('fishing')"><span class="i">🎣</span><span class="t">ফিশিং</span></button>
+    <button class="cat" data-cat="lottery" onclick="setCat('lottery')"><span class="i">🎟️</span><span class="t">লটারি</span></button>
+    <button class="cat" data-cat="esports" onclick="setCat('esports')"><span class="i">🎮</span><span class="t">ই-স্পোর্টস</span></button>
+    <button class="cat" data-cat="cock" onclick="setCat('cock')"><span class="i">🐓</span><span class="t">কোকফাইট</span></button>
+  </div>
+  <div class="jackpot">
+    <div style="font-size:30px">🏆</div>
+    <div><div class="lbl">MEGA JACKPOT</div><div class="amt">৳<span id="jackAmt">0</span></div></div>
+    <div style="margin-left:auto;font-size:26px">💰</div>
   </div>
   <div class="grid" id="gameGrid"></div>
+  <div class="winners">
+    <h4>🏅 সাম্প্রতিক বিজয়ীরা</h4>
+    <div class="winTrack" id="winTrack"></div>
+  </div>
   <h3 class="sec" style="padding:0 10px">⚽ আজকের ম্যাচ</h3>
   <div style="padding:0 10px" id="homeMatches"></div>
+  <div class="appsec">
+    <div style="font-size:34px">📱</div>
+    <div style="font-weight:900;font-size:18px">FABET অ্যাপ ডাউনলোড করুন</div>
+    <div style="font-size:13px;opacity:.9">দ্রুত, হালকা আর নিরাপদ — বোনাস 999 অপেক্ষা করছে!</div>
+    <button class="btn gold" onclick="openSub('appdl','অ্যাপ ডাউনলোড')">⬇ ডাউনলোড করুন</button>
+  </div>
   <footer>FABET is a fun game with virtual money only. No real money, no prizes. 18+</footer>
 </div>
 
@@ -210,7 +371,7 @@
     <h3>✈️ Crash</h3>
     <div id="crashBox"><div id="crashMult">1.00x</div><div id="crashPlane" style="left:6px;bottom:6px">✈️</div></div>
     <div class="chips"><button onclick="setAmt('crashAmt',100)">100</button><button onclick="setAmt('crashAmt',500)">500</button><button onclick="setAmt('crashAmt',1000)">1,000</button><button onclick="setAmt('crashAmt',5000)">5,000</button></div>
-    <input type="number" id="crashAmt" value="500" min="10">
+    <input type="number" class="amtin" id="crashAmt" value="500" min="10">
     <button class="btn" id="crashBtn" onclick="crashStart()">Place Bet</button>
     <button class="btn gold hidden" id="cashBtn" onclick="crashCash()">💸 Cash Out</button>
     <div class="msg" id="crashMsg"></div>
@@ -221,7 +382,7 @@
     <div id="wheel"></div>
     <div id="wheelNum">Place your bet</div>
     <div class="chips"><button onclick="setAmt('roulAmt',100)">100</button><button onclick="setAmt('roulAmt',500)">500</button><button onclick="setAmt('roulAmt',1000)">1,000</button><button onclick="setAmt('roulAmt',5000)">5,000</button></div>
-    <div style="text-align:center"><input type="number" id="roulAmt" value="500" min="10">
+    <div style="text-align:center"><input type="number" class="amtin" id="roulAmt" value="500" min="10">
     <input type="number" id="roulNum" placeholder="Number 0-36" min="0" max="36" style="width:130px"></div>
     <div class="rbtns">
       <button style="background:#d32f2f" onclick="spin('red')">Red x2</button>
@@ -237,7 +398,7 @@
     <div class="reels"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">🍋</div><div class="reel" id="r3">🔔</div></div>
     <div style="text-align:center">
       <div class="chips" style="justify-content:center"><button onclick="setAmt('slotAmt',100)">100</button><button onclick="setAmt('slotAmt',500)">500</button><button onclick="setAmt('slotAmt',1000)">1,000</button><button onclick="setAmt('slotAmt',5000)">5,000</button></div>
-      <input type="number" id="slotAmt" value="500" min="10">
+      <input type="number" class="amtin" id="slotAmt" value="500" min="10">
       <button class="btn gold" id="slotBtn" onclick="spinSlots()">SPIN</button>
       <div class="msg" id="slotMsg"></div>
     </div>
@@ -254,7 +415,7 @@
     <div class="bigcard" id="diceFace">🎲</div>
     <div style="text-align:center">
       <div class="chips" style="justify-content:center"><button onclick="setAmt('diceAmt',100)">100</button><button onclick="setAmt('diceAmt',500)">500</button><button onclick="setAmt('diceAmt',1000)">1,000</button><button onclick="setAmt('diceAmt',5000)">5,000</button></div>
-      <input type="number" id="diceAmt" value="500" min="10">
+      <input type="number" class="amtin" id="diceAmt" value="500" min="10">
       <button class="btn blue" onclick="rollDice('under')">⬇ Under 50 (x1.95)</button>
       <button class="btn blue" onclick="rollDice('over')">⬆ Over 50 (x1.95)</button>
       <div class="msg" id="diceMsg"></div>
@@ -266,13 +427,26 @@
     <div class="bigcard" id="hiloCard">🂠</div>
     <div style="text-align:center">
       <div class="chips" style="justify-content:center"><button onclick="setAmt('hiloAmt',100)">100</button><button onclick="setAmt('hiloAmt',500)">500</button><button onclick="setAmt('hiloAmt',1000)">1,000</button><button onclick="setAmt('hiloAmt',5000)">5,000</button></div>
-      <input type="number" id="hiloAmt" value="500" min="10">
+      <input type="number" class="amtin" id="hiloAmt" value="500" min="10">
       <button class="btn blue" id="hiloStart" onclick="hiloStart()">Start (x1.9)</button>
       <span id="hiloBtns" class="hidden">
         <button class="btn" onclick="hiloGuess('hi')">⬆ Higher</button>
         <button class="btn red" onclick="hiloGuess('lo')">⬇ Lower</button>
       </span>
       <div class="msg" id="hiloMsg"></div>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="game-lottery">
+    <h3>🎟️ Lucky Number — লটারি</h3>
+    <div style="text-align:center">
+      <div style="font-size:15px;color:#455a6b">আপনার ভাগ্যের নম্বর বেছে নিন (0–9)। ড্র মিললেই <b style="color:#1565d8">x9</b> জিত!</div>
+      <div class="bigcard" id="lotFace">🎟️</div>
+      <div class="chips" style="justify-content:center" id="lotNums"></div>
+      <div class="chips" style="justify-content:center"><button onclick="setAmt('lotAmt',100)">100</button><button onclick="setAmt('lotAmt',500)">500</button><button onclick="setAmt('lotAmt',1000)">1,000</button></div>
+      <input type="number" class="amtin" id="lotAmt" value="200" min="10">
+      <button class="btn gold" id="lotBtn" onclick="playLottery()">🎟️ Draw করুন</button>
+      <div class="msg" id="lotMsg"></div>
     </div>
   </div>
 </div>
@@ -289,31 +463,32 @@
         <div class="joined">যোগদান করেছেন: <span id="joinDate">—</span></div>
       </div>
     </div>
-    <div class="bigbal">৳ <span id="balAmt2">0</span> <button class="ref" onclick="renderMember();this.style.transform='rotate(360deg)';this.style.transition='transform .5s'">🔄</button></div>
+    <div class="bigbal">৳ <span id="balAmt2">0</span> <button class="ref" onclick="renderMember()">🔄</button></div>
     <div class="pillrow">
-      <button class="pillbtn" onclick="doDeposit()">জমা দিন</button>
-      <button class="pillbtn" onclick="doWithdraw()">উত্তোলন</button>
-      <button class="pillbtn" onclick="myCard()">আমার কার্ড</button>
+      <button class="pillbtn" onclick="openDeposit()">জমা দিন</button>
+      <button class="pillbtn" onclick="openWithdraw()">উত্তোলন</button>
+      <button class="pillbtn" onclick="openSub('mycard','আমার কার্ড')">আমার কার্ড</button>
     </div>
   </div>
   <div class="seclabel">সদস্য সেন্টার</div>
   <div class="mgrid">
-    <button class="mitem" onclick="openRewards()"><span class="circ">🏆</span><span class="badge">3</span><div class="t">আমার পুরস্কার</div></button>
-    <button class="mitem" onclick="gotoBets()"><span class="circ">🎯</span><div class="t">বাজির ইতিহাস</div></button>
-    <button class="mitem" onclick="profitLoss()"><span class="circ">📊</span><div class="t">লাভ এবং লস</div></button>
-    <button class="mitem" onclick="showTxns('dep')"><span class="circ">📥</span><div class="t">জমা রেকর্ড</div></button>
-    <button class="mitem" onclick="showTxns('wd')"><span class="circ">📤</span><div class="t">উত্তোলন রেকর্ড</div></button>
-    <button class="mitem" onclick="showTxns('all')"><span class="circ">🧾</span><div class="t">লেনদেনের ইতিহাস</div></button>
-    <button class="mitem" onclick="myAccount()"><span class="circ">👤</span><div class="t">আমার অ্যাকাউন্ট</div></button>
-    <button class="mitem" onclick="modal('🛡️ সুরক্ষা কেন্দ্র','আপনার fun account সম্পূর্ণ সুরক্ষিত।<br>Balance এই device-এই save থাকে — আসল টাকার কোনো ঝুঁকি নেই।')"><span class="circ">🛡️</span><div class="t">সুরক্ষা কেন্দ্র</div></button>
-    <button class="mitem" onclick="doInvite()"><span class="circ">🧑‍🤝‍🧑</span><div class="t">বন্ধুদের আমন্ত্রণ জানান</div></button>
-    <button class="mitem" onclick="showMissions()"><span class="circ">🎁</span><span class="badge">1</span><div class="t">মিশন</div></button>
-    <button class="mitem" onclick="doRebate()"><span class="circ">🪙</span><div class="t">রিবেট</div></button>
-    <button class="mitem" onclick="showMail()"><span class="circ">✉️</span><span class="badge">9</span><div class="t">মেইল</div></button>
-    <button class="mitem" onclick="modal('💬 পরামর্শ','ধন্যবাদ! আপনার পরামর্শ আমাদের কাছে গুরুত্বপূর্ণ।<br>FABET টিম প্রতিদিন site-টা আরও ভালো করছে।')"><span class="circ">💬</span><div class="t">পরামর্শ</div></button>
-    <button class="mitem" onclick="modal('📱 অ্যাপ ডাউনলোড','FABET browser-এই চলে — আলাদা app লাগবে না!<br>চাইলে browser menu থেকে <b>Add to Home screen</b> করে নিন।')"><span class="circ">📱</span><div class="t">অ্যাপ ডাউনলোড করুন</div></button>
-    <button class="mitem" onclick="doService()"><span class="circ">🎧</span><div class="t">কাস্টমার সার্ভিস</div></button>
-    <button class="mitem" onclick="showHelp()"><span class="circ">❓</span><div class="t">সাহায্য কেন্দ্র</div></button>
+    <button class="mitem" onclick="openSub('rewards','আমার পুরস্কার')"><span class="circ">🏆</span><span class="badge">3</span><div class="t">আমার পুরস্কার</div></button>
+    <button class="mitem" onclick="openSub('bethistory','বাজির ইতিহাস')"><span class="circ">🎯</span><div class="t">বাজির ইতিহাস</div></button>
+    <button class="mitem" onclick="openSub('profitloss','লাভ এবং লস')"><span class="circ">📊</span><div class="t">লাভ এবং লস</div></button>
+    <button class="mitem" onclick="openSub('deprecords','জমা রেকর্ড')"><span class="circ">📥</span><div class="t">জমা রেকর্ড</div></button>
+    <button class="mitem" onclick="openSub('wdrecords','উত্তোলন রেকর্ড')"><span class="circ">📤</span><div class="t">উত্তোলন রেকর্ড</div></button>
+    <button class="mitem" onclick="openSub('txnhistory','লেনদেনের ইতিহাস')"><span class="circ">🧾</span><div class="t">লেনদেনের ইতিহাস</div></button>
+    <button class="mitem" onclick="openSub('account','আমার অ্যাকাউন্ট')"><span class="circ">👤</span><div class="t">আমার অ্যাকাউন্ট</div></button>
+    <button class="mitem" onclick="openSub('security','সুরক্ষা কেন্দ্র')"><span class="circ">🛡️</span><div class="t">সুরক্ষা কেন্দ্র</div></button>
+    <button class="mitem" onclick="showTab('invite')"><span class="circ">🧑‍🤝‍🧑</span><div class="t">বন্ধুদের আমন্ত্রণ জানান</div></button>
+    <button class="mitem" onclick="openSub('mission','মিশন')"><span class="circ">🎁</span><span class="badge">1</span><div class="t">মিশন</div></button>
+    <button class="mitem" onclick="openSub('rebate','রিবেট')"><span class="circ">🪙</span><div class="t">রিবেট</div></button>
+    <button class="mitem" onclick="openSub('mail','মেইল')"><span class="circ">✉️</span><span class="badge">9</span><div class="t">মেইল</div></button>
+    <button class="mitem" onclick="openSub('feedback','পরামর্শ')"><span class="circ">💬</span><div class="t">পরামর্শ</div></button>
+    <button class="mitem" onclick="openSub('appdl','অ্যাপ ডাউনলোড')"><span class="circ">📱</span><div class="t">অ্যাপ ডাউনলোড করুন</div></button>
+    <button class="mitem" onclick="openSub('service','কাস্টমার সার্ভিস')"><span class="circ">🎧</span><div class="t">কাস্টমার সার্ভিস</div></button>
+    <button class="mitem" onclick="openSub('help','সাহায্য কেন্দ্র')"><span class="circ">❓</span><div class="t">সাহায্য কেন্দ্র</div></button>
+    <button class="mitem" onclick="doLogout()"><span class="circ">🚪</span><div class="t">লগ আউট</div></button>
   </div>
   <div class="wrap">
     <div id="statLine" style="font-size:13px;color:#455a6b;text-align:center"></div>
@@ -322,55 +497,37 @@
   </div>
 </div>
 
-<div id="loader"><div class="spin"></div>লোড হচ্ছে…</div>
-
 <!-- PROMO -->
 <div id="page-promo" class="hidden">
   <div class="ptitle"><button class="back" onclick="showTab('home')">‹</button>প্রমোশন</div>
-  <div class="fchips">
+  <div class="fchips" id="promoChips">
     <button class="fchip on" data-f="all" onclick="setFilter('all')">সব</button>
     <button class="fchip" data-f="app" onclick="setFilter('app')">অ্যাপ ডাউনলোডে 999 পান</button>
     <button class="fchip" data-f="invite" onclick="setFilter('invite')">জোট সহযোগিতা</button>
-    <button class="fchip" data-f="dep" onclick="setFilter('dep')">প্রথম জমা বোনাস</button>
+    <button class="fchip" data-f="dep" onclick="setFilter('dep')">জমা বোনাস</button>
+    <button class="fchip" data-f="daily" onclick="setFilter('daily')">প্রতিদিনের বোনাস</button>
     <button class="fchip" data-f="vip" onclick="setFilter('vip')">VIP</button>
   </div>
-  <div id="promoList">
-    <div class="pcard" data-cat="vip" onclick="claimVip()">
-      <div class="body">
-        <div class="ttl">ভিআইপি সদস্য পদ সুবিধা</div>
-        <div class="prow">প্রচারের বোনাস: <b>20,00,000</b></div>
-        <div class="prow">সাপ্তাহিক বেতন: <b>4,00,000</b></div>
-        <div class="prow">মাসিক বেতন: <b>20,00,000</b></div>
-      </div>
-      <div class="art">👑</div>
-    </div>
-    <div class="pcard" data-cat="invite" onclick="doInvite()">
-      <div class="body">
-        <div class="ttl">৩টি সুবিধা পেতে বন্ধুদের আমন্ত্রণ জানান</div>
-        <div class="prow"><b>৳300</b> প্রতিটি আমন্ত্রণে উপার্জন</div>
-        <div class="prow"><b>0.5%</b> প্রতিটি জমার মাধ্যমে উপার্জন</div>
-        <div class="prow"><b>1%</b> প্রতিটি বাজিতে উপার্জন</div>
-      </div>
-      <div class="art">🤝</div>
-    </div>
-    <div class="pcard" data-cat="dep" onclick="claimFirstDep()">
-      <div class="body">
-        <div class="ttl">প্রথম জমা বোনাস</div>
-        <div class="prow">সর্বোচ্চ <b>49%</b> পর্যন্ত</div>
-        <div class="sub">একটি অনন্য সুযোগ — এখনই নিন!</div>
-      </div>
-      <div class="art">🐺💰</div>
-    </div>
-    <div class="pcard" data-cat="app" onclick="claimBonus(999)">
-      <div class="body">
-        <div class="ttl">অ্যাপটি ডাউনলোড করুন</div>
-        <div class="sub">সর্বোচ্চ জিতুন</div>
-        <div class="prow">বোনাস: <b>999</b></div>
-      </div>
-      <div class="art">🧞‍♂️🎰</div>
-    </div>
-  </div>
+  <div id="promoList"></div>
   <footer>FABET is a fun game with virtual money only. No real money, no prizes. 18+</footer>
+</div>
+
+<!-- INVITE -->
+<div id="page-invite" class="hidden">
+  <div class="ptitle"><button class="back" onclick="showTab('home')">‹</button>বন্ধুকে আমন্ত্রণ করুন</div>
+  <div class="tabrow" id="invTabs">
+    <button class="on" data-t="desc" onclick="invTab('desc')">সংক্ষিপ্ত বর্ণনা</button>
+    <button data-t="income" onclick="invTab('income')">আয়</button>
+    <button data-t="records" onclick="invTab('records')">রেকর্ডস</button>
+    <button data-t="list" onclick="invTab('list')">আমন্ত্রিতদের তালিকা</button>
+  </div>
+  <div id="invBody"></div>
+</div>
+
+<!-- SUBPAGE OVERLAY -->
+<div id="subpage">
+  <div class="ptitle"><button class="back" onclick="closeSub()">‹</button><span id="subTitle">Page</span></div>
+  <div id="subBody"></div>
 </div>
 
 <!-- BET SLIP -->
@@ -384,18 +541,30 @@
   </div>
 </div>
 
+<button id="envBtn" onclick="claimEnvelope()" title="লাল খাম">🧧</button>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+
 <!-- BOTTOM NAV -->
 <div class="bnav">
   <button id="bn-home" class="on" onclick="showTab('home')"><span class="i">🏠</span><span class="t">হোম</span></button>
-  <button id="bn-invite" onclick="doInvite()"><span class="i">🤝</span><span class="t">আমন্ত্রণ</span></button>
+  <button id="bn-invite" onclick="showTab('invite')"><span class="i">🤝</span><span class="t">আমন্ত্রণ</span></button>
   <button id="bn-promo" onclick="showTab('promo')"><span class="i">🎁</span><span class="dot"></span><span class="t">প্রমোশন</span></button>
-  <button id="bn-service" onclick="doService()"><span class="i">🎧</span><span class="t">সেবা</span></button>
+  <button id="bn-service" onclick="openSub('service','কাস্টমার সার্ভিস')"><span class="i">🎧</span><span class="t">সেবা</span></button>
   <button id="bn-member" onclick="showTab('member')"><span class="i">👤</span><span class="t">সদস্য</span><span class="badge">13</span></button>
 </div>
 
 <!-- MODAL -->
 <div id="modal" onclick="if(event.target===this)closeModal()">
   <div id="modalBox"><h3 id="modalTitle"></h3><p id="modalText"></p><button class="btn blue" onclick="closeModal()">OK</button></div>
+</div>
+
+<div id="loader"><div class="spin"></div>লোড হচ্ছে…</div>
+
+<!-- LOGOUT SCREEN -->
+<div id="logoutScreen">
+  <div class="logo" style="font-size:40px"><span class="a">FA</span><span class="b">BET</span></div>
+  <div style="color:#78909c;font-weight:600">আপনি লগ আউট করেছেন। আবার দেখা হবে!</div>
+  <button class="btn blue" style="padding:12px 34px" onclick="reEnter()">🔑 আবার প্রবেশ করুন</button>
 </div>
 
 <script>
@@ -406,11 +575,24 @@ let bets = JSON.parse(localStorage.getItem('fabet_bets') || '[]');
 let txns = JSON.parse(localStorage.getItem('fabet_txns') || '[]');
 if (!localStorage.getItem('fabet_joined')) localStorage.setItem('fabet_joined', new Date().toISOString().slice(0, 10));
 let slip = [];
-function logTxn(type, label, amt) { txns.unshift({ t: Date.now(), type, label, amt }); localStorage.setItem('fabet_txns', JSON.stringify(txns.slice(0, 60))); }
-function save() { localStorage.setItem('fabet_balance', balance); localStorage.setItem('fabet_bets', JSON.stringify(bets.slice(0,100))); }
+function save() { localStorage.setItem('fabet_balance', balance); localStorage.setItem('fabet_bets', JSON.stringify(bets.slice(0,150))); }
 function fmt(n) { return Math.round(n).toLocaleString('en-IN'); }
-function showBal() { document.getElementById('balAmt').textContent = fmt(balance); document.getElementById('balAmt2').textContent = fmt(balance); renderStats(); }
-function addBet(game, detail, stake, ret, status) { bets.unshift({ t: Date.now(), game, detail, stake, ret, status }); logTxn('bet', game + ' — বাজি', -stake); if (status === 'Won') logTxn('win', game + ' — জিত', ret); save(); renderBets(); }
+function fmt2(n) { return (Math.round(n * 100) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+function showBal() {
+  document.getElementById('balAmt').textContent = fmt(balance);
+  const b2 = document.getElementById('balAmt2'); if (b2) b2.textContent = fmt(balance);
+  document.querySelectorAll('.balSync').forEach(e => e.textContent = fmt(balance));
+  renderStats();
+}
+function logTxn(type, label, amt) { txns.unshift({ t: Date.now(), type, label, amt, bal: balance }); localStorage.setItem('fabet_txns', JSON.stringify(txns.slice(0, 80))); }
+function addBet(game, cat, detail, stake, ret, status) {
+  const ord = 'FB' + Date.now().toString().slice(-10) + Math.floor(Math.random() * 90 + 10);
+  bets.unshift({ t: Date.now(), game, cat: cat || game, detail, stake, ret, status, ord });
+  logTxn('bet', game + ' — বাজি', -stake);
+  if (status === 'Won') logTxn('win', game + ' — জিত', ret);
+  save(); renderBets();
+}
 function takeStake(amt, errEl) {
   amt = parseFloat(amt);
   if (isNaN(amt) || amt < 10) { errEl.textContent = '⚠️ Minimum bet ৳10'; return null; }
@@ -420,140 +602,132 @@ function takeStake(amt, errEl) {
 function setAmt(id, v) { document.getElementById(id).value = v; }
 function modal(title, text) { document.getElementById('modalTitle').textContent = title; document.getElementById('modalText').innerHTML = text; document.getElementById('modal').style.display = 'flex'; }
 function closeModal() { document.getElementById('modal').style.display = 'none'; }
+function credit(amt, label) { balance += amt; save(); showBal(); logTxn('dep', label, amt); }
+function addMail(title, body) {
+  const mails = JSON.parse(localStorage.getItem('fabet_mails') || '[]');
+  mails.unshift({ t: Date.now(), title, body });
+  localStorage.setItem('fabet_mails', JSON.stringify(mails.slice(0, 30)));
+}
 
-/* ============ HOME ACTIONS ============ */
-function refill() { balance += 100000; save(); showBal(); logTxn('dep', 'ডিপোজিট (Refill)', 100000); modal('💰 ডিপোজিট সফল!', 'আপনার fun balance-এ <b>৳100,000</b> যোগ হয়েছে।<br>নতুন balance: <b>৳' + fmt(balance) + '</b>'); }
-function doDeposit() { refill(); }
-function doWithdraw() { modal('💸 উত্তোলন', 'এটা <b>fun money</b> — আসল টাকা না, তাই উত্তোলনের দরকার নেই।<br>Balance unlimited, খেলতে থাকুন! 🎉'); }
+/* ============ CLAIMS ============ */
+function refill() { credit(100000, 'ডিপোজিট (Refill)'); modal('💰 ডিপোজিট সফল!', 'আপনার fun balance-এ <b>৳100,000</b> যোগ হয়েছে।<br>নতুন balance: <b>৳' + fmt(balance) + '</b>'); }
+function cooldown(key, ms) { const last = parseInt(localStorage.getItem(key) || '0'); if (Date.now() - last < ms) return false; localStorage.setItem(key, Date.now()); return true; }
 function claimBonus(n) {
-  const last = parseInt(localStorage.getItem('fabet_bonus') || '0');
-  if (Date.now() - last < 3600000) { modal('🎁 বোনাস', 'আজকের বোনাস ইতিমধ্যে নেওয়া হয়েছে।<br>আবার চেষ্টা করুন কিছুক্ষণ পরে!'); return; }
-  localStorage.setItem('fabet_bonus', Date.now());
-  balance += n; save(); showBal(); logTxn('dep', 'স্বাগতম বোনাস', n);
+  if (!cooldown('fabet_bonus', 3600000)) { modal('🎁 বোনাস', 'আজকের বোনাস ইতিমধ্যে নেওয়া হয়েছে।<br>আবার চেষ্টা করুন কিছুক্ষণ পরে!'); return; }
+  credit(n, 'স্বাগতম বোনাস');
   modal('🎉 বোনাস পেয়েছেন!', '<b>৳' + fmt(n) + '</b> fun bonus আপনার balance-এ যোগ হয়েছে!');
 }
-function openRewards() { modal('🏆 পুরস্কার / প্রমোশন', '🎁 স্বাগতম বোনাস: <b>৳999</b> (হোমপেজের banner থেকে নিন)<br>💰 ডিপোজিট বোনাস: Refill-এ <b>৳100,000</b> ফ্রি<br>🪙 রিবেট: প্রতিদিন ফ্রি রিবেট claim করুন!'); }
-function doRebate() {
-  const last = parseInt(localStorage.getItem('fabet_rebate') || '0');
-  if (Date.now() - last < 3600000) { modal('🪙 রিবেট', 'আজকের রিবেট ইতিমধ্যে নেওয়া হয়েছে। পরে আবার আসুন!'); return; }
-  localStorage.setItem('fabet_rebate', Date.now());
-  const amt = 500 + Math.floor(Math.random() * 20) * 50;
-  balance += amt; save(); showBal(); logTxn('dep', 'রিবেট', amt);
-  modal('🪙 রিবেট পেয়েছেন!', '<b>৳' + fmt(amt) + '</b> রিবেট আপনার balance-এ যোগ হয়েছে!');
-}
-function doInvite() { modal('🤝 বন্ধুদের আমন্ত্রণ করুন', 'আপনার invite link:<br><b>chatmefar.github.io/fabet</b><br><br>বন্ধুদের পাঠিয়ে দিন — সবাই unlimited fun money নিয়ে খেলতে পারবে! 🎉'); }
-function doService() { modal('🎧 সেবা', 'কোনো সমস্যা হলে page-টা refresh করুন।<br>FABET সম্পূর্ণ ফ্রি fun game — আসল টাকার কোনো ব্যাপার নেই।'); }
-
-/* ============ MEMBER CENTER ============ */
-function renderMember() {
-  document.getElementById('balAmt2').textContent = fmt(balance);
-  document.getElementById('joinDate').textContent = localStorage.getItem('fabet_joined') || '—';
-  renderStats();
-}
-function gotoBets() { document.getElementById('betsAnchor').scrollIntoView({ behavior: 'smooth' }); }
-function profitLoss() {
-  const staked = bets.reduce((a, b) => a + b.stake, 0);
-  const wonAmt = bets.filter(b => b.status === 'Won').reduce((a, b) => a + b.ret, 0);
-  const pl = wonAmt - staked;
-  modal('📊 লাভ এবং লস', 'মোট বাজি: <b>৳' + fmt(staked) + '</b><br>মোট জিত: <b>৳' + fmt(wonAmt) + '</b><br>' +
-    (pl >= 0 ? '<span class="won">📈 লাভ: ৳' + fmt(pl) + '</span>' : '<span class="lost">📉 লস: ৳' + fmt(-pl) + '</span>'));
-}
-function showTxns(kind) {
-  let list = txns, title = '🧾 লেনদেনের ইতিহাস';
-  if (kind === 'dep') { list = txns.filter(t => t.type === 'dep'); title = '📥 জমা রেকর্ড'; }
-  if (kind === 'wd') { modal('📤 উত্তোলন রেকর্ড', 'কোনো উত্তোলন রেকর্ড নেই।<br>এটা fun money — উত্তোলনের দরকার হয় না।'); return; }
-  if (!list.length) { modal(title, 'এখনো কোনো লেনদেন নেই।'); return; }
-  modal(title, list.slice(0, 15).map(t => (t.amt >= 0 ? '🟢 +' : '🔴 ') + '৳' + fmt(Math.abs(t.amt)) + ' — ' + t.label + '<br><span style="color:#90a4ae;font-size:11px">' + new Date(t.t).toLocaleString() + '</span>').join('<br>'));
-}
-function myAccount() { modal('👤 আমার অ্যাকাউন্ট', 'Username: <b>djfaruk8</b><br>Level: <b>⭐ VIP1</b><br>যোগদান: <b>' + (localStorage.getItem('fabet_joined') || '—') + '</b><br>Balance: <b>৳' + fmt(balance) + '</b>'); }
-function myCard() { modal('💳 আমার কার্ড', '<div style="background:linear-gradient(120deg,#1565d8,#29a7e1);color:#fff;border-radius:12px;padding:16px;text-align:left"><div style="font-weight:900;font-size:18px">FABET <span style="color:#ffe14d">VIP</span></div><div style="margin-top:14px;font-size:15px;letter-spacing:2px">**** **** **** 1425</div><div style="margin-top:8px;font-size:13px">djfaruk8 &nbsp;•&nbsp; VIP1</div><div style="font-size:16px;font-weight:800">Balance: ৳' + fmt(balance) + '</div></div>'); }
-function showMissions() {
-  const claimed = JSON.parse(localStorage.getItem('fabet_missions') || '[]');
-  const won = bets.filter(b => b.status === 'Won').length;
-  const crashWon = bets.filter(b => b.game === 'Crash' && b.status === 'Won').length;
-  const MS = [
-    { id: 'm1', txt: 'মোট 10টা বেট করুন', prog: bets.length, goal: 10, reward: 1000 },
-    { id: 'm2', txt: '5টা বেট জিতুন', prog: won, goal: 5, reward: 2000 },
-    { id: 'm3', txt: 'Crash-এ cash out করুন', prog: crashWon, goal: 1, reward: 1500 },
-  ];
-  window._claimMission = function (id) {
-    const m = MS.find(x => x.id === id);
-    const c = JSON.parse(localStorage.getItem('fabet_missions') || '[]');
-    if (m.prog < m.goal || c.includes(id)) return;
-    c.push(id); localStorage.setItem('fabet_missions', JSON.stringify(c));
-    balance += m.reward; save(); showBal(); logTxn('dep', 'মিশন পুরস্কার', m.reward);
-    closeModal(); modal('🎉 মিশন সম্পূর্ণ!', '<b>৳' + fmt(m.reward) + '</b> পুরস্কার আপনার balance-এ যোগ হয়েছে!');
-  };
-  modal('🎁 মিশন', MS.map(m => {
-    const done = m.prog >= m.goal, got = claimed.includes(m.id);
-    return '<div style="text-align:left;margin-bottom:10px"><b>' + m.txt + '</b> — পুরস্কার ৳' + fmt(m.reward) + '<br>' +
-      '<span style="color:#78909c;font-size:12px">অগ্রগতি: ' + Math.min(m.prog, m.goal) + '/' + m.goal + '</span> ' +
-      (got ? '<span class="won">✅ নেওয়া হয়েছে</span>' : done ? '<button class="btn gold" style="padding:4px 12px;font-size:13px" onclick="window._claimMission(\'' + m.id + '\')">Claim ৳' + fmt(m.reward) + '</button>' : '') + '</div>';
-  }).join(''));
-}
-function showMail() {
-  modal('✉️ মেইল', '<div style="text-align:left">📩 <b>স্বাগতম FABET-এ!</b><br><span style="color:#78909c;font-size:12px">আপনার fun যাত্রা শুরু হোক।</span><br><br>📩 <b>🎁 ৳999 বোনাস অপেক্ষা করছে</b><br><span style="color:#78909c;font-size:12px">হোমপেজের banner থেকে claim করুন।</span><br><br>📩 <b>🚀 নতুন game এসেছে!</b><br><span style="color:#78909c;font-size:12px">Hi-Lo পোকার আর Lucky Dice এখন লাইভ।</span></div>');
-}
-function showHelp() {
-  modal('❓ সাহায্য কেন্দ্র', '<div style="text-align:left;font-size:13px">✈️ <b>Crash:</b> multiplier বাড়ার আগেই Cash Out করুন।<br>🎡 <b>Roulette:</b> Red/Black/Green/Number-এ বেট করুন।<br>🎰 <b>Slots:</b> 3টা মিললে বড় জিত।<br>⚽ <b>Sports:</b> odds বেছে slip থেকে বেট দিন, match live হবে।<br>💰 <b>Balance শেষ?</b> ডিপোজিট/Refill চাপলেই ৳100,000 ফ্রি!</div>');
-}
-
-/* ============ PROMOTIONS ============ */
-function setFilter(f) {
-  document.querySelectorAll('.fchip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
-  document.querySelectorAll('#promoList .pcard').forEach(card => card.style.display = (f === 'all' || card.dataset.cat === f) ? 'block' : 'none');
-}
-function claimVip() {
-  const last = parseInt(localStorage.getItem('fabet_vip') || '0');
-  if (Date.now() - last < 3600000) { modal('👑 VIP সুবিধা', 'সাপ্তাহিক বেতন ইতিমধ্যে নেওয়া হয়েছে।<br>আগামী সপ্তাহে আবার পাবেন!'); return; }
-  localStorage.setItem('fabet_vip', Date.now());
-  balance += 40000; save(); showBal(); logTxn('dep', 'VIP সাপ্তাহিক বেতন', 40000);
+function doRebateClaim() { openSub('rebate', 'রিবেট'); }
+function claimVipSalary() {
+  if (!cooldown('fabet_vip', 3600000)) { modal('👑 VIP সুবিধা', 'সাপ্তাহিক বেতন ইতিমধ্যে নেওয়া হয়েছে।<br>আগামী সপ্তাহে আবার পাবেন!'); return; }
+  credit(40000, 'VIP সাপ্তাহিক বেতন');
   modal('👑 VIP সাপ্তাহিক বেতন!', '<b>৳40,000</b> আপনার balance-এ যোগ হয়েছে।<br>VIP1 সুবিধা উপভোগ করুন!');
 }
 function claimFirstDep() {
-  const last = parseInt(localStorage.getItem('fabet_firstdep') || '0');
-  if (Date.now() - last < 3600000) { modal('🎁 প্রথম জমা বোনাস', 'বোনাসটি ইতিমধ্যে নেওয়া হয়েছে। পরে আবার চেষ্টা করুন!'); return; }
-  localStorage.setItem('fabet_firstdep', Date.now());
-  balance += 4900; save(); showBal(); logTxn('dep', 'প্রথম জমা বোনাস 49%', 4900);
+  if (!cooldown('fabet_firstdep', 3600000)) { modal('🎁 প্রথম জমা বোনাস', 'বোনাসটি ইতিমধ্যে নেওয়া হয়েছে। পরে আবার চেষ্টা করুন!'); return; }
+  credit(4900, 'প্রথম জমা বোনাস 49%');
   modal('🎉 প্রথম জমা বোনাস!', '<b>৳4,900</b> বোনাস আপনার balance-এ যোগ হয়েছে!');
+}
+function claimEnvelope() {
+  if (!cooldown('fabet_envelope', 3600000)) { modal('🧧 লাল খাম', 'আজকের লাল খাম ইতিমধ্যে খোলা হয়েছে।<br>পরে আবার আসুন — প্রতিদিন নতুন খাম!'); return; }
+  const amt = [88, 188, 288, 588, 888][Math.floor(Math.random() * 5)];
+  credit(amt, 'লাল খাম বোনাস');
+  modal('🧧 অভিনন্দন!', 'লাল খাম খুলে পেয়েছেন <b>৳' + fmt(amt) + '</b> fun bonus!');
+}
+function claimDailyLogin() {
+  if (!cooldown('fabet_daily', 12 * 3600000)) { modal('📅 দৈনিক লগইন বোনাস', 'আজকের লগইন বোনাস ইতিমধ্যে নেওয়া হয়েছে। আগামীকাল আবার আসুন!'); return; }
+  credit(300, 'দৈনিক লগইন বোনাস');
+  modal('📅 লগইন বোনাস!', 'প্রতিদিনের লগইন বোনাস <b>৳300</b> যোগ হয়েছে!');
+}
+function claimGoldenEgg() {
+  if (!cooldown('fabet_egg', 12 * 3600000)) { modal('🥚 সোনার ডিম', 'আজকের ডিম ইতিমধ্যে ভাঙা হয়েছে। আগামীকাল আবার চেষ্টা করুন!'); return; }
+  const amt = [66, 166, 366, 666][Math.floor(Math.random() * 4)];
+  credit(amt, 'সোনার ডিম বোনাস');
+  modal('🥚 সোনার ডিম ভেঙেছে!', 'ডিমের ভেতর থেকে পেয়েছেন <b>৳' + fmt(amt) + '</b>!');
+}
+function claimMystery() {
+  if (!cooldown('fabet_mystery', 6 * 3600000)) { modal('🎁 রহস্য বোনাস', 'রহস্য বোনাস এখন ঘুমিয়ে আছে… কিছুক্ষণ পরে আবার দেখুন!'); return; }
+  const amt = 100 + Math.floor(Math.random() * 20) * 50;
+  credit(amt, 'রহস্য বোনাস');
+  modal('🎁 রহস্য বোনাস!', 'হঠাৎ হাজির রহস্য বোনাস: <b>৳' + fmt(amt) + '</b>!');
+}
+
+/* ============ SIDE MENU ============ */
+function openSide() { document.getElementById('sideMenu').style.display = 'block'; showBal(); }
+function closeSide() { document.getElementById('sideMenu').style.display = 'none'; }
+
+/* ============ HOME WIDGETS ============ */
+let slideIdx = 0;
+function rotateSlides() {
+  const n = 4;
+  slideIdx = (slideIdx + 1) % n;
+  document.getElementById('slides').style.transform = 'translateX(-' + (slideIdx * 100) + '%)';
+  document.getElementById('slideDots').innerHTML = [0,1,2,3].map(i => '<span class="' + (i === slideIdx ? 'on' : '') + '"></span>').join('');
+}
+let jack = 128456730 + Math.floor(Math.random() * 500000);
+function tickJackpot() { jack += Math.floor(Math.random() * 900) + 50; document.getElementById('jackAmt').textContent = fmt(jack); }
+const WINNAMES = ['Rahim***', 'Karim***', 'Sumon***', 'Arif***', 'Tanvir***', 'Hasan***', 'Rubel***', 'Sakib***', 'Naim***', 'Imran***', 'Fahim***', 'Rakib***'];
+const WINGAMES = ['Super Ace', 'Crash', 'Sugar Teddy', 'Slots', 'Roulette', 'Lucky Dice', 'Sports', 'Hi-Lo'];
+function renderWinners() {
+  const rows = [];
+  for (let i = 0; i < 14; i++) rows.push('<div class="winrow">🎉 ' + WINNAMES[i % WINNAMES.length] + ' — ' + WINGAMES[Math.floor(Math.random() * WINGAMES.length)] + '-এ জিতেছেন <b>৳' + fmt(500 + Math.floor(Math.random() * 48000)) + '</b></div>');
+  document.getElementById('winTrack').innerHTML = rows.join('') + rows.join('');
 }
 
 /* ============ GAME GRID ============ */
 const TILES = [
-  { g: 'crash',    cat: 'live', tag: 'FABET', art: '✈️', grad: 'linear-gradient(135deg,#1a1a2e,#e8322a)', nm: 'এভিয়েটর' },
-  { g: 'slots',    cat: 'slot', tag: 'JILI',  art: '👑', grad: 'linear-gradient(135deg,#0d7a3f,#7ed321)', nm: 'সুপার এইস' },
-  { g: 'slots',    cat: 'slot', tag: 'BNG',   art: '🧸', grad: 'linear-gradient(135deg,#29a7e1,#7ed6ff)', nm: 'সুগার টেডি x1000' },
-  { g: 'roulette', cat: 'live', tag: 'EVO',   art: '🎡', grad: 'linear-gradient(135deg,#4a148c,#9c27b0)', nm: 'রুলেট রয়্যাল' },
-  { g: 'dice',     cat: 'live', tag: 'FABET', art: '🎲', grad: 'linear-gradient(135deg,#e65100,#ffb300)', nm: 'লাকি ডাইস' },
-  { g: 'hilo',     cat: 'poker', tag: 'PG',   art: '🃏', grad: 'linear-gradient(135deg,#37474f,#78909c)', nm: 'হাই-লো পোকার' },
-  { g: 'crash',    cat: 'live', tag: 'FABET', art: '🚀', grad: 'linear-gradient(135deg,#0d47a1,#29a7e1)', nm: 'ক্র্যাশ এক্স' },
-  { g: 'slots',    cat: 'slot', tag: 'JILI',  art: '💎', grad: 'linear-gradient(135deg,#00695c,#4db6ac)', nm: 'ডায়মন্ড স্লট' },
-  { g: 'sports',   cat: 'sports', tag: 'LIVE', art: '⚽', grad: 'linear-gradient(135deg,#1b5e20,#66bb6a)', nm: 'স্পোর্টস বেটিং' },
+  { g: 'crash',    cat: 'hot live', tag: 'SPRIBE', art: '✈️', grad: 'linear-gradient(135deg,#1a1a2e,#e8322a)', nm: 'এভিয়েটর' },
+  { g: 'slots',    cat: 'hot slot', tag: 'JILI',   art: '👑', grad: 'linear-gradient(135deg,#0d7a3f,#7ed321)', nm: 'সুপার এইস' },
+  { g: 'slots',    cat: 'hot slot', tag: 'BNG',    art: '🧸', grad: 'linear-gradient(135deg,#29a7e1,#7ed6ff)', nm: 'সুগার টেডি x1000' },
+  { g: 'slots',    cat: 'slot',     tag: 'PG',     art: '🐯', grad: 'linear-gradient(135deg,#e65100,#ffb300)', nm: 'ফরচুন টাইগার' },
+  { g: 'slots',    cat: 'slot',     tag: 'PG',     art: '🐲', grad: 'linear-gradient(135deg,#00695c,#4db6ac)', nm: 'ফরচুন ড্রাগন' },
+  { g: 'slots',    cat: 'hot slot', tag: 'JILI',   art: '💰', grad: 'linear-gradient(135deg,#4a148c,#ce93d8)', nm: 'মানি কামিং' },
+  { g: 'slots',    cat: 'slot',     tag: 'PP',     art: '⚡', grad: 'linear-gradient(135deg,#263238,#78909c)', nm: 'গেটস অফ অলিম্পাস' },
+  { g: 'slots',    cat: 'slot',     tag: 'PP',     art: '🍭', grad: 'linear-gradient(135deg,#ad1457,#f48fb1)', nm: 'সুইট বোনানজা' },
+  { g: 'slots',    cat: 'hot slot', tag: 'JILI',   art: '💎', grad: 'linear-gradient(135deg,#006064,#4dd0e1)', nm: 'ফরচুন জেমস' },
+  { g: 'roulette', cat: 'hot live', tag: 'EVO',    art: '🎡', grad: 'linear-gradient(135deg,#4a148c,#9c27b0)', nm: 'রুলেট রয়্যাল' },
+  { g: 'crash',    cat: 'live',     tag: 'FABET',  art: '🚀', grad: 'linear-gradient(135deg,#0d47a1,#29a7e1)', nm: 'ক্র্যাশ এক্স' },
+  { g: 'dice',     cat: 'live',     tag: 'FABET',  art: '🎲', grad: 'linear-gradient(135deg,#e65100,#ffb300)', nm: 'লাকি ডাইস' },
+  { g: 'hilo',     cat: 'poker',    tag: 'PG',     art: '🃏', grad: 'linear-gradient(135deg,#37474f,#78909c)', nm: 'হাই-লো পোকার' },
+  { g: 'hilo',     cat: 'poker',    tag: 'JILI',   art: '🥊', grad: 'linear-gradient(135deg,#b71c1c,#ef5350)', nm: 'বক্সিং কিং' },
+  { g: 'slots',    cat: 'poker slot', tag: 'FC',   art: '🌈', grad: 'linear-gradient(135deg,#00838f,#80deea)', nm: 'কালার রাশ' },
+  { g: 'lottery',  cat: 'lottery',  tag: 'FABET',  art: '🎟️', grad: 'linear-gradient(135deg,#33691e,#9ccc65)', nm: 'লাকি নম্বর' },
+  { g: 'lottery',  cat: 'lottery',  tag: 'FABET',  art: '🔢', grad: 'linear-gradient(135deg,#4e342e,#a1887f)', nm: 'নম্বর ড্র' },
+  { g: 'fish',     cat: 'fishing',  tag: 'JILI',   art: '🎣', grad: 'linear-gradient(135deg,#01579b,#4fc3f7)', nm: 'ফিশিং গড' },
+  { g: 'fish',     cat: 'fishing',  tag: 'FC',     art: '🐠', grad: 'linear-gradient(135deg,#00695c,#80cbc4)', nm: 'মেগা ফিশিং' },
+  { g: 'sports',   cat: 'esports',  tag: 'LIVE',   art: '🎮', grad: 'linear-gradient(135deg,#311b92,#7e57c2)', nm: 'ই-স্পোর্টস লাইভ' },
+  { g: 'sports',   cat: 'cock',     tag: 'LIVE',   art: '🐓', grad: 'linear-gradient(135deg,#bf360c,#ff8a65)', nm: 'কোকফাইট লাইভ' },
+  { g: 'sports',   cat: 'hot sports', tag: 'LIVE', art: '⚽', grad: 'linear-gradient(135deg,#1b5e20,#66bb6a)', nm: 'স্পোর্টস বেটিং' },
 ];
 let favs = JSON.parse(localStorage.getItem('fabet_favs') || '[]');
-function renderGrid(cat) {
-  document.getElementById('gameGrid').innerHTML = TILES.filter(t => cat === 'hot' || t.cat === cat).map((t, i) =>
-    '<div class="tile" onclick="openGame(\'' + t.g + '\')"><div class="art" style="background:' + t.grad + '"><span class="tag">' + t.tag + '</span>' + t.art +
+function tileHTML(t) {
+  return '<div class="tile" onclick="openGame(\'' + t.g + '\')"><div class="art" style="background:' + t.grad + '"><span class="tag">' + t.tag + '</span>' + t.art +
     '<button class="fav' + (favs.includes(t.nm) ? ' on' : '') + '" onclick="event.stopPropagation();toggleFav(\'' + t.nm + '\')">♥</button></div>' +
-    '<div class="nm">' + t.nm + '</div></div>').join('');
+    '<div class="nm">' + t.nm + '</div></div>';
+}
+function renderGrid(cat) {
+  const list = cat === 'hot' ? TILES : TILES.filter(t => t.cat.split(' ').includes(cat));
+  document.getElementById('gameGrid').innerHTML = list.map(tileHTML).join('');
 }
 function toggleFav(nm) { favs = favs.includes(nm) ? favs.filter(f => f !== nm) : favs.concat(nm); localStorage.setItem('fabet_favs', JSON.stringify(favs)); renderGrid(curCat); }
 let curCat = 'hot';
-function setCat(c) { curCat = c; document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.cat === c)); renderGrid(c); }
+function setCat(c) { curCat = c; document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.cat === c)); renderGrid(c); document.getElementById('gameGrid').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 
 /* ============ TABS ============ */
-const PAGES = ['home','sports','casino','member','promo'];
+const PAGES = ['home','sports','casino','member','promo','invite'];
 function applyTab(name) {
   PAGES.forEach(p => document.getElementById('page-' + p).classList.toggle('hidden', p !== name));
   document.getElementById('bn-home').classList.toggle('on', name === 'home');
   document.getElementById('bn-member').classList.toggle('on', name === 'member');
   document.getElementById('bn-promo').classList.toggle('on', name === 'promo');
+  document.getElementById('bn-invite').classList.toggle('on', name === 'invite');
   document.getElementById('slip').style.display = (slip.length && (name === 'home' || name === 'sports')) ? 'block' : 'none';
   if (name === 'member') renderMember();
+  if (name === 'invite') invTab('desc');
   window.scrollTo(0, 0);
 }
 function showTab(name) {
-  if (name === 'member' || name === 'promo') {
+  if (name === 'member' || name === 'promo' || name === 'invite') {
     const ld = document.getElementById('loader');
     ld.style.display = 'flex';
     setTimeout(() => { ld.style.display = 'none'; applyTab(name); }, 650);
@@ -563,8 +737,9 @@ function showTab(name) {
 }
 function openGame(g) {
   if (g === 'sports') { showTab('sports'); return; }
+  if (g === 'fish') { modal('🎣 ফিশিং', 'এই গেমটি <b>শীঘ্রই আসছে</b>!<br>ততক্ষণে অন্য গেমগুলো খেলুন।'); return; }
   showTab('casino');
-  ['crash','roulette','slots','dice','hilo'].forEach(x => document.getElementById('game-' + x).classList.toggle('hidden', x !== g));
+  ['crash','roulette','slots','dice','hilo','lottery'].forEach(x => document.getElementById('game-' + x).classList.toggle('hidden', x !== g));
   document.getElementById('slip').style.display = 'none';
   setTimeout(() => document.getElementById('game-' + g).scrollIntoView({ behavior: 'smooth' }), 50);
 }
@@ -606,7 +781,6 @@ function renderSlip() {
   updSlipWin();
 }
 function updSlipWin() { const st = parseFloat(document.getElementById('slipStake').value) || 0; document.getElementById('slipWin').textContent = '৳' + fmt(st * slipOdds()); }
-document.getElementById('slipStake').addEventListener('input', updSlipWin);
 function clearSlip() { slip = []; renderMatches(); renderSlip(); }
 function placeSlip() {
   const stake = parseFloat(document.getElementById('slipStake').value);
@@ -614,8 +788,9 @@ function placeSlip() {
   if (stake > balance) { modal('⚠️ সমস্যা', 'Balance শেষ — ডিপোজিট করুন!'); return; }
   balance -= stake;
   const mySlip = slip.slice(); slip = [];
-  const bet = { t: Date.now(), game: 'Sports', detail: mySlip.map(s => s.label + ' → ' + s.pick + ' @' + s.odd.toFixed(2)).join(' | '), stake, ret: 0, status: 'Running', mids: mySlip.map(s => s.mid), totalOdds: mySlip.reduce((a, s) => a * s.odd, 1), picks: mySlip.map(s => ({ mid: s.mid, pick: s.pick })) };
-  bets.unshift(bet); save(); showBal(); renderSlip(); renderBets();
+  const ord = 'FB' + Date.now().toString().slice(-10) + Math.floor(Math.random() * 90 + 10);
+  const bet = { t: Date.now(), game: 'Sports', cat: 'স্পোর্টস', detail: mySlip.map(s => s.label + ' → ' + s.pick + ' @' + s.odd.toFixed(2)).join(' | '), stake, ret: 0, status: 'Running', ord, mids: mySlip.map(s => s.mid), totalOdds: mySlip.reduce((a, s) => a * s.odd, 1), picks: mySlip.map(s => ({ mid: s.mid, pick: s.pick })) };
+  bets.unshift(bet); logTxn('bet', 'Sports — বাজি', -stake); save(); showBal(); renderSlip(); renderBets();
   mySlip.forEach(s => startMatch(matches.find(m => m.id === s.mid)));
   showTab('sports');
 }
@@ -664,7 +839,7 @@ function crashStart() {
       multEl.textContent = crash.crashAt.toFixed(2) + 'x 💥';
       multEl.style.color = '#ff5252';
       msg.innerHTML = '<span class="lost">Crashed at ' + crash.crashAt.toFixed(2) + 'x — you lost ৳' + fmt(crash.amt) + '</span>';
-      addBet('Crash', 'Bet @ crash ' + crash.crashAt.toFixed(2) + 'x', crash.amt, 0, 'Lost');
+      addBet('Crash', 'ক্র্যাশ', 'Bet @ crash ' + crash.crashAt.toFixed(2) + 'x', crash.amt, 0, 'Lost');
       crash = null;
       document.getElementById('crashBtn').disabled = false;
       document.getElementById('cashBtn').classList.add('hidden');
@@ -683,7 +858,7 @@ function crashCash() {
   balance += win; save(); showBal();
   document.getElementById('crashMsg').innerHTML = '<span class="won">🎉 Cashed out at ' + crash.mult.toFixed(2) + 'x — won ৳' + fmt(win) + '!</span>';
   document.getElementById('crashMult').textContent = crash.mult.toFixed(2) + 'x ✅';
-  addBet('Crash', 'Cashed out @ ' + crash.mult.toFixed(2) + 'x', crash.amt, win, 'Won');
+  addBet('Crash', 'ক্র্যাশ', 'Cashed out @ ' + crash.mult.toFixed(2) + 'x', crash.amt, win, 'Won');
   crash = null;
   document.getElementById('crashBtn').disabled = false;
   document.getElementById('cashBtn').classList.add('hidden');
@@ -716,8 +891,8 @@ function spin(kind) {
     if (kind === 'black') { mult = color === 'black' ? 2 : 0; label = 'Black'; }
     if (kind === 'green') { mult = result === 0 ? 14 : 0; label = 'Green 0'; }
     if (kind === 'num') { mult = result === numPick ? 36 : 0; label = 'Number ' + numPick; }
-    if (mult > 0) { const win = amt * mult; balance += win; save(); showBal(); msg.innerHTML = '<span class="won">🎉 You won ৳' + fmt(win) + '!</span>'; addBet('Roulette', label + ' → ' + result, amt, win, 'Won'); }
-    else { msg.innerHTML = '<span class="lost">Lost ৳' + fmt(amt) + ' — try again!</span>'; addBet('Roulette', label + ' → ' + result, amt, 0, 'Lost'); }
+    if (mult > 0) { const win = amt * mult; balance += win; save(); showBal(); msg.innerHTML = '<span class="won">🎉 You won ৳' + fmt(win) + '!</span>'; addBet('Roulette', 'লাইভ ক্যাসিনো', label + ' → ' + result, amt, win, 'Won'); }
+    else { msg.innerHTML = '<span class="lost">Lost ৳' + fmt(amt) + ' — try again!</span>'; addBet('Roulette', 'লাইভ ক্যাসিনো', label + ' → ' + result, amt, 0, 'Lost'); }
   }, 4200);
 }
 
@@ -745,8 +920,8 @@ function spinSlots() {
     if (final[0] === final[1] && final[1] === final[2]) mult = PAY3[final[0]];
     else if (final[0] === final[1] || final[1] === final[2] || final[0] === final[2]) mult = 1.5;
     const line = final.join(' ');
-    if (mult > 0) { const win = Math.round(amt * mult); balance += win; save(); showBal(); msg.innerHTML = '<span class="won">🎉 ' + line + ' — won ৳' + fmt(win) + ' (x' + mult + ')!</span>'; addBet('Slots', line, amt, win, 'Won'); }
-    else { msg.innerHTML = '<span class="lost">' + line + ' — lost ৳' + fmt(amt) + '</span>'; addBet('Slots', line, amt, 0, 'Lost'); }
+    if (mult > 0) { const win = Math.round(amt * mult); balance += win; save(); showBal(); msg.innerHTML = '<span class="won">🎉 ' + line + ' — won ৳' + fmt(win) + ' (x' + mult + ')!</span>'; addBet('Slots', 'স্লট', line, amt, win, 'Won'); }
+    else { msg.innerHTML = '<span class="lost">' + line + ' — lost ৳' + fmt(amt) + '</span>'; addBet('Slots', 'স্লট', line, amt, 0, 'Lost'); }
   }, 1700);
 }
 
@@ -756,15 +931,14 @@ function rollDice(side) {
   const amt = takeStake(document.getElementById('diceAmt').value, msg);
   if (amt === null) return;
   const face = document.getElementById('diceFace');
-  let n = 0;
   const iv = setInterval(() => { face.textContent = ['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random() * 6)]; }, 80);
   setTimeout(() => {
     clearInterval(iv);
     const roll = Math.floor(Math.random() * 100) + 1;
     face.textContent = roll;
     const win = (side === 'over' && roll > 50) || (side === 'under' && roll <= 50);
-    if (win) { const w = Math.round(amt * 1.95); balance += w; save(); showBal(); msg.innerHTML = '<span class="won">🎉 Rolled ' + roll + ' — won ৳' + fmt(w) + '!</span>'; addBet('Dice', (side === 'over' ? 'Over 50' : 'Under 50') + ' → ' + roll, amt, w, 'Won'); }
-    else { msg.innerHTML = '<span class="lost">Rolled ' + roll + ' — lost ৳' + fmt(amt) + '</span>'; addBet('Dice', (side === 'over' ? 'Over 50' : 'Under 50') + ' → ' + roll, amt, 0, 'Lost'); }
+    if (win) { const w = Math.round(amt * 1.95); balance += w; save(); showBal(); msg.innerHTML = '<span class="won">🎉 Rolled ' + roll + ' — won ৳' + fmt(w) + '!</span>'; addBet('Dice', 'লাইভ ক্যাসিনো', (side === 'over' ? 'Over 50' : 'Under 50') + ' → ' + roll, amt, w, 'Won'); }
+    else { msg.innerHTML = '<span class="lost">Rolled ' + roll + ' — lost ৳' + fmt(amt) + '</span>'; addBet('Dice', 'লাইভ ক্যাসিনো', (side === 'over' ? 'Over 50' : 'Under 50') + ' → ' + roll, amt, 0, 'Lost'); }
   }, 700);
 }
 
@@ -789,14 +963,37 @@ function hiloGuess(dir) {
   document.getElementById('hiloCard').textContent = cardTxt(next);
   const msg = document.getElementById('hiloMsg');
   const win = next.r !== hilo.card.r && ((dir === 'hi' && next.r > hilo.card.r) || (dir === 'lo' && next.r < hilo.card.r));
-  if (win) { const w = Math.round(hilo.amt * 1.9); balance += w; save(); showBal(); msg.innerHTML = '<span class="won">🎉 ' + cardTxt(hilo.card) + ' → ' + cardTxt(next) + ' — won ৳' + fmt(w) + '!</span>'; addBet('Hi-Lo', cardTxt(hilo.card) + ' → ' + cardTxt(next) + ' (' + dir + ')', hilo.amt, w, 'Won'); }
-  else { msg.innerHTML = '<span class="lost">' + cardTxt(hilo.card) + ' → ' + cardTxt(next) + ' — lost ৳' + fmt(hilo.amt) + '</span>'; addBet('Hi-Lo', cardTxt(hilo.card) + ' → ' + cardTxt(next) + ' (' + dir + ')', hilo.amt, 0, 'Lost'); }
+  if (win) { const w = Math.round(hilo.amt * 1.9); balance += w; save(); showBal(); msg.innerHTML = '<span class="won">🎉 ' + cardTxt(hilo.card) + ' → ' + cardTxt(next) + ' — won ৳' + fmt(w) + '!</span>'; addBet('Hi-Lo', 'পোকার', cardTxt(hilo.card) + ' → ' + cardTxt(next) + ' (' + dir + ')', hilo.amt, w, 'Won'); }
+  else { msg.innerHTML = '<span class="lost">' + cardTxt(hilo.card) + ' → ' + cardTxt(next) + ' — lost ৳' + fmt(hilo.amt) + '</span>'; addBet('Hi-Lo', 'পোকার', cardTxt(hilo.card) + ' → ' + cardTxt(next) + ' (' + dir + ')', hilo.amt, 0, 'Lost'); }
   hilo = null;
   document.getElementById('hiloStart').classList.remove('hidden');
   document.getElementById('hiloBtns').classList.add('hidden');
 }
 
-/* ============ HISTORY / STATS ============ */
+/* ============ LOTTERY ============ */
+let lotPick = null;
+function renderLotNums() {
+  document.getElementById('lotNums').innerHTML = [0,1,2,3,4,5,6,7,8,9].map(n => '<button style="' + (lotPick === n ? 'background:#f5b301;color:#111;border-color:#f5b301' : '') + '" onclick="lotPick=' + n + ';renderLotNums()">' + n + '</button>').join('');
+}
+function playLottery() {
+  const msg = document.getElementById('lotMsg');
+  if (lotPick === null) { msg.textContent = '⚠️ আগে একটা নম্বর বেছে নিন'; return; }
+  const amt = takeStake(document.getElementById('lotAmt').value, msg);
+  if (amt === null) return;
+  const face = document.getElementById('lotFace');
+  document.getElementById('lotBtn').disabled = true;
+  const iv = setInterval(() => { face.textContent = Math.floor(Math.random() * 10); }, 90);
+  setTimeout(() => {
+    clearInterval(iv);
+    document.getElementById('lotBtn').disabled = false;
+    const draw = Math.floor(Math.random() * 10);
+    face.textContent = '🎟️ ' + draw;
+    if (draw === lotPick) { const w = amt * 9; balance += w; save(); showBal(); msg.innerHTML = '<span class="won">🎉 ড্র ' + draw + ' — মিলে গেছে! জিতলেন ৳' + fmt(w) + ' (x9)!</span>'; addBet('Lottery', 'লটারি', 'Pick ' + lotPick + ' → Draw ' + draw, amt, w, 'Won'); }
+    else { msg.innerHTML = '<span class="lost">ড্র ' + draw + ' — আপনার নম্বর ' + lotPick + ' মেলেনি। হারলেন ৳' + fmt(amt) + '</span>'; addBet('Lottery', 'লটারি', 'Pick ' + lotPick + ' → Draw ' + draw, amt, 0, 'Lost'); }
+  }, 900);
+}
+
+/* ============ HISTORY / STATS (member page bottom) ============ */
 function renderStats() {
   const el = document.getElementById('statLine');
   if (!el) return;
@@ -805,14 +1002,574 @@ function renderStats() {
 }
 function renderBets() {
   const el = document.getElementById('betHistory');
+  if (!el) return;
   if (!bets.length) { el.innerHTML = '<p style="color:#78909c">No bets yet. Place your first bet!</p>'; renderStats(); return; }
-  el.innerHTML = bets.map(b => '<div class="betrow"><b>' + b.game + '</b> — ' + b.detail + '<br>Stake ৳' + fmt(b.stake) +
+  el.innerHTML = bets.slice(0, 30).map(b => '<div class="betrow"><b>' + b.game + '</b> — ' + b.detail + '<br>Stake ৳' + fmt(b.stake) +
     (b.status === 'Won' ? ' → <span class="won">Won ৳' + fmt(b.ret) + '</span>' : b.status === 'Lost' ? ' → <span class="lost">Lost</span>' : ' → <span class="run">Running…</span>') +
     '<br><span style="color:#8aa5bd">' + new Date(b.t).toLocaleString() + '</span></div>').join('');
   renderStats();
 }
+function renderMember() {
+  document.getElementById('balAmt2').textContent = fmt(balance);
+  document.getElementById('joinDate').textContent = localStorage.getItem('fabet_joined') || '—';
+  renderStats();
+}
 
-showBal(); renderGrid('hot'); renderMatches(); renderBets();
+/* ============ SUBPAGE SYSTEM ============ */
+const SUBPAGES = {};
+let subLoaderUsed = false;
+function openSub(id, title) {
+  const ld = document.getElementById('loader');
+  ld.style.display = 'flex';
+  setTimeout(() => {
+    ld.style.display = 'none';
+    document.getElementById('subTitle').textContent = title;
+    document.getElementById('subBody').innerHTML = '';
+    document.getElementById('subpage').style.display = 'block';
+    document.getElementById('subpage').scrollTop = 0;
+    if (SUBPAGES[id]) SUBPAGES[id](document.getElementById('subBody'));
+  }, 450);
+}
+function openSubNow(id, title) {
+  document.getElementById('subTitle').textContent = title;
+  document.getElementById('subBody').innerHTML = '';
+  document.getElementById('subpage').style.display = 'block';
+  document.getElementById('subpage').scrollTop = 0;
+  if (SUBPAGES[id]) SUBPAGES[id](document.getElementById('subBody'));
+}
+function closeSub() { document.getElementById('subpage').style.display = 'none'; showBal(); renderMember(); }
+function emptyHTML(txt) { return '<div class="card"><div class="empty"><span class="ic">📭</span>' + (txt || 'কোন ডেটা নেই') + '</div></div>'; }
+function isToday(ts) { return new Date(ts).toISOString().slice(0, 10) === todayStr(); }
+function dateTabsHTML(active) {
+  return '<div class="tabrow">' + ['আজ','গতকাল','7 দিনের মধ্যে','30 দিনের মধ্যে'].map((l, i) => '<button class="' + (active === i ? 'on' : '') + '" onclick="window._dateTab(' + i + ')">' + l + '</button>').join('') + '</div>';
+}
+function inRange(ts, tab) {
+  const d = (Date.now() - ts) / 86400000;
+  if (tab === 0) return isToday(ts);
+  if (tab === 1) return d >= 1 && d < 2 || new Date(ts).toISOString().slice(0,10) === new Date(Date.now() - 86400000).toISOString().slice(0,10);
+  if (tab === 2) return d < 7;
+  return d < 30;
+}
+
+/* ---- আমার পুরস্কার ---- */
+SUBPAGES.rewards = function (el) {
+  const lostToday = bets.filter(b => isToday(b.t) && b.status === 'Lost').reduce((a, b) => a + b.stake, 0);
+  const rescue = Math.round(lostToday * 0.08);
+  window._claimRescue = function () {
+    if (rescue <= 0) { modal('🛟 উদ্ধার তহবিল', 'আজ কোনো লস নেই — উদ্ধার তহবিলের দরকার নেই। শুভকামনা!'); return; }
+    if (!cooldown('fabet_rescue', 20 * 3600000)) { modal('🛟 উদ্ধার তহবিল', 'আজকের উদ্ধার তহবিল ইতিমধ্যে নেওয়া হয়েছে।'); return; }
+    credit(rescue, 'উদ্ধার তহবিল');
+    modal('🛟 উদ্ধার তহবিল!', 'আজকের লসের 8% ফেরত পেলেন: <b>৳' + fmt(rescue) + '</b>');
+    openSubNow('rewards', 'আমার পুরস্কার');
+  };
+  el.innerHTML =
+    '<div class="card"><div style="display:flex;gap:11px;align-items:center"><div class="avatar" style="width:52px;height:52px;font-size:26px">🧑</div><div><b style="font-size:16px">djfaruk8</b> <span class="vipbadge">⭐ VIP1</span><div style="color:#78909c;font-size:13px">Balance: <b style="color:#1565d8">৳' + fmt(balance) + '</b></div></div><button class="icobtn" style="margin-left:auto" onclick="openSubNow(\'rewards\',\'আমার পুরস্কার\')">🔄</button></div>' +
+    '<div style="margin-top:12px;font-size:13px;color:#455a6b">আপনার বর্তমান স্তর ধরে রাখতে আরও <b>৳0</b> বাজি ধরুন</div><div class="progbar" style="margin-top:6px"><div style="width:100%"></div></div></div>' +
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 10px">' +
+    '<button class="tile" style="padding:14px 4px" onclick="showTab(\'promo\');closeSub()"><div style="font-size:30px">🎁</div><div style="font-weight:700;font-size:13px;margin-top:4px">দাবি করা</div></button>' +
+    '<button class="tile" style="padding:14px 4px" onclick="window._claimRescue()"><div style="font-size:30px">🛟</div><div style="font-weight:700;font-size:13px;margin-top:4px">উদ্ধার তহবিল</div><div style="font-size:11px;color:#e8a100">আজ: ৳' + fmt(rescue) + '</div></button>' +
+    '<button class="tile" style="padding:14px 4px" onclick="closeSub();showTab(\'invite\')"><div style="font-size:30px">🤝</div><div style="font-weight:700;font-size:13px;margin-top:4px">আমন্ত্রণ</div></button></div>' +
+    '<div class="card"><h3>🎁 দাবিযোগ্য বোনাস</h3>' +
+    '<div class="frow"><span>📅 দৈনিক লগইন বোনাস — ৳300</span><button class="btn gold" style="margin-left:auto;padding:6px 14px;font-size:13px" onclick="claimDailyLogin()">দাবি</button></div>' +
+    '<div class="frow"><span>🥚 সোনার ডিম — সর্বোচ্চ ৳666</span><button class="btn gold" style="margin-left:auto;padding:6px 14px;font-size:13px" onclick="claimGoldenEgg()">ভাঙুন</button></div>' +
+    '<div class="frow"><span>🎁 রহস্য বোনাস</span><button class="btn gold" style="margin-left:auto;padding:6px 14px;font-size:13px" onclick="claimMystery()">খুলুন</button></div>' +
+    '<div class="frow"><span>🧧 লাল খাম</span><button class="btn gold" style="margin-left:auto;padding:6px 14px;font-size:13px" onclick="claimEnvelope()">খুলুন</button></div></div>' +
+    emptyHTML('আর কোনো পুরস্কার নেই');
+};
+
+/* ---- বাজির ইতিহাস ---- */
+let bhCat = 'সব', bhDate = 0;
+SUBPAGES.bethistory = function (el) {
+  const cats = ['সব','স্পোর্টস','স্লট','লাইভ ক্যাসিনো','লটারি','পোকার','ফিশিং','ক্র্যাশ'];
+  window._bhCat = function (c) { bhCat = c; openSubNow('bethistory', 'বাজির ইতিহাস'); };
+  window._dateTab = function (i) { bhDate = i; openSubNow('bethistory', 'বাজির ইতিহাস'); };
+  const list = bets.filter(b => (bhCat === 'সব' || b.cat === bhCat) && inRange(b.t, bhDate));
+  const totStake = list.reduce((a, b) => a + b.stake, 0);
+  const totPL = list.reduce((a, b) => a + (b.status === 'Won' ? b.ret - b.stake : b.status === 'Lost' ? -b.stake : 0), 0);
+  el.innerHTML = '<div class="tabrow">' + cats.map(c => '<button class="' + (bhCat === c ? 'on' : '') + '" onclick="window._bhCat(\'' + c + '\')">' + c + '</button>').join('') + '</div>' +
+    dateTabsHTML(bhDate) +
+    '<div class="card"><div style="font-size:13px;color:#78909c;margin-bottom:8px">📅 ' + todayStr().replace(/-/g, '/') + ' &nbsp;•&nbsp; মোট ' + list.length + 'টি বাজি</div>' +
+    (list.length ? list.map(b => '<div class="frow" style="align-items:flex-start"><div style="flex:1"><b>' + b.game + '</b> — ' + b.detail + '<div style="font-size:11.5px;color:#90a4ae">অর্ডার: ' + (b.ord || '—') + ' • ' + new Date(b.t).toLocaleString() + '</div><div style="font-size:12px;color:#78909c">বাজির পরিমাণ: ৳' + fmt(b.stake) + ' • বৈধ বাজি: ৳' + fmt(b.stake) + '</div></div><div>' + (b.status === 'Won' ? '<span class="won">+' + fmt(b.ret - b.stake) + '</span>' : b.status === 'Lost' ? '<span class="lost">−' + fmt(b.stake) + '</span>' : '<span class="run">Running</span>') + '</div></div>').join('') : '<div class="empty"><span class="ic">📭</span>কোন ডেটা নেই</div>') +
+    '<div style="border-top:2px solid #e3eef7;margin-top:8px;padding-top:9px;font-size:13.5px">মোট বাজি: <b>৳' + fmt(totStake) + '</b> • মোট বৈধ বাজি: <b>৳' + fmt(totStake) + '</b> • মোট জয় বা পরাজয়: <b style="color:' + (totPL >= 0 ? '#1db954' : '#e8322a') + '">' + (totPL >= 0 ? '+' : '−') + '৳' + fmt(Math.abs(totPL)) + '</b></div></div>';
+};
+
+/* ---- লাভ এবং লস ---- */
+let plTab = 0;
+SUBPAGES.profitloss = function (el) {
+  window._dateTab = function (i) { plTab = i; openSubNow('profitloss', 'লাভ এবং লস'); };
+  const list = bets.filter(b => inRange(b.t, plTab));
+  const stake = list.reduce((a, b) => a + b.stake, 0);
+  const wonAmt = list.filter(b => b.status === 'Won').reduce((a, b) => a + b.ret, 0);
+  const lostAmt = list.filter(b => b.status === 'Lost').reduce((a, b) => a + b.stake, 0);
+  const net = wonAmt - (stake - list.filter(b => b.status === 'Running').reduce((a, b) => a + b.stake, 0));
+  const catNames = ['স্পোর্টস','স্লট','লাইভ ক্যাসিনো','ফিশিং','পোকার','লটারি','ক্র্যাশ','ই-স্পোর্টস','টেবিল','অন্যান্য'];
+  el.innerHTML = dateTabsHTML(plTab) +
+    '<div class="card"><h3>📊 সারসংক্ষেপ</h3>' +
+    '<div class="frow"><span class="lab">মোট লাভ (বা ক্ষতি)</span><b style="color:' + (net >= 0 ? '#1db954' : '#e8322a') + '">৳' + fmt(net) + '</b></div>' +
+    '<div class="frow"><span class="lab">মোট বাজি</span><b>৳' + fmt(stake) + '</b></div>' +
+    '<div class="frow"><span class="lab">মোট বৈধ বাজি</span><b>৳' + fmt(stake) + '</b></div>' +
+    '<div class="frow"><span class="lab">মোট জয়</span><b class="won">৳' + fmt(wonAmt) + '</b></div>' +
+    '<div class="frow"><span class="lab">মোট ক্ষতি</span><b class="lost">৳' + fmt(lostAmt) + '</b></div></div>' +
+    catNames.map(c => {
+      const cl = list.filter(b => b.cat === c);
+      const cs = cl.reduce((a, b) => a + b.stake, 0), cw = cl.filter(b => b.status === 'Won').reduce((a, b) => a + b.ret, 0), clos = cl.filter(b => b.status === 'Lost').reduce((a, b) => a + b.stake, 0);
+      return '<div class="card" style="padding:10px 14px"><b>' + c + '</b><div style="font-size:12.5px;color:#78909c;margin-top:3px">বাজি: ৳' + fmt(cs) + ' • জয়: ৳' + fmt(cw) + ' • ক্ষতি: ৳' + fmt(clos) + '</div></div>';
+    }).join('');
+};
+
+/* ---- রেকর্ড pages ---- */
+let recTab = 0;
+SUBPAGES.deprecords = function (el) {
+  window._dateTab = function (i) { recTab = i; openSubNow('deprecords', 'জমা রেকর্ড'); };
+  const list = txns.filter(t => t.type === 'dep' && inRange(t.t, recTab));
+  el.innerHTML = dateTabsHTML(recTab) + (list.length ? '<div class="card">' + list.map(t => '<div class="frow"><div style="flex:1"><b>' + t.label + '</b><div style="font-size:11.5px;color:#90a4ae">' + new Date(t.t).toLocaleString() + '</div></div><b class="won">+৳' + fmt(t.amt) + '</b></div>').join('') + '</div>' : emptyHTML());
+};
+SUBPAGES.wdrecords = function (el) {
+  window._dateTab = function (i) { recTab = i; openSubNow('wdrecords', 'উত্তোলন রেকর্ড'); };
+  const list = txns.filter(t => t.type === 'wd' && inRange(t.t, recTab));
+  el.innerHTML = dateTabsHTML(recTab) + (list.length ? '<div class="card">' + list.map(t => '<div class="frow"><div style="flex:1"><b>' + t.label + '</b><div style="font-size:11.5px;color:#90a4ae">' + new Date(t.t).toLocaleString() + '</div></div><b class="lost">−৳' + fmt(Math.abs(t.amt)) + '</b></div>').join('') + '</div>' : emptyHTML());
+};
+SUBPAGES.txnhistory = function (el) {
+  window._dateTab = function (i) { recTab = i; openSubNow('txnhistory', 'লেনদেনের ইতিহাস'); };
+  const list = txns.filter(t => inRange(t.t, recTab));
+  el.innerHTML = dateTabsHTML(recTab) + (list.length ? '<div class="card">' + list.map(t => '<div class="frow"><div style="flex:1"><b>' + t.label + '</b><div style="font-size:11.5px;color:#90a4ae">' + new Date(t.t).toLocaleString() + '</div></div><div style="text-align:right"><b style="color:' + (t.amt >= 0 ? '#1db954' : '#e8322a') + '">' + (t.amt >= 0 ? '+' : '−') + '৳' + fmt(Math.abs(t.amt)) + '</b><div style="font-size:11.5px;color:#90a4ae">ব্যালেন্স: ৳' + fmt(t.bal != null ? t.bal : 0) + '</div></div></div>').join('') + '</div>' : emptyHTML());
+};
+
+/* ---- আমার অ্যাকাউন্ট ---- */
+SUBPAGES.account = function (el) {
+  const prof = JSON.parse(localStorage.getItem('fabet_profile') || '{}');
+  window._saveProfile = function () {
+    const p = { name: document.getElementById('pf_name').value, nick: document.getElementById('pf_nick').value, city: document.getElementById('pf_city').value, bio: document.getElementById('pf_bio').value, dob: document.getElementById('pf_dob').value, email: document.getElementById('pf_email').value };
+    localStorage.setItem('fabet_profile', JSON.stringify(p));
+    modal('✅ সংরক্ষিত', 'আপনার অ্যাকাউন্টের তথ্য সংরক্ষণ করা হয়েছে।');
+  };
+  el.innerHTML = '<div class="card"><h3>👤 অ্যাকাউন্টের তথ্য</h3>' +
+    '<div class="frow"><span class="lab">আসল নাম</span><input type="text" id="pf_name" value="' + (prof.name || '') + '" placeholder="আপনার নাম"></div>' +
+    '<div class="frow"><span class="lab">জন্ম তারিখ</span><input type="date" id="pf_dob" value="' + (prof.dob || '') + '"></div>' +
+    '<div class="frow"><span class="lab">ইমেইল</span><input type="text" id="pf_email" value="' + (prof.email || '') + '" placeholder="যাচাই করা হয়নি"></div>' +
+    '<div class="frow"><span class="lab">ফোন নম্বর</span><input type="text" value="+880 ••• •••5678" disabled></div>' +
+    '<div class="frow"><span class="lab">ডাক নাম</span><input type="text" id="pf_nick" value="' + (prof.nick || 'djfaruk8') + '"></div>' +
+    '<div class="frow"><span class="lab">শহর</span><input type="text" id="pf_city" value="' + (prof.city || '') + '" placeholder="আপনার শহর"></div>' +
+    '<div class="frow"><span class="lab">একটি বাক্য</span><input type="text" id="pf_bio" value="' + (prof.bio || '') + '" placeholder="নিজের সম্পর্কে এক লাইন"></div>' +
+    '<div class="frow"><span class="lab">প্রত্যাহার পিন</span><input type="password" placeholder="••••••" disabled></div>' +
+    '<div class="frow"><span class="lab">জমা পিন</span><input type="password" placeholder="••••••" disabled></div>' +
+    '<button class="btn blue block" style="margin-top:12px" onclick="window._saveProfile()">জমা দিন</button></div>';
+};
+
+/* ---- সুরক্ষা কেন্দ্র ---- */
+SUBPAGES.security = function (el) {
+  const rows = [['🔑','অ্যাকাউন্ট পাসওয়ার্ড পরিবর্তন করুন','সেট করা হয়েছে'],['🔢','প্রত্যাহার পিন সেট করুন','সেট করা হয়েছে'],['📱','মোবাইল নম্বর যাচাই','বাকি আছে'],['✉️','ইমেইল যাচাই','বাকি আছে'],['📞','ফোন নম্বর আবদ্ধ করুন','বাকি আছে'],['🛡️','গুগল প্রমাণীকরণ','বাকি আছে']];
+  el.innerHTML = '<div class="card" style="text-align:center"><h3>🛡️ সুরক্ষা কেন্দ্র</h3>' +
+    '<div style="color:#455a6b">আপনার অ্যাকাউন্টের নিরাপত্তা স্তর: <b class="lost">নিম্ন</b></div>' +
+    '<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#e3eef7" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#29a7e1" stroke-width="10" stroke-dasharray="264" stroke-dashoffset="106" transform="rotate(-90 50 50)" stroke-linecap="round"/><text x="50" y="56" text-anchor="middle" font-size="19" font-weight="800" fill="#1565d8">60%</text></svg>' +
+    '<div style="font-weight:700;color:#37474f">2/5 সম্পন্ন</div>' +
+    '<div style="font-size:12px;color:#90a4ae;margin-top:4px">সর্বশেষ লগইন: ' + new Date().toLocaleString() + ' (বাংলাদেশ)</div></div>' +
+    '<div class="card">' + rows.map(r => '<div class="frow"><span style="font-size:19px">' + r[0] + '</span><span style="flex:1">' + r[1] + '</span><span style="font-size:12px;color:' + (r[2] === 'সেট করা হয়েছে' ? '#1db954' : '#e8a100') + '">' + r[2] + '</span><span style="color:#b0bec5">›</span></div>').join('') + '</div>' +
+    '<div class="note">💡 পরামর্শ: এটা fun account — আসল পাসওয়ার্ড বা ব্যক্তিগত তথ্য এখানে দেওয়ার দরকার নেই।</div>';
+};
+
+/* ---- মিশন ---- */
+const SLOT_TIERS = [[20, 0.66], [50, 1.66], [200, 6.66], [500, 16.66], [2000, 66.66], [5000, 166.66], [20000, 666.66]];
+let missionTab = 0;
+SUBPAGES.mission = function (el) {
+  window._missionTab = function (i) { missionTab = i; openSubNow('mission', 'মিশন'); };
+  const slotTotal = bets.filter(b => b.cat === 'স্লট' && isToday(b.t)).reduce((a, b) => a + b.stake, 0);
+  let reward = 0, tiersDone = 0;
+  SLOT_TIERS.forEach(t => { if (slotTotal >= t[0]) { reward = t[1]; tiersDone++; } });
+  window._claimMission2 = function () {
+    if (reward <= 0) { modal('🎁 মিশন', 'আজ এখনো কোনো স্তর পূর্ণ হয়নি। স্লট খেলে মোট বাজি বাড়ান!'); return; }
+    if (!cooldown('fabet_mission', 20 * 3600000)) { modal('🎁 মিশন', 'আজকের মিশন পুরস্কার ইতিমধ্যে নেওয়া হয়েছে।'); return; }
+    credit(reward, 'স্লট মিশন পুরস্কার');
+    modal('🎉 মিশন পুরস্কার!', 'স্লট বাজি বোনাস: <b>৳' + fmt2(reward) + '</b> যোগ হয়েছে!');
+    openSubNow('mission', 'মিশন');
+  };
+  let body = '';
+  if (missionTab === 0) {
+    body = '<div class="card"><h3>🎰 প্রতিদিন স্লট বাজি বোনাস</h3>' +
+      '<div style="font-size:13.5px;color:#455a6b">সর্বোচ্চ পুরস্কার: <b style="color:#e8a100">৳666.66</b> • প্রতিদিন উপলব্ধ</div>' +
+      '<div style="margin:10px 0 4px;font-size:13px">আজকের স্লট বাজি: <b>৳' + fmt(slotTotal) + '</b> — অগ্রগতি: ' + tiersDone + '/' + SLOT_TIERS.length + ' স্তর</div>' +
+      '<div class="progbar"><div style="width:' + Math.round(tiersDone / SLOT_TIERS.length * 100) + '%"></div></div>' +
+      '<div style="margin-top:9px">আপনার পুরস্কার: <b style="color:#1565d8">৳' + fmt2(reward) + '</b></div>' +
+      '<div style="display:flex;gap:8px;margin-top:11px"><button class="btn" style="flex:1" onclick="closeSub();openGame(\'slots\')">এখন যাও</button><button class="btn gold" style="flex:1" onclick="window._claimMission2()">🎁 দাবি করুন</button></div>' +
+      '<table class="dt" style="margin-top:13px"><tr><th>মোট স্লট বাজি</th><th>পুরস্কার</th></tr>' + SLOT_TIERS.map(t => '<tr' + (slotTotal >= t[0] ? ' style="background:#e8f5e9"' : '') + '><td>৳' + fmt(t[0]) + '+</td><td>৳' + fmt2(t[1]) + '</td></tr>').join('') + '</table>' +
+      '<div style="font-size:12px;color:#78909c;margin-top:9px">নিয়ম: প্রতিদিনের মোট স্লট বাজি অনুযায়ী স্তর পূর্ণ হয়। পুরস্কার দিনে একবার দাবি করা যায় এবং সরাসরি balance-এ যোগ হয়।</div></div>';
+  } else if (missionTab === 1) body = emptyHTML('শীঘ্রই নতুন মিশন আসছে');
+  else body = emptyHTML('কোনো শেষ হওয়া মিশন নেই');
+  el.innerHTML = '<div class="tabrow">' + ['চলমান','শীঘ্রই আসছে','শেষ'].map((l, i) => '<button class="' + (missionTab === i ? 'on' : '') + '" onclick="window._missionTab(' + i + ')">' + l + '</button>').join('') + '</div>' + body;
+};
+
+/* ---- রিবেট ---- */
+let rebateTab = 0;
+const REBATE_CATS = [['স্লট', 0.003], ['লাইভ ক্যাসিনো', 0.003], ['ফিশিং', 0.003], ['পোকার', 0.003], ['স্পোর্টস', 0.003], ['লটারি', 0.003], ['ক্র্যাশ', 0.003], ['ই-স্পোর্টস', 0.003], ['টেবিল', 0.003], ['কোকফাইট', 0.003]];
+SUBPAGES.rebate = function (el) {
+  window._rebateTab = function (i) { rebateTab = i; openSubNow('rebate', 'রিবেট'); };
+  let body = '';
+  if (rebateTab === 0) {
+    let total = 0;
+    const rows = REBATE_CATS.map(rc => {
+      const staked = bets.filter(b => b.cat === rc[0]).reduce((a, b) => a + b.stake, 0);
+      const amt = Math.round(staked * rc[1] * 100) / 100;
+      total += amt;
+      return '<div class="frow"><span style="flex:1">' + rc[0] + '</span><span style="color:#78909c;font-size:12px">বাজি ৳' + fmt(staked) + '</span><b>৳' + fmt2(amt) + '</b></div>';
+    }).join('');
+    window._claimRebate = function () {
+      const claimed = parseFloat(localStorage.getItem('fabet_rebate_claimed') || '0');
+      const due = Math.round((total - claimed) * 100) / 100;
+      if (due <= 0) { modal('🪙 রিবেট', 'এখন দাবিযোগ্য রিবেট নেই। আরও খেললে রিবেট জমবে!'); return; }
+      localStorage.setItem('fabet_rebate_claimed', total);
+      credit(due, 'রিবেট দাবি');
+      modal('🪙 রিবেট পেয়েছেন!', '<b>৳' + fmt2(due) + '</b> রিবেট আপনার balance-এ যোগ হয়েছে!');
+      openSubNow('rebate', 'রিবেট');
+    };
+    const claimed = parseFloat(localStorage.getItem('fabet_rebate_claimed') || '0');
+    body = '<div class="card"><h3>🪙 ক্যাটাগরি অনুযায়ী রিবেট (0.3%)</h3>' + rows +
+      '<div class="frow" style="border-top:2px solid #e3eef7"><b style="flex:1">মোট</b><b>৳' + fmt2(total) + '</b></div>' +
+      '<div style="font-size:12.5px;color:#78909c">ইতিমধ্যে দাবি করা: ৳' + fmt2(claimed) + ' • দাবিযোগ্য: <b style="color:#1565d8">৳' + fmt2(Math.max(0, total - claimed)) + '</b></div>' +
+      '<button class="btn red block" style="margin-top:12px" onclick="window._claimRebate()">দাবি করুন</button></div>';
+  } else {
+    const list = txns.filter(t => t.label.indexOf('রিবেট') >= 0);
+    body = list.length ? '<div class="card">' + list.map(t => '<div class="frow"><div style="flex:1"><b>' + t.label + '</b><div style="font-size:11.5px;color:#90a4ae">' + new Date(t.t).toLocaleString() + '</div></div><b class="won">+৳' + fmt2(t.amt) + '</b></div>').join('') + '</div>' : emptyHTML('কোনো রিবেট ইতিহাস নেই');
+  }
+  el.innerHTML = '<div class="tabrow">' + ['রিবেট','ইতিহাস'].map((l, i) => '<button class="' + (rebateTab === i ? 'on' : '') + '" onclick="window._rebateTab(' + i + ')">' + l + '</button>').join('') + '</div>' + body;
+};
+
+/* ---- মেইল ---- */
+const SEED_MAILS = [
+  { off: 0, title: '🎉 FABET-এ স্বাগতম!', body: 'FABET পরিবারে যোগ দেওয়ার জন্য ধন্যবাদ! আপনার fun যাত্রা শুরু হোক — প্রতিদিন লগইন বোনাস, সোনার ডিম আর মিশন পুরস্কার অপেক্ষা করছে।' },
+  { off: 1, title: '🎁 আপনার ৳999 বোনাস অপেক্ষা করছে', body: 'অ্যাপ ডাউনলোড বোনাস ৳999 এখনো নেওয়া হয়নি। হোমপেজের banner থেকে claim করুন।' },
+  { off: 2, title: '🪙 প্রতিদিন স্বয়ংক্রিয় রিবেট', body: 'প্রতিদিন রাত 12:00am-এ আপনার দিনের বাজির উপর রিবেট স্বয়ংক্রিয়ভাবে হিসাব হয়। রিবেট page থেকে দাবি করুন।' },
+  { off: 3, title: '👑 VIP মাসিক বেতন নোটিশ', body: 'VIP সদস্যদের জন্য প্রতি সপ্তাহে ও মাসে বেতন সুবিধা চালু আছে। VIP page-এ গিয়ে আপনার বেতন দাবি করুন।' },
+  { off: 5, title: '🎁 রহস্য বোনাস এসেছে!', body: 'মাঝে মাঝে হঠাৎ রহস্য বোনাস হাজির হয়। পুরস্কার page-এর "রহস্য বোনাস" খুলে দেখুন।' },
+];
+let mailTab = 0;
+SUBPAGES.mail = function (el) {
+  window._mailTab = function (i) { mailTab = i; openSubNow('mail', 'মেইল'); };
+  const extra = JSON.parse(localStorage.getItem('fabet_mails') || '[]');
+  const inbox = extra.map(m => ({ t: m.t, title: m.title, body: m.body })).concat(SEED_MAILS.map(m => ({ t: Date.now() - m.off * 86400000, title: m.title, body: m.body })));
+  window._openMail = function (i) {
+    const m = inbox[i];
+    modal('✉️ ' + m.title, m.body + '<br><br><span style="color:#90a4ae;font-size:12px">' + new Date(m.t).toLocaleString() + '</span>');
+  };
+  let body = '';
+  if (mailTab === 0) body = '<div class="card">' + inbox.map((m, i) => '<div class="mailrow" onclick="window._openMail(' + i + ')"><span class="mi">✉️</span><div><div class="mt">' + m.title + '</div><div class="md">' + new Date(m.t).toLocaleDateString() + ' • ' + m.body.slice(0, 42) + '…</div></div></div>').join('') + '</div>';
+  else body = emptyHTML('আউটবক্স খালি');
+  el.innerHTML = '<div class="tabrow">' + ['ইনবক্স','আউটবক্স'].map((l, i) => '<button class="' + (mailTab === i ? 'on' : '') + '" onclick="window._mailTab(' + i + ')">' + l + '</button>').join('') + '</div>' + body;
+};
+
+/* ---- পরামর্শ ---- */
+SUBPAGES.feedback = function (el) {
+  const cap = 3 + Math.floor(Math.random() * 6) + ' + ' + (2 + Math.floor(Math.random() * 5));
+  const capAns = eval(cap);
+  window._fbCount = function () { document.getElementById('fbCounter').textContent = document.getElementById('fbText').value.length + '/200'; };
+  window._fbSubmit = function () {
+    const v = document.getElementById('fbCap').value.trim();
+    if (v !== String(capAns)) { modal('⚠️ ভুল ক্যাপচা', 'ক্যাপচার উত্তর ঠিক হয়নি। আবার চেষ্টা করুন।'); openSubNow('feedback', 'পরামর্শ'); return; }
+    if (!document.getElementById('fbText').value.trim()) { modal('⚠️ খালি', 'আগে আপনার পরামর্শ লিখুন।'); return; }
+    modal('🙏 ধন্যবাদ!', 'আপনার পরামর্শ পেয়েছি। FABET টিম শীঘ্রই দেখে নেবে।');
+    closeSub();
+  };
+  el.innerHTML = '<div class="card"><h3>💬 আপনার পরামর্শ দিন</h3>' +
+    '<div class="frow"><span class="lab">প্রতিক্রিয়ার ধরণ</span><select id="fbType"><option>অন্যান্য</option><option>গেম সম্পর্কে</option><option>বোনাস সম্পর্কে</option><option>প্রযুক্তিগত সমস্যা</option><option>প্রশংসা</option></select></div>' +
+    '<div style="margin-top:10px"><textarea id="fbText" rows="4" maxlength="200" placeholder="এখানে লিখুন…" oninput="window._fbCount()"></textarea><div style="text-align:right;font-size:12px;color:#90a4ae" id="fbCounter">0/200</div></div>' +
+    '<div class="frow"><span class="lab">ক্যাপচা: ' + cap + ' = ?</span><input type="number" id="fbCap" placeholder="উত্তর"></div>' +
+    '<button class="btn blue block" style="margin-top:12px" onclick="window._fbSubmit()">জমা দিন</button></div>';
+};
+
+/* ---- অ্যাপ ডাউনলোড ---- */
+SUBPAGES.appdl = function (el) {
+  el.innerHTML = '<div class="card" style="text-align:center"><div style="font-size:64px">📱</div><h3>FABET অ্যাপ</h3>' +
+    '<p style="color:#455a6b;font-size:14px">সর্বোচ্চ জিতুন — অ্যাপে খেললেই বোনাস <b style="color:#e8a100">999</b>!</p>' +
+    '<button class="btn gold block" onclick="claimBonus(999)">⬇ ডাউনলোড করুন — বোনাস 999 নিন</button>' +
+    '<button class="btn blue block" style="margin-top:9px" onclick="closeSub()">অ্যাপটি খুলুন (এই page-ই)</button>' +
+    '<div style="font-size:12px;color:#90a4ae;margin-top:10px">টিপ: browser menu থেকে "Add to Home screen" করলে অ্যাপের মতো আইকন পাবেন।</div></div>';
+};
+
+/* ---- কাস্টমার সার্ভিস (chat) ---- */
+SUBPAGES.service = function (el) {
+  window._chatSend = function () {
+    const inp = document.getElementById('chatIn');
+    const txt = inp.value.trim(); if (!txt) return;
+    const box = document.getElementById('chatBox');
+    box.innerHTML += '<div class="chatmsg me">' + txt.replace(/</g, '&lt;') + '</div>';
+    inp.value = '';
+    const replies = ['ধন্যবাদ! আপনার বার্তা পেয়েছি। একজন এজেন্ট শীঘ্রই উত্তর দেবে। 😊', 'বুঝতে পেরেছি। চিন্তা করবেন না — FABET সম্পূর্ণ fun game, আসল টাকার কোনো ঝুঁকি নেই।', 'সাহায্যের জন্য ধন্যবাদ জানিয়ে রাখছি। আর কিছু জানতে চাইলে লিখুন!', 'আপনার সমস্যাটি নোট করা হয়েছে। ততক্ষণে খেলা চালিয়ে যান! 🎉'];
+    setTimeout(() => { box.innerHTML += '<div class="chatmsg agent">' + replies[Math.floor(Math.random() * replies.length)] + '</div>'; box.scrollTop = box.scrollHeight; }, 700);
+    box.scrollTop = box.scrollHeight;
+  };
+  el.innerHTML = '<div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(120deg,#1565d8,#29a7e1);color:#fff;padding:13px;text-align:center;font-weight:800">🎧 FABET 24/7 অনলাইন গ্রাহক পরিষেবা</div>' +
+    '<div class="chatbox" id="chatBox" style="max-height:55vh;overflow-y:auto">' +
+    '<div class="chatmsg agent">স্বাগতম FABET গ্রাহক পরিষেবায়! 👋 আমি আপনার সেবায় আছি। কিভাবে সাহায্য করতে পারি?</div>' +
+    '<div class="chatmsg agent">জনপ্রিয় বিষয়: 🎁 বোনাস • 💰 ডিপোজিট • 🎰 গেম • 👑 VIP — যেকোনো একটা লিখে পাঠান।</div></div>' +
+    '<div class="chatinput"><input type="text" id="chatIn" placeholder="বার্তা লিখুন…" onkeydown="if(event.key===\'Enter\')window._chatSend()"><button class="btn blue" onclick="window._chatSend()">পাঠান</button></div></div>';
+};
+
+/* ---- সাহায্য কেন্দ্র ---- */
+SUBPAGES.help = function (el) {
+  const clauses = [
+    ['সাধারণ নিয়ম', 'FABET একটি বিনোদনমূলক fun game। এখানে ব্যবহৃত সব অর্থ ভার্চুয়াল — এর কোনো বাস্তব মূল্য নেই এবং তা আসল টাকায় রূপান্তর করা যায় না।'],
+    ['বয়স সীমা', 'এই সাইট শুধুমাত্র 18 বছর বা তার বেশি বয়সীদের জন্য।'],
+    ['খেলার ন্যায্যতা', 'সব গেমের ফলাফল random পদ্ধতিতে নির্ধারিত হয়। কোনো ফলাফলের পূর্বাভাস দেওয়া সম্ভব নয়।'],
+    ['বোনাস নিয়ম', 'বোনাস ও পুরস্কার শুধুমাত্র এই সাইটের ভেতরেই ব্যবহারযোগ্য। প্রতিটি বোনাসের নিজস্ব দাবির শর্ত থাকতে পারে।'],
+    ['অ্যাকাউন্ট', 'আপনার অগ্রগতি এই device-এর browser-এ সংরক্ষিত থাকে। Browser data মুছে ফেললে অগ্রগতি হারাতে পারে।'],
+  ];
+  window._toggleClause = function (i) { const d = document.getElementById('clause' + i); d.style.display = d.style.display === 'none' ? 'block' : 'none'; };
+  el.innerHTML = '<div class="card"><h3>📜 ব্যবহারকারী চুক্তি</h3>' +
+    clauses.map((c, i) => '<div class="frow" style="display:block"><button style="background:none;border:none;font-weight:700;font-size:14px;color:#1565d8;cursor:pointer;padding:0" onclick="window._toggleClause(' + i + ')">' + (i + 1) + '. ' + c[0] + ' ▾</button><div id="clause' + i + '" style="display:none;font-size:13px;color:#455a6b;margin-top:5px;line-height:1.55">' + c[1] + '</div></div>').join('') +
+    '<h3 style="margin-top:16px">💡 উষ্ণ পরামর্শ</h3><div style="font-size:13.5px;color:#455a6b;line-height:1.7">• মজা করার জন্য খেলুন, জিততেই হবে এমন ভাবনা রাখবেন না।<br>• Balance শেষ হলে Refill সবসময় ফ্রি।<br>• নিয়মিত বিরতি নিন।<br>• কোনো সমস্যায় কাস্টমার সার্ভিসে লিখুন।</div>' +
+    '<div style="text-align:center;color:#90a4ae;font-size:12.5px;margin-top:14px">খেলা চালিয়ে গেলে আপনি উপরের শর্তগুলোতে সম্মত হচ্ছেন।</div></div>';
+};
+
+/* ---- আমার কার্ড ---- */
+SUBPAGES.mycard = function (el) {
+  let tab = 0;
+  window._cardTab = function (i) { tab = i; render(); };
+  function wallets() { return JSON.parse(localStorage.getItem('fabet_wallets') || '[{"name":"Nagad","num":"*******5678","def":1},{"name":"বিকাশ","num":"*******5678","def":0}]'); }
+  window._addWallet = function () {
+    const name = document.getElementById('wName').value, num = document.getElementById('wNum').value.trim();
+    if (!name || num.length < 4) { modal('⚠️', 'ওয়ালেটের নাম আর নম্বরের শেষ 4 সংখ্যা দিন।'); return; }
+    const w = wallets(); w.push({ name, num: '*******' + num.slice(-4), def: 0 });
+    localStorage.setItem('fabet_wallets', JSON.stringify(w)); render();
+  };
+  function render() {
+    let body = '';
+    if (tab === 0) {
+      body = wallets().map(w => '<div class="walletcard"><div class="wn">' + w.name + ' ' + (w.def ? '<span class="deftag">DEFAULT</span>' : '') + '</div><div style="letter-spacing:2px;margin-top:6px;font-size:16px">' + w.num + '</div><div style="font-size:12px;opacity:.85;margin-top:4px">djfaruk8 • Fun wallet</div></div>').join('') +
+        '<div style="border:2px dashed #bcd9f2;border-radius:12px;padding:13px;background:#fff"><b style="color:#1565d8">+ একটি ই-ওয়ালেট যোগ করুন</b><div class="frow"><span class="lab">ওয়ালেট</span><select id="wName"><option>Nagad</option><option>বিকাশ</option><option>ROCKET</option><option>Upay</option></select></div><div class="frow"><span class="lab">নম্বর</span><input type="text" id="wNum" placeholder="শেষ 4 সংখ্যা"></div><button class="btn blue block" onclick="window._addWallet()">যোগ করুন</button></div>';
+    } else body = emptyHTML('কোনো ক্রিপ্টো ওয়ালেট নেই');
+    el.innerHTML = '<div class="tabrow">' + ['ই-ওয়ালেট','ক্রিপ্টো'].map((l, i) => '<button class="' + (tab === i ? 'on' : '') + '" onclick="window._cardTab(' + i + ')">' + l + '</button>').join('') + '</div><div style="padding:10px">' + body + '</div>';
+  }
+  render();
+};
+
+/* ---- আমাদের সম্পর্কে ---- */
+SUBPAGES.about = function (el) {
+  el.innerHTML = '<div class="card" style="text-align:center"><div class="logo" style="font-size:34px"><span class="a">FA</span><span class="b">BET</span></div>' +
+    '<p style="color:#455a6b;font-size:14px;line-height:1.65">FABET একটি fun betting game — দেখতে আসল বেটিং সাইটের মতো, কিন্তু ভেতরের সব টাকা ভার্চুয়াল।<br>কোনো আসল টাকা, কোনো ঝুঁকি নয় — শুধু মজা!</p>' +
+    '<div style="font-size:13px;color:#90a4ae">Version 3.0 • Made for fun 🎉</div></div>';
+};
+
+/* ---- লগআউট ---- */
+function doLogout() { document.getElementById('logoutScreen').style.display = 'flex'; }
+function reEnter() { document.getElementById('logoutScreen').style.display = 'none'; showTab('home'); }
+
+/* ============ DEPOSIT ============ */
+let depMode = 'Send Money Nagad', depAmt = 0;
+function openDeposit() { openSub('deposit', 'জমা দিন'); }
+SUBPAGES.deposit = function (el) {
+  const modes = ['Send Money Nagad', 'NAGAD', 'Send Money Bkash', 'Bkash', 'ROCKET', 'USDT'];
+  const amounts = [100, 200, 300, 500, 1000, 3000, 5000, 10000, 20000, 30000, 50000];
+  depAmt = 0;
+  window._depMode = function (m) { depMode = m; render(); };
+  window._depAmt = function (a) { depAmt = a; document.getElementById('depInput').value = a; renderChips(); };
+  function isBkash() { return depMode.indexOf('Bkash') >= 0 || depMode.indexOf('kash') >= 0; }
+  function renderChips() {
+    const wrap = document.getElementById('depAmts');
+    if (!wrap) return;
+    wrap.innerHTML = amounts.filter(a => !isBkash() || a >= 500).map(a => '<button class="' + (depAmt === a ? 'on' : '') + '" onclick="window._depAmt(' + a + ')">' + fmt(a) + '</button>').join('');
+  }
+  window._depNext = function () {
+    const a = parseFloat(document.getElementById('depInput').value) || depAmt;
+    const min = isBkash() ? 500 : 100;
+    if (!a || a < min) { modal('⚠️ পরিমাণ', 'সর্বনিম্ন জমা ৳' + fmt(min) + '। সঠিক পরিমাণ দিন।'); return; }
+    depAmt = a;
+    const agent = '01' + (700000000 + Math.floor(Math.random() * 99999999));
+    el.innerHTML = '<div class="card"><h3>💸 ' + depMode + ' — ধাপ 2</h3>' +
+      '<div class="note" style="margin:0 0 10px">নিচের নম্বরে <b>৳' + fmt(depAmt) + '</b> Send Money করুন, তারপর TRX ID লিখুন।<br>(FABET fun সাইট — আসল টাকা পাঠাবেন না, এটি শুধু মজার অনুকরণ।)</div>' +
+      '<div class="frow"><span class="lab">এজেন্ট নম্বর</span><b style="font-size:16px;letter-spacing:1px">' + agent + '</b></div>' +
+      '<div class="frow"><span class="lab">পরিমাণ</span><b>৳' + fmt(depAmt) + '</b></div>' +
+      '<div class="frow"><span class="lab">TRX ID</span><input type="text" id="depTrx" placeholder="যেমন: 9HX7K2LM1P"></div>' +
+      '<button class="btn block" style="margin-top:12px" onclick="window._depConfirm()">✅ নিশ্চিত করুন</button>' +
+      '<button class="btn grey block" style="margin-top:8px" onclick="openSubNow(\'deposit\',\'জমা দিন\')">‹ ফিরে যান</button></div>';
+  };
+  window._depConfirm = function () {
+    const trx = document.getElementById('depTrx').value.trim();
+    if (trx.length < 6) { modal('⚠️ TRX ID', 'সঠিক TRX ID লিখুন (কমপক্ষে 6 অক্ষর)।'); return; }
+    credit(depAmt, 'জমা — ' + depMode);
+    addMail('✅ জমা সফল', 'আপনার ' + depMode + ' জমা ৳' + fmt(depAmt) + ' সফলভাবে গৃহীত হয়েছে। TRX: ' + trx);
+    modal('🎉 জমা সফল!', '<b>৳' + fmt(depAmt) + '</b> আপনার fun balance-এ যোগ হয়েছে।<br>নতুন balance: <b>৳' + fmt(balance) + '</b>');
+    closeSub();
+  };
+  function render() {
+    el.innerHTML = '<div class="card"><h3>💼 জমা দিন</h3>' +
+      '<div style="display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none">' + modes.map(m => '<button class="modechip ' + (depMode === m ? 'on' : '') + '" onclick="window._depMode(\'' + m + '\')">' + m + '</button>').join('') + '</div>' +
+      '<div style="display:flex;gap:7px;margin-top:9px"><button class="modechip on">' + depMode.split(' ').pop() + '-1 চ্যানেল</button><button class="modechip">' + depMode.split(' ').pop() + '-2 চ্যানেল</button></div>' +
+      '<div class="note" style="margin:12px 0">⚠️ সতর্কতা: জমা দেওয়ার আগে নম্বরটি ভালো করে মিলিয়ে নিন। ভুল নম্বরে পাঠালে FABET দায়ী থাকবে না। (Fun সাইট — আসল টাকা নয়।)</div>' +
+      '<div style="font-weight:700;color:#37474f">পরিমাণ বেছে নিন' + (isBkash() ? ' <span style="color:#e8322a;font-size:12px">(Bkash সর্বনিম্ন ৳500)</span>' : '') + '</div>' +
+      '<div class="amtgrid" id="depAmts"></div>' +
+      '<input type="number" id="depInput" placeholder="পরিমাণ লিখুন (৳)" style="width:100%" oninput="depAmt=parseFloat(this.value)||0">' +
+      '<button class="btn blue block" style="margin-top:13px" onclick="window._depNext()">পরবর্তী ›</button></div>';
+    renderChips();
+  }
+  render();
+};
+
+/* ============ WITHDRAW ============ */
+function openWithdraw() { openSub('withdraw', 'উত্তোলন'); }
+SUBPAGES.withdraw = function (el) {
+  let tab = 0;
+  window._wdTab = function (i) { tab = i; render(); };
+  function wallets() { return JSON.parse(localStorage.getItem('fabet_wallets') || '[{"name":"Nagad","num":"*******5678","def":1},{"name":"বিকাশ","num":"*******5678","def":0}]'); }
+  window._wdSubmit = function () {
+    const amt = parseFloat(document.getElementById('wdAmt').value);
+    const pin = document.getElementById('wdPin').value.trim();
+    if (!amt || amt < 100 || amt > 50000) { modal('⚠️ পরিমাণ', 'উত্তোলনের পরিমাণ ৳100 – ৳50,000-এর মধ্যে হতে হবে।'); return; }
+    if (pin.length !== 6 || isNaN(pin)) { modal('⚠️ ফান্ড পিন', '6 সংখ্যার ফান্ড পিন দিন।'); return; }
+    if (amt > balance) { modal('⚠️ Balance কম', 'আপনার balance-এ এত টাকা নেই। Balance: ৳' + fmt(balance)); return; }
+    balance -= amt; save(); showBal();
+    txns.unshift({ t: Date.now(), type: 'wd', label: 'উত্তোলন — ' + document.getElementById('wdWallet').value, amt: -amt, bal: balance });
+    localStorage.setItem('fabet_txns', JSON.stringify(txns.slice(0, 80)));
+    addMail('✅ সফল উত্তোলন', 'আপনার ৳' + fmt(amt) + ' উত্তোলন সফলভাবে সম্পন্ন হয়েছে। ধন্যবাদ FABET-এর সাথে থাকার জন্য!');
+    modal('🎉 উত্তোলন সফল!', '<b>৳' + fmt(amt) + '</b> উত্তোলন সম্পন্ন হয়েছে।<br>অবশিষ্ট balance: <b>৳' + fmt(balance) + '</b>');
+    closeSub();
+  };
+  function render() {
+    let body = '';
+    if (tab === 0) {
+      body = '<div class="card"><h3>💸 উত্তোলন</h3>' +
+        wallets().map(w => '<div class="walletcard"><div class="wn">' + w.name + ' ' + (w.def ? '<span class="deftag">DEFAULT</span>' : '') + '</div><div style="letter-spacing:2px;margin-top:5px">' + w.num + '</div></div>').join('') +
+        '<div class="note" style="margin:0 0 10px">🕐 উত্তোলন 24 ঘণ্টা উপলব্ধ। আজকের অবশিষ্ট উত্তোলনের সংখ্যা: <b>5 বার</b></div>' +
+        '<div class="frow"><span class="lab">Balance</span><b style="color:#1565d8">৳' + fmt(balance) + '</b><button class="icobtn" onclick="openSubNow(\'withdraw\',\'উত্তোলন\')">🔄</button></div>' +
+        '<div class="frow"><span class="lab">ওয়ালেট</span><select id="wdWallet">' + wallets().map(w => '<option>' + w.name + ' ' + w.num + '</option>').join('') + '</select></div>' +
+        '<div class="frow"><span class="lab">পরিমাণ</span><input type="number" id="wdAmt" placeholder="100 – 50,000"></div>' +
+        '<div class="frow"><span class="lab">ফান্ড পিন</span><input type="password" id="wdPin" maxlength="6" placeholder="6 সংখ্যার পিন"></div>' +
+        '<button class="btn red block" style="margin-top:12px" onclick="window._wdSubmit()">উত্তোলন করুন</button></div>';
+    } else body = emptyHTML('কোনো ক্রিপ্টো ওয়ালেট নেই — আগে আমার কার্ড থেকে যোগ করুন');
+    el.innerHTML = '<div class="tabrow">' + ['ই-ওয়ালেট','ক্রিপ্টো'].map((l, i) => '<button class="' + (tab === i ? 'on' : '') + '" onclick="window._wdTab(' + i + ')">' + l + '</button>').join('') + '</div>' + body;
+  }
+  render();
+};
+
+/* ============ VIP ============ */
+const VIP_LEVELS = [
+  { lv: 'VIP1', bet: 0, week: 0, month: 0 }, { lv: 'VIP2', bet: 3000, week: 10, month: 40 },
+  { lv: 'VIP3', bet: 10000, week: 30, month: 120 }, { lv: 'VIP4', bet: 30000, week: 80, month: 320 },
+  { lv: 'VIP5', bet: 100000, week: 200, month: 800 }, { lv: 'VIP6', bet: 300000, week: 500, month: 2000 },
+  { lv: 'VIP7', bet: 800000, week: 1200, month: 4800 }, { lv: 'VIP8', bet: 2000000, week: 5000, month: 20000 },
+  { lv: 'VIP9', bet: 5000000, week: 15000, month: 60000 }, { lv: 'VIP10', bet: 5000000 * 10, week: 40000, month: 160000 },
+];
+let vipSalTab = 0;
+SUBPAGES.vip = function (el) {
+  window._vipSalTab = function (i) { vipSalTab = i; openSubNow('vip', 'VIP'); };
+  const monthStart = Date.now() - 30 * 86400000;
+  const mBet = bets.filter(b => b.t > monthStart).reduce((a, b) => a + b.stake, 0);
+  const mDep = txns.filter(t => t.type === 'dep' && t.t > monthStart).reduce((a, b) => a + b.amt, 0);
+  const chestReady = mDep >= 100 && mBet >= 5;
+  window._claimChest = function () {
+    if (!chestReady) { modal('🔒 বেতনের বাক্স', 'বাক্স খুলতে এই মাসে জমা ৳100+ আর বাজি ৳5+ লাগবে।<br>আপনার: জমা ৳' + fmt(mDep) + ' • বাজি ৳' + fmt(mBet)); return; }
+    if (!cooldown('fabet_chest', 7 * 86400000)) { modal('🎁 বেতনের বাক্স', 'এই সপ্তাহের বেতন ইতিমধ্যে নেওয়া হয়েছে।'); return; }
+    credit(500, 'VIP বেতন');
+    modal('🎉 বেতন পেয়েছেন!', 'VIP বেতনের বাক্স থেকে পেলেন <b>৳500</b>!');
+    openSubNow('vip', 'VIP');
+  };
+  el.innerHTML =
+    '<div class="card" style="background:linear-gradient(135deg,#37474f,#263238);color:#fff"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:44px">👑</div><div><div style="font-size:21px;font-weight:900;color:#ffd54f">VIP1</div><div style="font-size:12.5px;opacity:.85">djfaruk8 • বর্তমান স্তর</div></div><button class="btn gold" style="margin-left:auto;padding:7px 15px;font-size:13px" onclick="modal(\'⬆️ আপগ্রেড\',\'আরও বাজি ধরলে স্বয়ংক্রিয়ভাবে পরের VIP স্তরে উন্নীত হবেন। নিচে প্রতিটি স্তরের শর্ত দেখুন।\')">আপগ্রেড</button></div></div>' +
+    '<div class="card"><h3>📈 স্তর ধরে রাখা / উন্নতি</h3>' +
+    '<div style="font-size:13px;color:#455a6b">এই মাসের মোট বাজি: <b>৳' + fmt(mBet) + '</b> / ৳' + fmt(VIP_LEVELS[1].bet) + ' (VIP2)</div><div class="progbar" style="margin:5px 0 11px"><div style="width:' + Math.min(100, mBet / VIP_LEVELS[1].bet * 100) + '%"></div></div>' +
+    '<div style="font-size:13px;color:#455a6b">এই মাসের মোট জমা: <b>৳' + fmt(mDep) + '</b> / ৳' + fmt(VIP_LEVELS[1].bet) + '</div><div class="progbar" style="margin-top:5px"><div style="width:' + Math.min(100, mDep / VIP_LEVELS[1].bet * 100) + '%"></div></div></div>' +
+    '<div class="card"><h3>💰 বেতন</h3><div class="tabrow" style="padding:0 0 9px">' + ['7 দিন','30 দিন'].map((l, i) => '<button class="' + (vipSalTab === i ? 'on' : '') + '" onclick="window._vipSalTab(' + i + ')">' + l + '</button>').join('') + '<button onclick="openSub(\'txnhistory\',\'লেনদেনের ইতিহাস\')">ইতিহাস</button></div>' +
+    '<div style="text-align:center;padding:8px 0"><div style="font-size:52px">' + (chestReady ? '🎁' : '🔒') + '</div><div style="font-weight:700;color:#37474f">' + (chestReady ? 'বেতনের বাক্স খোলা আছে!' : 'বেতনের বাক্স লক করা') + '</div><div style="font-size:12.5px;color:#78909c">শর্ত: মাসিক জমা ৳100+ এবং বাজি ৳5+ (' + (vipSalTab === 0 ? '7 দিন' : '30 দিন') + ' চক্র)</div><button class="btn gold" style="margin-top:9px" onclick="window._claimChest()">🎁 বেতন দাবি করুন ৳500</button></div></div>' +
+    '<div class="seclabel" style="margin-left:10px">সব VIP স্তর</div><div class="viprow">' + VIP_LEVELS.map(v => '<div class="vipslide"><div class="lv">👑 ' + v.lv + '</div><div style="font-size:13px;line-height:1.8;color:#eceff1">প্রয়োজনীয় মোট বাজি: <b style="color:#ffd54f">৳' + fmt(v.bet) + '</b><br>সাপ্তাহিক বেতন: <b style="color:#ffd54f">৳' + fmt(v.week) + '</b><br>মাসিক বেতন: <b style="color:#ffd54f">৳' + fmt(v.month) + '</b></div>' + (v.lv === 'VIP1' ? '<span class="deftag">আপনি এখানে</span>' : '') + '</div>').join('') + '</div>';
+};
+
+/* ============ PROMOTIONS ============ */
+const OFFERS = [
+  { id: 'vip', cat: 'vip', art: '👑', ttl: 'ভিআইপি সদস্য পদ সুবিধা', rows: [['প্রচারের বোনাস', '20,00,000'], ['সাপ্তাহিক বেতন', '4,00,000'], ['মাসিক বেতন', '20,00,000']], desc: 'VIP সদস্যরা প্রতিটি স্তরে বিশেষ সুবিধা পান — প্রচারের বোনাস, সাপ্তাহিক বেতন আর মাসিক বেতন। যত বেশি খেলবেন, স্তর তত বাড়বে, সুবিধাও তত বেশি।', btn: 'VIP page-এ যান', act: "openSub('vip','VIP')" },
+  { id: 'invite', cat: 'invite', art: '🤝', ttl: 'বন্ধুদের আমন্ত্রণ জানান', rows: [['প্রতিটি আমন্ত্রণে', '৳300'], ['প্রতিটি জমায় কমিশন', '0.5%'], ['প্রতিটি বাজিতে কমিশন', '1%']], desc: 'বন্ধুদের আমন্ত্রণ জানালেই প্রতিটি সফল আমন্ত্রণে ৳300। এছাড়া বন্ধুদের জমায় 0.5% আর বাজিতে 1% কমিশন — আজীবন!', btn: 'আমন্ত্রণ page-এ যান', act: "closeSub();showTab('invite')" },
+  { id: 'firstdep', cat: 'dep', art: '🐺', ttl: 'প্রথম জমা বোনাস', rows: [['সর্বোচ্চ', '49% পর্যন্ত']], desc: 'নতুন সদস্যদের প্রথম জমায় বিশেষ বোনাস! জমার পরিমাণ অনুযায়ী হার বাড়ে।', table: [['৳100+', '10%'], ['৳500+', '28%'], ['৳1,000+', '38%'], ['৳2,000+', '49%']], btn: '🎁 ৳4,900 দাবি করুন', act: 'claimFirstDep()' },
+  { id: 'app999', cat: 'app', art: '🧞', ttl: 'অ্যাপটি ডাউনলোড করুন', rows: [['বোনাস', '999']], desc: 'FABET অ্যাপ ব্যবহার করলেই স্বাগতম বোনাস ৳999। অ্যাপ হালকা, দ্রুত আর সব গেম এক জায়গায়।', btn: '⬇ বোনাস 999 নিন', act: 'claimBonus(999)' },
+  { id: 'rescue', cat: 'daily', art: '🛟', ttl: 'ক্ষতি পুনরুদ্ধার', rows: [['সর্বোচ্চ ফেরত', '12%']], desc: 'খারাপ দিন গেলেও চিন্তা নেই — দিনের লসের একটা অংশ পরদিন ফেরত পান। লস যত বেশি, ফেরতের হার তত বেশি।', table: [['দৈনিক লস ৳500+', '3% ফেরত'], ['৳2,000+', '5% ফেরত'], ['৳10,000+', '8% ফেরত'], ['৳50,000+', '12% ফেরত']], btn: '🛟 উদ্ধার তহবিল দেখুন', act: "openSub('rewards','আমার পুরস্কার')" },
+  { id: 'egg', cat: 'daily', art: '🥚', ttl: 'সোনার ডিম', rows: [['প্রতিদিন', '1টি ডিম']], desc: 'প্রতিদিন একটি সোনার ডিম ভাঙার সুযোগ! ডিমের ভেতরে লুকিয়ে থাকে ৳66 থেকে ৳666 পর্যন্ত fun বোনাস।', btn: '🥚 ডিম ভাঙুন', act: 'claimGoldenEgg()' },
+  { id: 'daily', cat: 'daily', art: '📅', ttl: 'দৈনিক লগইন লাকি বোনাস', rows: [['প্রতিদিন', '৳300']], desc: 'শুধু লগইন করলেই প্রতিদিন ৳300 লাকি বোনাস। একদিনও মিস করবেন না!', btn: '📅 বোনাস নিন', act: 'claimDailyLogin()' },
+  { id: 'iphone', cat: 'dep', art: '📱', ttl: 'iPhone Duo জমা ড্র', rows: [['প্রতিটি জমায়', '1টি টিকিট']], desc: 'জমা দিলেই ড্র-তে অংশ নিন — ভাগ্যবান বিজয়ীরা পাবেন ঝকঝকে নতুন স্মার্টফোন (fun সংস্করণে: বড় fun বোনাস!)।', btn: '🎟️ অংশ নিন — ৳2,000 বোনাস', act: 'claimIphone()' },
+  { id: 'slotbonus', cat: 'daily', art: '🎰', ttl: 'প্রতিদিন স্লট বাজির বোনাস', rows: [['সর্বোচ্চ', '৳666.66']], desc: 'প্রতিদিন স্লটে বাজি ধরলেই স্তর অনুযায়ী বোনাস। মোট স্লট বাজি বাড়লে পুরস্কারও বাড়ে।', table: SLOT_TIERS.map(t => ['মোট বাজি ৳' + fmt(t[0]) + '+', '৳' + fmt2(t[1])]), btn: '🎁 মিশনে যান', act: "openSub('mission','মিশন')" },
+  { id: 'carnival', cat: 'daily', art: '🎪', ttl: 'সদস্য কার্নিভাল', rows: [['সব সদস্যের জন্য', 'বিশেষ অফার']], desc: 'সদস্যদের জন্য রঙিন কার্নিভাল উৎসব! এই সময়ে সব দাবিযোগ্য বোনাসে অতিরিক্ত আনন্দ — লাল খাম খুললেই সারপ্রাইজ।', btn: '🧧 লাল খাম খুলুন', act: 'claimEnvelope()' },
+  { id: 'mystery', cat: 'daily', art: '🎁', ttl: 'রহস্য বোনাস', rows: [['হঠাৎ হাজির', 'সারপ্রাইজ']], desc: 'কখন আসবে কেউ জানে না! রহস্য বোনাস হঠাৎ হাজির হয় — চোখ রাখুন আর সুযোগ পেলেই ধরে ফেলুন।', btn: '🎁 রহস্য খুলুন', act: 'claimMystery()' },
+  { id: 'rebate3', cat: 'vip', art: '🪙', ttl: '3% ছাড় — রিবেট', rows: [['সব ক্যাটাগরিতে', 'রিবেট']], desc: 'প্রতিটি বাজিতেই রিবেট জমে। ক্যাটাগরি অনুযায়ী হার আলাদা — জমা রিবেট যেকোনো সময় দাবি করা যায়।', table: [['স্লট', '0.3%'], ['লাইভ ক্যাসিনো', '0.3%'], ['স্পোর্টস', '0.3%'], ['ক্র্যাশ', '0.3%'], ['বড় খেলোয়াড়দের জন্য', 'সর্বোচ্চ 3%']], btn: '🪙 রিবেট দেখুন', act: "openSub('rebate','রিবেট')" },
+  { id: 'channel', cat: 'invite', art: '📣', ttl: 'চ্যানেল অংশীদারিত্ব', rows: [['অংশীদারদের জন্য', 'বিশেষ কমিশন']], desc: 'আপনার চ্যানেল বা কমিউনিটি থাকলে FABET-এর অংশীদার হোন — আপনার দর্শকদের খেলা থেকে বিশেষ কমিশন আর অগ্রাধিকার সাপোর্ট।', btn: '🤝 যোগাযোগ করুন', act: "openSub('service','কাস্টমার সার্ভিস')" },
+  { id: 'access', cat: 'app', art: '🌐', ttl: 'সবসময় অ্যাক্সেস — 1.1.1.1', rows: [['বিকল্প ঠিকানা', 'সেভ রাখুন']], desc: 'কখনো সাইট খুলতে সমস্যা হলে এই page-টাই বুকমার্ক করে রাখুন — chatmefar.github.io/fabet সবসময় আপনার জন্য খোলা।', btn: '🔖 বুকমার্ক করুন', act: "modal('🔖 বুকমার্ক','Browser menu থেকে ★ চাপ দিয়ে এই page-টা save করে রাখুন — সবসময় এক ক্লিকে ফিরে আসতে পারবেন।')" },
+];
+function claimIphone() {
+  if (!cooldown('fabet_iphone', 20 * 3600000)) { modal('📱 iPhone Duo ড্র', 'আপনি ইতিমধ্যে আজকের ড্র-তে অংশ নিয়েছেন। আগামীকাল আবার!'); return; }
+  credit(2000, 'iPhone Duo ড্র বোনাস');
+  modal('🎉 ড্র-তে জিতেছেন!', 'iPhone Duo ড্র থেকে পেলেন <b>৳2,000</b> fun বোনাস!');
+}
+function renderPromoList(f) {
+  document.getElementById('promoList').innerHTML = OFFERS.filter(o => f === 'all' || o.cat === f).map(o =>
+    '<div class="pcard" onclick="openPromoDetail(\'' + o.id + '\')"><div class="body"><div class="ttl">' + o.ttl + '</div>' +
+    o.rows.map(r => '<div class="prow">' + r[0] + ': <b>' + r[1] + '</b></div>').join('') +
+    '</div><div class="art">' + o.art + '</div></div>').join('');
+}
+function setFilter(f) {
+  document.querySelectorAll('#promoChips .fchip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
+  renderPromoList(f);
+}
+function openPromoDetail(id) {
+  const o = OFFERS.find(x => x.id === id);
+  if (!o) return;
+  openSubNow('promodetail', 'প্রমোশন');
+  const el = document.getElementById('subBody');
+  el.innerHTML =
+    '<div class="pcard" style="cursor:default"><div class="body"><div class="ttl">' + o.ttl + '</div>' + o.rows.map(r => '<div class="prow">' + r[0] + ': <b>' + r[1] + '</b></div>').join('') + '</div><div class="art">' + o.art + '</div></div>' +
+    '<div class="card"><h3>📋 বিস্তারিত</h3><div style="font-size:14px;color:#455a6b;line-height:1.65">' + o.desc + '</div>' +
+    (o.table ? '<table class="dt" style="margin-top:12px"><tr><th>শর্ত</th><th>পুরস্কার</th></tr>' + o.table.map(r => '<tr><td>' + r[0] + '</td><td><b>' + r[1] + '</b></td></tr>').join('') + '</table>' : '') +
+    '<h3 style="margin-top:16px">📝 কিভাবে যোগদান করবেন</h3><div style="font-size:13.5px;color:#455a6b;line-height:1.7">1. এই অফারের শর্তগুলো পড়ুন।<br>2. গেম খেলে বা জমা দিয়ে শর্ত পূরণ করুন।<br>3. নিচের button চেপে পুরস্কার দাবি করুন — সরাসরি balance-এ যোগ হবে।</div>' +
+    '<div style="font-size:12px;color:#90a4ae;margin-top:10px">নিয়ম: সব পুরস্কার fun money — এর কোনো বাস্তব মূল্য নেই। প্রতিটি অফার নির্দিষ্ট সময় পরপর একবার দাবি করা যায়। FABET যেকোনো সময় অফার পরিবর্তন করতে পারে।</div>' +
+    '<button class="btn gold block" style="margin-top:13px" onclick="' + o.act + '">' + o.btn + '</button></div>';
+}
+SUBPAGES.promodetail = function () {};
+
+/* ============ INVITE PAGE ============ */
+let curInvTab = 'desc';
+function invTab(t) {
+  curInvTab = t;
+  document.querySelectorAll('#invTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  const el = document.getElementById('invBody');
+  if (t === 'desc') {
+    el.innerHTML =
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px 10px 0">' +
+      '<div class="card" style="margin:0;text-align:center"><div style="font-size:12px;color:#78909c">আজকের আয়</div><b style="font-size:19px;color:#1565d8">৳0.00</b></div>' +
+      '<div class="card" style="margin:0;text-align:center"><div style="font-size:12px;color:#78909c">গতকালের আয়</div><b style="font-size:19px;color:#1565d8">৳0.00</b></div>' +
+      '<div class="card" style="margin:0;text-align:center"><div style="font-size:12px;color:#78909c">সূচিপত্রধারী (মোট বন্ধু)</div><b style="font-size:19px">0</b></div>' +
+      '<div class="card" style="margin:0;text-align:center"><div style="font-size:12px;color:#78909c">যোগ্য পরিচায়করা</div><b style="font-size:19px">0</b></div></div>' +
+      '<div class="card" style="text-align:center"><h3>📱 আপনার আমন্ত্রণ লিংক</h3><div class="qrbox"></div>' +
+      '<div style="background:#e3f0fa;border-radius:8px;padding:9px;font-weight:700;color:#1565d8;word-break:break-all">chatmefar.github.io/fabet</div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn blue" style="flex:1" onclick="modal(\'📋 কপি হয়েছে\',\'Invite link কপি হয়েছে:<br><b>chatmefar.github.io/fabet</b>\')">📋 কপি করুন</button><button class="btn" style="flex:1" onclick="modal(\'📤 শেয়ার\',\'Link-টা বন্ধুদের পাঠিয়ে দিন — ওরা যোগ দিলেই আপনি পাবেন ৳300!\')">📤 শেয়ার</button></div></div>' +
+      '<div class="card"><h3>💰 কিভাবে আয় হয়</h3><div style="font-size:13.5px;color:#455a6b;line-height:1.7">• বন্ধু আপনার লিংক দিয়ে যোগ দিলেই <b>৳300</b> বোনাস।<br>• বন্ধুদের প্রতিটি জমায় <b>0.5%</b> কমিশন।<br>• বন্ধুদের প্রতিটি বাজিতে <b>1%</b> কমিশন — আজীবন!</div>' +
+      '<table class="dt" style="margin-top:10px"><tr><th>আমন্ত্রিত বন্ধু</th><th>এককালীন বোনাস</th></tr><tr><td>1–5 জন</td><td>৳300 / জন</td></tr><tr><td>6–20 জন</td><td>৳300 / জন + কমিশন</td></tr><tr><td>21+ জন</td><td>৳300 / জন + কমিশন + VIP সুবিধা</td></tr></table></div>' +
+      '<div class="card"><h3>🧮 আয়ের হিসাব</h3><div style="font-size:13.5px;color:#455a6b">কতজন বন্ধুকে আমন্ত্রণ জানাবেন? <b id="calcN" style="color:#1565d8">10</b> জন</div>' +
+      '<input type="range" min="1" max="100" value="10" oninput="window._calc(this.value)">' +
+      '<div style="font-size:14px">আনুমানিক মাসিক আয়: <b class="won" id="calcOut">৳3,450</b></div></div>' +
+      '<div class="card"><h3>🏆 শীর্ষ আমন্ত্রণকারীরা</h3>' +
+      '<div class="frow"><span>🥇</span><b style="flex:1">Arif***</b><span class="won">৳48,200</span></div>' +
+      '<div class="frow"><span>🥈</span><b style="flex:1">Sumon***</b><span class="won">৳36,750</span></div>' +
+      '<div class="frow"><span>🥉</span><b style="flex:1">Tanvir***</b><span class="won">৳29,300</span></div></div>';
+    window._calc = function (n) { document.getElementById('calcN').textContent = n; document.getElementById('calcOut').textContent = '৳' + fmt(n * 300 + n * 15); };
+  } else if (t === 'income') {
+    el.innerHTML = '<div class="card" style="text-align:center"><div style="font-size:13px;color:#78909c">মোট আমন্ত্রণ আয়</div><b style="font-size:24px;color:#1565d8">৳0.00</b><div style="font-size:13px;color:#455a6b;margin-top:6px">বন্ধুরা যোগ দিলেই এখানে আয় জমতে থাকবে।</div></div>' + emptyHTML('এখনো কোনো আয় নেই');
+  } else if (t === 'records') {
+    el.innerHTML = emptyHTML('কোনো আমন্ত্রণ রেকর্ড নেই');
+  } else {
+    el.innerHTML = emptyHTML('এখনো কেউ যোগ দেয়নি — লিংকটি শেয়ার করুন!');
+  }
+}
+
+/* ============ VIP POPUP (once per session) ============ */
+function maybeVipPopup() {
+  if (sessionStorage.getItem('fabet_vip_popup')) return;
+  sessionStorage.setItem('fabet_vip_popup', '1');
+  setTimeout(() => {
+    modal('👑 VIP সদস্য পদ', '<div style="font-size:40px">🛡️</div><b style="font-size:17px;color:#b8860b">VIP</b><br><span style="font-size:13.5px">VIP সদস্যরা পান সাপ্তাহিক ও মাসিক বেতন, প্রচারের বোনাস আর বিশেষ সুবিধা।</span><br><br><button class="btn grey" style="padding:7px 16px;font-size:13px" onclick="closeModal()">‹ পূর্ববর্তী</button> <button class="btn gold" style="padding:7px 16px;font-size:13px" onclick="closeModal();openSub(\'vip\',\'VIP\')">পরবর্তী ›</button>');
+  }, 900);
+}
+
+/* ============ INIT ============ */
+document.getElementById('slipStake').addEventListener('input', updSlipWin);
+document.getElementById('slideDots').innerHTML = [0,1,2,3].map(i => '<span class="' + (i === 0 ? 'on' : '') + '"></span>').join('');
+window.addEventListener('scroll', () => { document.getElementById('topBtn').style.display = window.scrollY > 500 ? 'block' : 'none'; });
+setInterval(rotateSlides, 4000);
+setInterval(tickJackpot, 1200);
+showBal(); renderGrid('hot'); renderWinners(); renderMatches(); renderBets(); renderLotNums(); renderPromoList('all');
+maybeVipPopup();
 </script>
 </body>
 </html>
