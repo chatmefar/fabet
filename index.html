@@ -110,6 +110,28 @@
   #modalBox h3 { margin: 0 0 8px; color: #1565d8; }
   #modalBox p { color: #455a6b; font-size: 14px; margin: 0 0 14px; }
   .hidden { display: none; }
+  /* member page */
+  .profcard { background: linear-gradient(135deg,#dbe9f7,#f4f9fd 60%,#e3eef9); border-radius: 0 0 18px 18px; padding: 18px 16px 16px; position: relative; overflow: hidden; box-shadow: 0 2px 10px rgba(20,60,110,.15); }
+  .profcard::before { content: ''; position: absolute; top: 0; left: 0; border-style: solid; border-width: 26px 26px 0 0; border-color: #455a6b transparent transparent transparent; }
+  .profcard .watermark { position: absolute; right: -14px; top: 2px; font-size: 120px; opacity: .07; }
+  .profTop { display: flex; gap: 13px; align-items: center; position: relative; }
+  .bigavatar { width: 78px; height: 78px; border-radius: 50%; background: linear-gradient(135deg,#4db2ff,#1565d8); border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 2px 8px rgba(20,60,110,.25); flex: none; }
+  .vipbadge { display: inline-block; background: linear-gradient(180deg,#9aa7b4,#6e7f8f); color: #fff; font-weight: 800; font-size: 13px; border-radius: 13px; padding: 3px 12px; }
+  .uname { font-size: 19px; font-weight: 800; color: #263238; margin: 3px 0; }
+  .joined { font-size: 12.5px; color: #78909c; font-weight: 600; }
+  .bigbal { font-size: 27px; font-weight: 900; color: #263238; margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+  .bigbal .ref { font-size: 18px; color: #90a4ae; cursor: pointer; background: none; border: none; }
+  .pillrow { display: flex; gap: 9px; margin-top: 12px; position: relative; }
+  .pillbtn { flex: 1; background: linear-gradient(180deg,#ffffff,#e8eef4); border: 1px solid #d5e0ea; border-radius: 19px; padding: 8px 2px; font-weight: 700; font-size: 14px; color: #37474f; cursor: pointer; box-shadow: 0 1px 3px rgba(20,60,110,.12); }
+  .seclabel { display: inline-block; background: #cfd8dc; color: #37474f; font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 3px 12px; margin: 16px 10px 4px; }
+  .mgrid { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px 2px; padding: 8px 6px; background: #fff; }
+  .mitem { text-align: center; cursor: pointer; background: none; border: none; padding: 4px 1px; position: relative; }
+  .mitem .circ { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: #fdf3d3; display: flex; align-items: center; justify-content: center; font-size: 25px; color: #c79a1b; }
+  .mitem .t { font-size: 11.5px; color: #37474f; font-weight: 600; margin-top: 4px; line-height: 1.25; }
+  .mitem .badge { top: 0; right: calc(50% - 30px); }
+  #loader { position: fixed; inset: 0; background: rgba(255,255,255,.82); display: none; align-items: center; justify-content: center; z-index: 200; flex-direction: column; gap: 10px; color: #1565d8; font-weight: 700; }
+  .spin { width: 38px; height: 38px; border: 4px solid #cfe4f5; border-top-color: #29a7e1; border-radius: 50%; animation: sp 0.7s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
   footer { text-align: center; color: #8aa5bd; font-size: 11px; padding: 14px 10px 6px; }
 </style>
 </head>
@@ -242,18 +264,51 @@
 </div>
 
 <!-- MEMBER -->
-<div id="page-member" class="hidden wrap">
-  <div class="panel" style="text-align:center">
-    <div class="avatar" style="width:64px;height:64px;font-size:34px;margin:0 auto">🧑</div>
-    <h3 style="margin:8px 0 2px">djfaruk8</h3>
-    <div style="color:#78909c;font-size:13px">Balance</div>
-    <div style="font-size:24px;font-weight:900;color:#1565d8">৳<span id="balAmt2">0</span></div>
-    <div id="statLine" style="margin-top:8px;font-size:13px;color:#455a6b"></div>
-    <button class="btn gold" style="margin-top:10px" onclick="refill()">+ Refill ৳100,000</button>
+<div id="page-member" class="hidden">
+  <div class="profcard">
+    <div class="watermark">👑</div>
+    <div class="profTop">
+      <div class="bigavatar">🧑</div>
+      <div>
+        <span class="vipbadge">⭐ VIP1</span>
+        <div class="uname">djfaruk8 <span style="cursor:pointer;font-size:15px" onclick="modal('📋 কপি হয়েছে','Username: <b>djfaruk8</b>')">📋</span></div>
+        <div class="joined">যোগদান করেছেন: <span id="joinDate">—</span></div>
+      </div>
+    </div>
+    <div class="bigbal">৳ <span id="balAmt2">0</span> <button class="ref" onclick="renderMember();this.style.transform='rotate(360deg)';this.style.transition='transform .5s'">🔄</button></div>
+    <div class="pillrow">
+      <button class="pillbtn" onclick="doDeposit()">জমা দিন</button>
+      <button class="pillbtn" onclick="doWithdraw()">উত্তোলন</button>
+      <button class="pillbtn" onclick="myCard()">আমার কার্ড</button>
+    </div>
   </div>
-  <h3 class="sec">📜 My Bets</h3>
-  <div id="betHistory"></div>
+  <div class="seclabel">সদস্য সেন্টার</div>
+  <div class="mgrid">
+    <button class="mitem" onclick="openRewards()"><span class="circ">🏆</span><span class="badge">3</span><div class="t">আমার পুরস্কার</div></button>
+    <button class="mitem" onclick="gotoBets()"><span class="circ">🎯</span><div class="t">বাজির ইতিহাস</div></button>
+    <button class="mitem" onclick="profitLoss()"><span class="circ">📊</span><div class="t">লাভ এবং লস</div></button>
+    <button class="mitem" onclick="showTxns('dep')"><span class="circ">📥</span><div class="t">জমা রেকর্ড</div></button>
+    <button class="mitem" onclick="showTxns('wd')"><span class="circ">📤</span><div class="t">উত্তোলন রেকর্ড</div></button>
+    <button class="mitem" onclick="showTxns('all')"><span class="circ">🧾</span><div class="t">লেনদেনের ইতিহাস</div></button>
+    <button class="mitem" onclick="myAccount()"><span class="circ">👤</span><div class="t">আমার অ্যাকাউন্ট</div></button>
+    <button class="mitem" onclick="modal('🛡️ সুরক্ষা কেন্দ্র','আপনার fun account সম্পূর্ণ সুরক্ষিত।<br>Balance এই device-এই save থাকে — আসল টাকার কোনো ঝুঁকি নেই।')"><span class="circ">🛡️</span><div class="t">সুরক্ষা কেন্দ্র</div></button>
+    <button class="mitem" onclick="doInvite()"><span class="circ">🧑‍🤝‍🧑</span><div class="t">বন্ধুদের আমন্ত্রণ জানান</div></button>
+    <button class="mitem" onclick="showMissions()"><span class="circ">🎁</span><span class="badge">1</span><div class="t">মিশন</div></button>
+    <button class="mitem" onclick="doRebate()"><span class="circ">🪙</span><div class="t">রিবেট</div></button>
+    <button class="mitem" onclick="showMail()"><span class="circ">✉️</span><span class="badge">9</span><div class="t">মেইল</div></button>
+    <button class="mitem" onclick="modal('💬 পরামর্শ','ধন্যবাদ! আপনার পরামর্শ আমাদের কাছে গুরুত্বপূর্ণ।<br>FABET টিম প্রতিদিন site-টা আরও ভালো করছে।')"><span class="circ">💬</span><div class="t">পরামর্শ</div></button>
+    <button class="mitem" onclick="modal('📱 অ্যাপ ডাউনলোড','FABET browser-এই চলে — আলাদা app লাগবে না!<br>চাইলে browser menu থেকে <b>Add to Home screen</b> করে নিন।')"><span class="circ">📱</span><div class="t">অ্যাপ ডাউনলোড করুন</div></button>
+    <button class="mitem" onclick="doService()"><span class="circ">🎧</span><div class="t">কাস্টমার সার্ভিস</div></button>
+    <button class="mitem" onclick="showHelp()"><span class="circ">❓</span><div class="t">সাহায্য কেন্দ্র</div></button>
+  </div>
+  <div class="wrap">
+    <div id="statLine" style="font-size:13px;color:#455a6b;text-align:center"></div>
+    <h3 class="sec" id="betsAnchor">📜 বাজির ইতিহাস</h3>
+    <div id="betHistory"></div>
+  </div>
 </div>
+
+<div id="loader"><div class="spin"></div>লোড হচ্ছে…</div>
 
 <!-- BET SLIP -->
 <div id="slip">
@@ -285,11 +340,14 @@
 let balance = parseFloat(localStorage.getItem('fabet_balance'));
 if (isNaN(balance)) balance = 100000;
 let bets = JSON.parse(localStorage.getItem('fabet_bets') || '[]');
+let txns = JSON.parse(localStorage.getItem('fabet_txns') || '[]');
+if (!localStorage.getItem('fabet_joined')) localStorage.setItem('fabet_joined', new Date().toISOString().slice(0, 10));
 let slip = [];
+function logTxn(type, label, amt) { txns.unshift({ t: Date.now(), type, label, amt }); localStorage.setItem('fabet_txns', JSON.stringify(txns.slice(0, 60))); }
 function save() { localStorage.setItem('fabet_balance', balance); localStorage.setItem('fabet_bets', JSON.stringify(bets.slice(0,100))); }
 function fmt(n) { return Math.round(n).toLocaleString('en-IN'); }
 function showBal() { document.getElementById('balAmt').textContent = fmt(balance); document.getElementById('balAmt2').textContent = fmt(balance); renderStats(); }
-function addBet(game, detail, stake, ret, status) { bets.unshift({ t: Date.now(), game, detail, stake, ret, status }); save(); renderBets(); }
+function addBet(game, detail, stake, ret, status) { bets.unshift({ t: Date.now(), game, detail, stake, ret, status }); logTxn('bet', game + ' — বাজি', -stake); if (status === 'Won') logTxn('win', game + ' — জিত', ret); save(); renderBets(); }
 function takeStake(amt, errEl) {
   amt = parseFloat(amt);
   if (isNaN(amt) || amt < 10) { errEl.textContent = '⚠️ Minimum bet ৳10'; return null; }
@@ -301,14 +359,14 @@ function modal(title, text) { document.getElementById('modalTitle').textContent 
 function closeModal() { document.getElementById('modal').style.display = 'none'; }
 
 /* ============ HOME ACTIONS ============ */
-function refill() { balance += 100000; save(); showBal(); modal('💰 ডিপোজিট সফল!', 'আপনার fun balance-এ <b>৳100,000</b> যোগ হয়েছে।<br>নতুন balance: <b>৳' + fmt(balance) + '</b>'); }
+function refill() { balance += 100000; save(); showBal(); logTxn('dep', 'ডিপোজিট (Refill)', 100000); modal('💰 ডিপোজিট সফল!', 'আপনার fun balance-এ <b>৳100,000</b> যোগ হয়েছে।<br>নতুন balance: <b>৳' + fmt(balance) + '</b>'); }
 function doDeposit() { refill(); }
 function doWithdraw() { modal('💸 উত্তোলন', 'এটা <b>fun money</b> — আসল টাকা না, তাই উত্তোলনের দরকার নেই।<br>Balance unlimited, খেলতে থাকুন! 🎉'); }
 function claimBonus(n) {
   const last = parseInt(localStorage.getItem('fabet_bonus') || '0');
   if (Date.now() - last < 3600000) { modal('🎁 বোনাস', 'আজকের বোনাস ইতিমধ্যে নেওয়া হয়েছে।<br>আবার চেষ্টা করুন কিছুক্ষণ পরে!'); return; }
   localStorage.setItem('fabet_bonus', Date.now());
-  balance += n; save(); showBal();
+  balance += n; save(); showBal(); logTxn('dep', 'স্বাগতম বোনাস', n);
   modal('🎉 বোনাস পেয়েছেন!', '<b>৳' + fmt(n) + '</b> fun bonus আপনার balance-এ যোগ হয়েছে!');
 }
 function openRewards() { modal('🏆 পুরস্কার / প্রমোশন', '🎁 স্বাগতম বোনাস: <b>৳999</b> (হোমপেজের banner থেকে নিন)<br>💰 ডিপোজিট বোনাস: Refill-এ <b>৳100,000</b> ফ্রি<br>🪙 রিবেট: প্রতিদিন ফ্রি রিবেট claim করুন!'); }
@@ -317,11 +375,65 @@ function doRebate() {
   if (Date.now() - last < 3600000) { modal('🪙 রিবেট', 'আজকের রিবেট ইতিমধ্যে নেওয়া হয়েছে। পরে আবার আসুন!'); return; }
   localStorage.setItem('fabet_rebate', Date.now());
   const amt = 500 + Math.floor(Math.random() * 20) * 50;
-  balance += amt; save(); showBal();
+  balance += amt; save(); showBal(); logTxn('dep', 'রিবেট', amt);
   modal('🪙 রিবেট পেয়েছেন!', '<b>৳' + fmt(amt) + '</b> রিবেট আপনার balance-এ যোগ হয়েছে!');
 }
 function doInvite() { modal('🤝 বন্ধুদের আমন্ত্রণ করুন', 'আপনার invite link:<br><b>chatmefar.github.io/fabet</b><br><br>বন্ধুদের পাঠিয়ে দিন — সবাই unlimited fun money নিয়ে খেলতে পারবে! 🎉'); }
 function doService() { modal('🎧 সেবা', 'কোনো সমস্যা হলে page-টা refresh করুন।<br>FABET সম্পূর্ণ ফ্রি fun game — আসল টাকার কোনো ব্যাপার নেই।'); }
+
+/* ============ MEMBER CENTER ============ */
+function renderMember() {
+  document.getElementById('balAmt2').textContent = fmt(balance);
+  document.getElementById('joinDate').textContent = localStorage.getItem('fabet_joined') || '—';
+  renderStats();
+}
+function gotoBets() { document.getElementById('betsAnchor').scrollIntoView({ behavior: 'smooth' }); }
+function profitLoss() {
+  const staked = bets.reduce((a, b) => a + b.stake, 0);
+  const wonAmt = bets.filter(b => b.status === 'Won').reduce((a, b) => a + b.ret, 0);
+  const pl = wonAmt - staked;
+  modal('📊 লাভ এবং লস', 'মোট বাজি: <b>৳' + fmt(staked) + '</b><br>মোট জিত: <b>৳' + fmt(wonAmt) + '</b><br>' +
+    (pl >= 0 ? '<span class="won">📈 লাভ: ৳' + fmt(pl) + '</span>' : '<span class="lost">📉 লস: ৳' + fmt(-pl) + '</span>'));
+}
+function showTxns(kind) {
+  let list = txns, title = '🧾 লেনদেনের ইতিহাস';
+  if (kind === 'dep') { list = txns.filter(t => t.type === 'dep'); title = '📥 জমা রেকর্ড'; }
+  if (kind === 'wd') { modal('📤 উত্তোলন রেকর্ড', 'কোনো উত্তোলন রেকর্ড নেই।<br>এটা fun money — উত্তোলনের দরকার হয় না।'); return; }
+  if (!list.length) { modal(title, 'এখনো কোনো লেনদেন নেই।'); return; }
+  modal(title, list.slice(0, 15).map(t => (t.amt >= 0 ? '🟢 +' : '🔴 ') + '৳' + fmt(Math.abs(t.amt)) + ' — ' + t.label + '<br><span style="color:#90a4ae;font-size:11px">' + new Date(t.t).toLocaleString() + '</span>').join('<br>'));
+}
+function myAccount() { modal('👤 আমার অ্যাকাউন্ট', 'Username: <b>djfaruk8</b><br>Level: <b>⭐ VIP1</b><br>যোগদান: <b>' + (localStorage.getItem('fabet_joined') || '—') + '</b><br>Balance: <b>৳' + fmt(balance) + '</b>'); }
+function myCard() { modal('💳 আমার কার্ড', '<div style="background:linear-gradient(120deg,#1565d8,#29a7e1);color:#fff;border-radius:12px;padding:16px;text-align:left"><div style="font-weight:900;font-size:18px">FABET <span style="color:#ffe14d">VIP</span></div><div style="margin-top:14px;font-size:15px;letter-spacing:2px">**** **** **** 1425</div><div style="margin-top:8px;font-size:13px">djfaruk8 &nbsp;•&nbsp; VIP1</div><div style="font-size:16px;font-weight:800">Balance: ৳' + fmt(balance) + '</div></div>'); }
+function showMissions() {
+  const claimed = JSON.parse(localStorage.getItem('fabet_missions') || '[]');
+  const won = bets.filter(b => b.status === 'Won').length;
+  const crashWon = bets.filter(b => b.game === 'Crash' && b.status === 'Won').length;
+  const MS = [
+    { id: 'm1', txt: 'মোট 10টা বেট করুন', prog: bets.length, goal: 10, reward: 1000 },
+    { id: 'm2', txt: '5টা বেট জিতুন', prog: won, goal: 5, reward: 2000 },
+    { id: 'm3', txt: 'Crash-এ cash out করুন', prog: crashWon, goal: 1, reward: 1500 },
+  ];
+  window._claimMission = function (id) {
+    const m = MS.find(x => x.id === id);
+    const c = JSON.parse(localStorage.getItem('fabet_missions') || '[]');
+    if (m.prog < m.goal || c.includes(id)) return;
+    c.push(id); localStorage.setItem('fabet_missions', JSON.stringify(c));
+    balance += m.reward; save(); showBal(); logTxn('dep', 'মিশন পুরস্কার', m.reward);
+    closeModal(); modal('🎉 মিশন সম্পূর্ণ!', '<b>৳' + fmt(m.reward) + '</b> পুরস্কার আপনার balance-এ যোগ হয়েছে!');
+  };
+  modal('🎁 মিশন', MS.map(m => {
+    const done = m.prog >= m.goal, got = claimed.includes(m.id);
+    return '<div style="text-align:left;margin-bottom:10px"><b>' + m.txt + '</b> — পুরস্কার ৳' + fmt(m.reward) + '<br>' +
+      '<span style="color:#78909c;font-size:12px">অগ্রগতি: ' + Math.min(m.prog, m.goal) + '/' + m.goal + '</span> ' +
+      (got ? '<span class="won">✅ নেওয়া হয়েছে</span>' : done ? '<button class="btn gold" style="padding:4px 12px;font-size:13px" onclick="window._claimMission(\'' + m.id + '\')">Claim ৳' + fmt(m.reward) + '</button>' : '') + '</div>';
+  }).join(''));
+}
+function showMail() {
+  modal('✉️ মেইল', '<div style="text-align:left">📩 <b>স্বাগতম FABET-এ!</b><br><span style="color:#78909c;font-size:12px">আপনার fun যাত্রা শুরু হোক।</span><br><br>📩 <b>🎁 ৳999 বোনাস অপেক্ষা করছে</b><br><span style="color:#78909c;font-size:12px">হোমপেজের banner থেকে claim করুন।</span><br><br>📩 <b>🚀 নতুন game এসেছে!</b><br><span style="color:#78909c;font-size:12px">Hi-Lo পোকার আর Lucky Dice এখন লাইভ।</span></div>');
+}
+function showHelp() {
+  modal('❓ সাহায্য কেন্দ্র', '<div style="text-align:left;font-size:13px">✈️ <b>Crash:</b> multiplier বাড়ার আগেই Cash Out করুন।<br>🎡 <b>Roulette:</b> Red/Black/Green/Number-এ বেট করুন।<br>🎰 <b>Slots:</b> 3টা মিললে বড় জিত।<br>⚽ <b>Sports:</b> odds বেছে slip থেকে বেট দিন, match live হবে।<br>💰 <b>Balance শেষ?</b> ডিপোজিট/Refill চাপলেই ৳100,000 ফ্রি!</div>');
+}
 
 /* ============ GAME GRID ============ */
 const TILES = [
@@ -348,6 +460,20 @@ function setCat(c) { curCat = c; document.querySelectorAll('.cat').forEach(b => 
 
 /* ============ TABS ============ */
 function showTab(name) {
+  if (name === 'member') {
+    const ld = document.getElementById('loader');
+    ld.style.display = 'flex';
+    setTimeout(() => {
+      ld.style.display = 'none';
+      ['home','sports','casino','member'].forEach(p => document.getElementById('page-' + p).classList.toggle('hidden', p !== name));
+      document.getElementById('bn-home').classList.toggle('on', false);
+      document.getElementById('bn-member').classList.toggle('on', true);
+      document.getElementById('slip').style.display = 'none';
+      renderMember();
+      window.scrollTo(0, 0);
+    }, 650);
+    return;
+  }
   ['home','sports','casino','member'].forEach(p => document.getElementById('page-' + p).classList.toggle('hidden', p !== name));
   document.getElementById('bn-home').classList.toggle('on', name === 'home');
   document.getElementById('bn-member').classList.toggle('on', name === 'member');
@@ -431,7 +557,7 @@ function settleMatch(m) {
     if (!b.mids.every(id => { const mm = matches.find(x => x.id === id); return !mm || mm.state === 'fin'; })) return;
     let win = true;
     b.picks.forEach(p => { const mm = matches.find(x => x.id === p.mid); if (!mm) return; const res = mm.scoreA > mm.scoreB ? '1' : mm.scoreA < mm.scoreB ? '2' : 'X'; if (res !== p.pick) win = false; });
-    if (win) { b.ret = Math.round(b.stake * b.totalOdds); balance += b.ret; b.status = 'Won'; } else b.status = 'Lost';
+    if (win) { b.ret = Math.round(b.stake * b.totalOdds); balance += b.ret; b.status = 'Won'; logTxn('win', 'Sports — জিত', b.ret); } else b.status = 'Lost';
   });
   save(); showBal(); renderBets();
 }
